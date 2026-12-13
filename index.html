@@ -318,10 +318,10 @@ body:has(#rotate){overflow:hidden}}
 <button class="pri" id="here">Prendre ma position GPS</button>
 <div class="msg" id="gpsmsg" hidden></div>
 <div class="ll">
-<label class="row" for="clat"><span>Latitude</span><input class="txt" id="clat" placeholder="47 12,345 N" autocomplete="off" autocapitalize="characters"></label>
-<label class="row" for="clon"><span>Longitude</span><input class="txt" id="clon" placeholder="002 45,678 W" autocomplete="off" autocapitalize="characters"></label>
+<label class="row" for="clat"><span>Latitude</span><input class="txt" id="clat" placeholder="46° 31.126' N" autocomplete="off" autocapitalize="characters"></label>
+<label class="row" for="clon"><span>Longitude</span><input class="txt" id="clon" placeholder="6° 27.736' E" autocomplete="off" autocapitalize="characters"></label>
 </div>
-<small>Ou à taper : degrés minutes (47 12,345 N) ou décimaux (47.2057).</small>
+<small>Ou à taper, comme dans Navionics : 46° 31.126' N, ou en décimal (46.5188).</small>
 </div>
 </section>
 
@@ -489,7 +489,7 @@ function brg(a,b){const f1=a.lat*rad,f2=b.lat*rad,dl=(b.lon-a.lon)*rad;
  return n360(Math.atan2(Math.sin(dl)*Math.cos(f2),Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl))/rad)}
 function dm(v,isLat){const h=isLat?(v<0?'S':'N'):(v<0?'W':'E');v=Math.abs(v);let d=Math.floor(v),m=(v-d)*60;
  if(+m.toFixed(3)>=60){d++;m=0}
- return String(d).padStart(isLat?2:3,'0')+'°'+m.toFixed(3).padStart(6,'0').replace('.',',')+"' "+h}
+ return d+'° '+m.toFixed(3).padStart(6,'0')+"' "+h}
 function parseCoord(s,isLat){
  if(!s||!s.trim())return null;
  let t=s.toUpperCase().replace(/,/g,'.').replace(/[°'"’′″]/g,' ');
