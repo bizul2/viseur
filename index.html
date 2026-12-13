@@ -189,10 +189,10 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 /* ---- page signaux ---- */
 .intro{margin:0;font-size:15px;color:var(--mute)}
 .intro b,.card small b{color:var(--ink);font-weight:600}
-.flag{width:54px;height:36px;flex:none;border-radius:3px;box-shadow:0 0 0 .5px #00000040;display:block}
+.flag{width:52px;height:39px;flex:none;display:block;--flagline:light-dark(#000,#9a9a9e)}
 .flag.pen{box-shadow:none}
 .fl2{display:flex;flex-direction:column;gap:3px;flex:none}
-.fl2 .flag{width:44px;height:29px}
+.fl2 .flag{width:42px;height:31.5px}
 .ckmain{text-align:center;padding:4px 0 0}
 .cktime{font:700 76px/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)}
 .cktime.last{color:var(--buoy)}
@@ -815,27 +815,27 @@ for(const k of ['wind','bias','dist','spd','decl','off','nb','loa','fac'])$(k).a
 let clipN=0;
 const R_=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
 const PG=(pts,c)=>`<polygon points="${pts}" fill="${c}"/>`;
-const BLUE='#1f4fa0',RED='#d62a2a',YEL='#ffcf1a',BLK='#111',WHT='#fff';
-const GRN='#1e9b3c';
+// couleurs et proportions du livre des règles (pavillons 4:3, contour noir fin)
+const BLUE='#0a1ef0',RED='#e8392a',YEL='#ffff4d',BLK='#000',WHT='#fff',GRN='#52976b';
 const FLAGS={
- P:R_(0,0,60,40,BLUE)+R_(20,13.3,20,13.4,WHT),
- I:R_(0,0,60,40,YEL)+`<circle cx="30" cy="20" r="10" fill="${BLK}"/>`,
- Z:PG('0,0 60,0 30,20',YEL)+PG('60,0 60,40 30,20',BLUE)+PG('0,40 60,40 30,20',RED)+PG('0,0 0,40 30,20',BLK),
- U:R_(0,0,60,40,RED)+R_(30,0,30,20,WHT)+R_(0,20,30,20,WHT),
- NOIR:R_(0,0,60,40,BLK),
- X:R_(0,0,60,40,WHT)+R_(24,0,12,40,BLUE)+R_(0,14,60,12,BLUE),
- N:[0,1,2,3].map(r=>[0,1,2,3].map(c=>R_(c*15,r*10,15,10,(r+c)%2?WHT:BLUE)).join('')).join(''),
- H:R_(0,0,30,40,WHT)+R_(30,0,30,40,RED),
- A:R_(0,0,30,40,WHT)+PG('30,0 60,0 46,20 60,40 30,40',BLUE),
- L:R_(0,0,60,40,YEL)+R_(30,0,30,20,BLK)+R_(0,20,30,20,BLK),
- S:R_(0,0,60,40,WHT)+R_(20,13.3,20,13.4,BLUE),
- C:[BLUE,WHT,RED,WHT,BLUE].map((c,i)=>R_(0,i*8,60,8,c)).join(''),
- M:R_(0,0,60,40,BLUE)+`<path d="M0 0L60 40M60 0L0 40" stroke="${WHT}" stroke-width="8"/>`,
- V:R_(0,0,60,40,WHT)+`<path d="M0 0L60 40M60 0L0 40" stroke="${RED}" stroke-width="8"/>`,
- Y:R_(0,0,60,40,YEL)+`<path d="${[-40,-24,-8,8,24,40,56].map(x=>`M${x} 40L${x+40} 0`).join('')}" stroke="${RED}" stroke-width="5.5"/>`,
- ORANGE:R_(0,0,60,40,'#ff8a1f'),
- BLEU:R_(0,0,60,40,BLUE),
- SERIE:R_(0,0,60,40,'#eef2f4')+`<text x="30" y="21" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700" fill="#45576a">Série</text>`,
+ P:R_(0,0,60,45,BLUE)+R_(17,16,26,14,WHT),
+ I:R_(0,0,60,45,YEL)+`<circle cx="30" cy="22.5" r="12.5" fill="${BLK}"/>`,
+ Z:PG('0,0 60,0 30,22.5',YEL)+PG('60,0 60,45 30,22.5',BLUE)+PG('0,45 60,45 30,22.5',RED)+PG('0,0 0,45 30,22.5',BLK),
+ U:R_(0,0,60,45,WHT)+R_(0,0,30,22.5,RED)+R_(30,22.5,30,22.5,RED),
+ NOIR:R_(0,0,60,45,BLK),
+ X:R_(0,0,60,45,WHT)+R_(25,0,10,45,BLUE)+R_(0,18,60,9,BLUE),
+ N:[0,1,2,3].map(r=>[0,1,2,3].map(c=>R_(c*15,r*11.25,15,11.25,(r+c)%2?WHT:BLUE)).join('')).join(''),
+ H:R_(0,0,30,45,WHT)+R_(30,0,30,45,RED),
+ A:R_(0,0,25,45,WHT)+PG('25,0 60,0 44,22.5 60,45 25,45',BLUE),
+ L:R_(0,0,60,45,YEL)+R_(30,0,30,22.5,BLK)+R_(0,22.5,30,22.5,BLK),
+ S:R_(0,0,60,45,WHT)+R_(15,13,30,19,BLUE),
+ C:[[0,10.7,BLUE],[10.7,6.4,WHT],[17.1,10.8,RED],[27.9,6.4,WHT],[34.3,10.7,BLUE]].map(([y,hh,c])=>R_(0,y,60,hh,c)).join(''),
+ M:R_(0,0,60,45,BLUE)+`<path d="M0 0L60 45M60 0L0 45" stroke="${WHT}" stroke-width="5"/>`,
+ V:R_(0,0,60,45,WHT)+`<path d="M0 0L60 45M60 0L0 45" stroke="${RED}" stroke-width="9"/>`,
+ Y:R_(0,0,60,45,YEL)+`<path d="${[-45,-30,-15,0,15,30,45,60].map(x=>`M${x} 45L${x+45} 0`).join('')}" stroke="${RED}" stroke-width="5.3"/>`,
+ ORANGE:R_(0,0,60,45,'#e85f2a'),
+ BLEU:R_(0,0,60,45,BLUE),
+ SERIE:R_(0,0,60,45,'#eef2f4')+`<text x="30" y="23.5" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700" fill="#45576a">Série</text>`,
 };
 // panneaux de la règle 33, dessinés comme dans le livre des règles
 const PAN={
@@ -848,11 +848,11 @@ function flag(code){
  if(PAN[code])return `<svg class="flag pan" viewBox="0 0 40 40" aria-hidden="true">${PAN[code]}</svg>`;
  if(code==='AP'||code==='SUB1'){
   const id='fc'+(++clipN);
-  const shape=code==='AP'?'0,0 60,10 60,30 0,40':'0,0 60,20 0,40';
-  const inner=code==='AP'?[RED,WHT,RED,WHT,RED].map((c,i)=>R_(i*12,0,12,40,c)).join(''):R_(0,0,60,40,YEL)+PG('9,9 42,20 9,31',BLUE);
-  return `<svg class="flag pen" viewBox="0 0 60 40" aria-hidden="true"><clipPath id="${id}"><polygon points="${shape}"/></clipPath><g clip-path="url(#${id})">${inner}</g><polygon points="${shape}" fill="none" stroke="#00000030"/></svg>`;
+  const shape=code==='AP'?'0.5,1 59.5,15 59.5,30 0.5,44':'0.5,0.5 59.5,22.5 0.5,44.5';
+  const inner=code==='AP'?[RED,WHT,RED,WHT,RED].map((c,i)=>R_(i*12,0,12,45,c)).join(''):R_(0,0,60,45,BLUE)+PG('0,10 33,22.5 0,35',YEL);
+  return `<svg class="flag pen" viewBox="0 0 60 45" aria-hidden="true"><clipPath id="${id}"><polygon points="${shape}"/></clipPath><g clip-path="url(#${id})">${inner}</g><polygon points="${shape}" fill="none" stroke="var(--flagline)" stroke-width="1" stroke-linejoin="round"/></svg>`;
  }
- return `<svg class="flag" viewBox="0 0 60 40" aria-hidden="true">${FLAGS[code]}</svg>`;
+ return `<svg class="flag" viewBox="0 0 60 45" aria-hidden="true">${FLAGS[code]}<rect x=".5" y=".5" width="59" height="44" fill="none" stroke="var(--flagline)" stroke-width="1"/></svg>`;
 }
 const fl=codes=>codes.length>1?`<div class="fl2">${codes.map(flag).join('')}</div>`:flag(codes[0]);
 const SIG=(s,c='')=>s?`<span class="sig ${c}" aria-hidden="true">${[...s].map(k=>({U:'<i class="ar">↑</i>',D:'<i class="ar">↓</i>','.':'<i class="dot"></i>','-':'<i class="lg"></i>',R:'<i class="rep"></i>',' ':'<i class="sp"></i>'})[k]||'').join('')}</span>`:'';
@@ -906,7 +906,7 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
  $('cbtns').addEventListener('click',e=>{const k=e.target.closest('[data-ck]')?.dataset.ck;if(!k)return;
   if(k==='m-'||k==='m+'){M=Math.min(30,Math.max(5,M+(k==='m+'?1:-1)));try{localStorage.setItem('chronoM',M)}catch(e){};btns();tick();return}
   if(k==='go'){beep(.01,880);T=Date.now()+M*60000;if(typeof wake==='function')wake()}
-  else if(k==='sync'){const r=T-Date.now();T=Date.now()+Math.max(60,Math.round(r/60000)*60)*1000}
+  else if(k==='sync'){const r=T-Date.now();T=Date.now()+Math.floor(r/60000)*60000}
   else if(k==='next'){T=T+300000;if(T-Date.now()<60000)T=Date.now()+300000}
   else if(k==='stop'){if(!confirm('Arrêter le chrono ?'))return;T=0}
   run()});
