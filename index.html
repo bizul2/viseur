@@ -464,9 +464,24 @@ const MODES=[
  {k:'free',s:'Libre',n:'Angle libre',off:null,lbl:'Angle libre'}];
 let st={wind:220,mode:'pin',off:90,bias:0,dist:0.6,unit:'nm',spd:12,decl:0,com:null,posed:null,nb:20,boat:'ilca',loa:4.24,fac:1.5};
 const BOATS=[
- {k:'opti',n:'Optimist',l:2.3,f:1.5},{k:'ilca',n:'ILCA (Laser)',l:4.24,f:1.5},{k:'420',n:'420',l:4.2,f:1.5},{k:'470',n:'470',l:4.7,f:1.5},
- {k:'29er',n:'29er',l:4.45,f:2},{k:'49er',n:'49er',l:4.99,f:2},{k:'n17',n:'Nacra 17',l:5.25,f:2},{k:'h16',n:'Hobie Cat 16',l:5.05,f:2},
- {k:'iq',n:'iQFoiL (planche)',l:2.2,f:3},{k:'j80',n:'J/80',l:8,f:1.5},{k:'other',n:'Autre bateau',l:null,f:1.5}];
+ // g : famille (groupe du menu) · l : longueur hors-tout en m · f : facteur de ligne
+ {g:'Dériveurs',k:'opti',n:'Optimist',l:2.3,f:1.5},{g:'Dériveurs',k:'ilca',n:'ILCA (Laser)',l:4.19,f:1.5},
+ {g:'Dériveurs',k:'vaurien',n:'Vaurien',l:4.08,f:1.5},{g:'Dériveurs',k:'420',n:'420',l:4.2,f:1.5},
+ {g:'Dériveurs',k:'finn',n:'Finn',l:4.5,f:1.5},{g:'Dériveurs',k:'470',n:'470',l:4.7,f:1.5},
+ {g:'Dériveurs',k:'fireball',n:'Fireball',l:4.93,f:1.5},{g:'Dériveurs',k:'505',n:'505',l:5.05,f:1.5},
+ {g:'Dériveurs',k:'corsaire',n:'Corsaire',l:5.5,f:1.5},
+ {g:'Skiffs et foils',k:'moth',n:'Moth à foils',l:3.36,f:2},{g:'Skiffs et foils',k:'29er',n:'29er',l:4.45,f:2},
+ {g:'Skiffs et foils',k:'49er',n:'49er',l:4.99,f:2},
+ {g:'Quillards de sport',k:'j70',n:'J/70',l:6.93,f:1.5},{g:'Quillards de sport',k:'tempest',n:'Tempest',l:6.69,f:1.5},
+ {g:'Quillards de sport',k:'star',n:'Star',l:6.92,f:1.5},{g:'Quillards de sport',k:'m24',n:'Melges 24',l:7.32,f:1.5},
+ {g:'Quillards de sport',k:'surprise',n:'Surprise',l:7.65,f:1.5},{g:'Quillards de sport',k:'j80',n:'J/80',l:8,f:1.5},
+ {g:'Quillards de sport',k:'esse850',n:'Esse 850',l:8.5,f:1.5},{g:'Quillards de sport',k:'dragon',n:'Dragon',l:8.9,f:1.5},
+ {g:'Quillards de sport',k:'lacustre',n:'Lacustre',l:9.5,f:1.5},{g:'Quillards de sport',k:'gsurprise',n:'Grand Surprise',l:9.54,f:1.5},
+ {g:'Quillards de sport',k:'toucan',n:'Toucan',l:10.5,f:1.5},{g:'Quillards de sport',k:'psaros33',n:'Psaros 33',l:10,f:1.5},
+ {g:'Catamarans',k:'h16',n:'Hobie Cat 16',l:5.05,f:2},{g:'Catamarans',k:'n17',n:'Nacra 17',l:5.25,f:2},
+ {g:'Catamarans',k:'f18',n:'F18',l:5.52,f:2},{g:'Catamarans',k:'d35',n:'D35',l:10.81,f:2},
+ {g:'Planches',k:'techno',n:'Techno 293',l:2.93,f:3},{g:'Planches',k:'iq',n:'iQFoiL',l:2.2,f:3},
+ {g:'',k:'other',n:'Autre bateau',l:null,f:1.5}];
 try{Object.assign(st,JSON.parse(localStorage.getItem('mouillage')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('mouillage',JSON.stringify(st))}catch(e){}};
 const n360=a=>((a%360)+360)%360;
@@ -502,7 +517,8 @@ function parseCoord(s,isLat){
  return v}
 
 $('modes').innerHTML=MODES.map(m=>`<button data-m="${m.k}">${m.s}</button>`).join('');
-$('boat').innerHTML=BOATS.map(b=>`<option value="${b.k}">${b.n}${b.l?' · '+fmt(b.l,2)+' m':''}</option>`).join('');
+{const opt=b=>`<option value="${b.k}">${b.n}${b.l?' · '+fmt(b.l,2)+' m':''}</option>`;
+ $('boat').innerHTML=[...new Set(BOATS.map(b=>b.g))].map(g=>g?`<optgroup label="${g}">${BOATS.filter(b=>b.g===g).map(opt).join('')}</optgroup>`:BOATS.filter(b=>!b.g).map(opt).join('')).join('')}
 $('units').innerHTML=Object.keys(UNITS).map(u=>`<button data-u="${u}">${UNITS[u].n}</button>`).join('');
 
 let dcustom=false;
