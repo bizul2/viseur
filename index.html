@@ -476,8 +476,9 @@ const BOATS=[
  {g:'Quillards de sport',k:'star',n:'Star',l:6.92,f:1.5},{g:'Quillards de sport',k:'m24',n:'Melges 24',l:7.32,f:1.5},
  {g:'Quillards de sport',k:'surprise',n:'Surprise',l:7.65,f:1.5},{g:'Quillards de sport',k:'j80',n:'J/80',l:8,f:1.5},
  {g:'Quillards de sport',k:'esse850',n:'Esse 850',l:8.5,f:1.5},{g:'Quillards de sport',k:'dragon',n:'Dragon',l:8.9,f:1.5},
- {g:'Quillards de sport',k:'lacustre',n:'Lacustre',l:9.5,f:1.5},{g:'Quillards de sport',k:'gsurprise',n:'Grand Surprise',l:9.54,f:1.5},
+ {g:'Quillards de sport',k:'lacustre',n:'Lacustre',l:9.5,f:1.5},{g:'Quillards de sport',k:'m55',n:'5.5 Metre',l:9.5,f:1.5},{g:'Quillards de sport',k:'luthi952',n:'Luthi 952',l:9.52,f:1.5},{g:'Quillards de sport',k:'gsurprise',n:'Grand Surprise',l:9.54,f:1.5},
  {g:'Quillards de sport',k:'toucan',n:'Toucan',l:10.5,f:1.5},{g:'Quillards de sport',k:'psaros33',n:'Psaros 33',l:10,f:1.5},
+ {g:'Quillards de sport',k:'luthi1090',n:'Luthi 1090',l:10.9,f:1.5},
  {g:'Catamarans',k:'h16',n:'Hobie Cat 16',l:5.05,f:2},{g:'Catamarans',k:'n17',n:'Nacra 17',l:5.25,f:2},
  {g:'Catamarans',k:'f18',n:'F18',l:5.52,f:2},{g:'Catamarans',k:'d35',n:'D35',l:10.81,f:2},
  {g:'',k:'other',n:'Autre bateau',l:null,f:1.5}];
@@ -518,7 +519,7 @@ function parseCoord(s,isLat){
 
 $('modes').innerHTML=MODES.map(m=>`<button data-m="${m.k}">${m.s}</button>`).join('');
 {const opt=b=>`<option value="${b.k}">${b.n}${b.l?' · '+fmt(b.l,2)+' m':''}</option>`;
- $('boat').innerHTML=[...new Set(BOATS.map(b=>b.g))].map(g=>g?`<optgroup label="${g}">${BOATS.filter(b=>b.g===g).map(opt).join('')}</optgroup>`:BOATS.filter(b=>!b.g).map(opt).join('')).join('')}
+ $('boat').innerHTML=[...new Set(BOATS.map(b=>b.g))].map(g=>g?`<optgroup label="${g}">${BOATS.filter(b=>b.g===g).sort((a,b)=>a.l-b.l).map(opt).join('')}</optgroup>`:BOATS.filter(b=>!b.g).map(opt).join('')).join('')}
 $('units').innerHTML=Object.keys(UNITS).map(u=>`<button data-u="${u}">${UNITS[u].n}</button>`).join('');
 
 let dcustom=false;
