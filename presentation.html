@@ -41,16 +41,30 @@ p{margin:0;max-width:62ch}
 .btn.pri{background:#2a7fb0;color:#fff}
 .btn:active{transform:scale(.96);filter:brightness(.92)}
 
-.demo{background:var(--card);border-radius:30px;padding:22px 22px 18px;display:grid;gap:14px;box-shadow:0 10px 40px #0000000d}
+.phonewrap{margin:0;display:grid;justify-items:center;gap:16px}
+.phonewrap figcaption{color:var(--mute);font-size:14px;text-align:center;max-width:320px}
+.phone{width:min(100%,350px);border-radius:56px;padding:11px;background:#1d1f21;box-shadow:0 0 0 2px #4a4e52,0 0 0 4px #1d1f21,0 30px 60px -20px #0a2a3a66,0 12px 24px -12px #0a2a3a40}
+.screen{position:relative;border-radius:46px;overflow:hidden;background:var(--bg);display:grid;gap:10px;padding:0 12px 0}
+.status{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 18px 0 26px;font:600 15px/1 var(--text);color:#000}
+.status span{display:flex;gap:6px;align-items:center}
+.status svg{height:11px;fill:currentColor}
+.island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:104px;height:30px;border-radius:20px;background:#000}
+.apptitle{text-align:center;font:600 17px/1 var(--text);margin:-4px 0 2px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);margin:0 -12px;padding:8px 6px 4px;background:#e3eaedcc;border-top:.5px solid var(--soft)}
+.tabs span{display:grid;justify-items:center;gap:3px;font:500 10px/1 var(--text);color:#6b7c86}
+.tabs span.on{color:var(--petrol)}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.homebar{display:block;width:120px;height:5px;border-radius:3px;background:#000;margin:4px auto 8px}
+.demo{background:var(--card);border-radius:22px;padding:14px 14px 10px;display:grid;gap:12px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--panel);border-radius:999px;padding:3px}
 .seg button{font:500 15px/1 var(--text);min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 2px 7px #00000024,0 0 0 .5px #0000000a}
 .reading{display:flex;justify-content:space-between;align-items:end;gap:12px;border-bottom:.5px solid var(--soft);padding-bottom:12px}
 .reading span{display:block;font-size:14px;color:var(--mute)}
-.reading b{font:600 clamp(48px,12vw,64px)/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.reading b{font:600 clamp(44px,11vw,54px)/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .reading .w{text-align:right}
 .reading .w b{font-size:28px;color:var(--wind)}
-#rose{display:block;width:100%;max-width:330px;aspect-ratio:1;margin:0 auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+#rose{display:block;width:100%;max-width:270px;aspect-ratio:1;margin:0 auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .demo small{color:var(--mute);font-size:14px;text-align:center}
 
 /* déroulé : la ligne pointillée relie les étapes comme le comité à la bouée */
@@ -107,6 +121,11 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
   </div>
  </div>
 
+ <figure class="phonewrap">
+ <div class="phone">
+ <div class="screen">
+  <div class="status" aria-hidden="true"><b>9:41</b><i class="island"></i><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="16" height="7" rx="2"/><path d="M24 4v4" stroke="currentColor" stroke-linecap="round" opacity=".4"/></svg></span></div>
+  <div class="apptitle" aria-hidden="true">Viseur</div>
  <div class="demo" aria-label="Essai : faites tourner le vent pour voir le cap de la bouée changer">
   <div class="seg" role="group" aria-label="Marque à poser">
    <button data-m="-90" aria-pressed="true">Départ</button>
@@ -118,8 +137,19 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
    <div class="w"><span>Vent du</span><b id="dwind">220°</b></div>
   </div>
   <svg id="rose" role="slider" tabindex="0" aria-label="Direction du vent" aria-valuemin="0" aria-valuemax="359" aria-valuenow="220"></svg>
-  <small>Essayez : faites tourner la rose du doigt, sur son anneau, pour changer le vent.</small>
+  </div>
+  <nav class="tabs" aria-hidden="true">
+   <span class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 5l2.5 7h-5z" fill="currentColor" stroke="none"/></svg>Cap</span>
+   <span><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 16l10-8" stroke-dasharray="2 2.5"/></svg>Distance</span>
+   <span><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>GPS</span>
+   <span><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg>Signaux</span>
+   <span><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#fff"/><circle cx="15" cy="17" r="2" fill="#fff"/></svg>Réglages</span>
+  </nav>
+  <i class="homebar" aria-hidden="true"></i>
  </div>
+ </div>
+ <figcaption>Essayez : faites tourner la rose du doigt, sur son anneau, pour changer le vent.</figcaption>
+ </figure>
 </div>
 
 <section>
