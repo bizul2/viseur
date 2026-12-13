@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -63,6 +63,7 @@ main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right)
 .card table:empty{display:none}
 .card small{font-size:13px;line-height:1.35}
 .hint{text-align:center;color:var(--mute);font-size:14px;margin:0}
+html,body{touch-action:manipulation}
 #rose{display:block;width:clamp(180px,calc(100dvh - 560px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),320px);aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 .windcard{gap:10px}
 h2{margin:0;font:700 21px/1.2 var(--round)}
@@ -935,6 +936,9 @@ $('fcourse').innerHTML=LIST([
  [['ORANGE'],'Pavillon orange','Usage courant (selon les IC) : extrémité de la ligne de départ, comité en place.','1'],
  [['BLEU'],'Pavillon bleu','Usage courant (selon les IC) : bateau d\'arrivée en position sur la ligne.'],
 ]);
+
+// ---------- pas de zoom (pincement iOS) ----------
+for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 
 // ---------- clair / sombre ----------
 delete st.night;
