@@ -218,7 +218,8 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 .sig .ar{font:500 17px/1 -apple-system,system-ui,sans-serif;margin:0 1px 0 0}
 .sig .dot{width:6.5px;height:6.5px;border-radius:50%;background:currentColor}
 .sig .lg{width:15px;height:2px;background:currentColor}
-.sig .rep{width:46px;height:2px;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)}
+.sig .rep{display:flex;gap:3.5px}
+.sig .rep i{width:6px;height:2px;background:currentColor}
 .sig .sp{width:6px}
 .card .sig{display:flex;font-size:inherit;color:var(--ink)}
 .card .sig.inl{display:inline-flex;margin:0 2px;vertical-align:middle}
@@ -855,7 +856,7 @@ function flag(code){
  return `<svg class="flag" viewBox="0 0 60 45" aria-hidden="true">${FLAGS[code]}<rect x=".5" y=".5" width="59" height="44" fill="none" stroke="var(--flagline)" stroke-width="1"/></svg>`;
 }
 const fl=codes=>codes.length>1?`<div class="fl2">${codes.map(flag).join('')}</div>`:flag(codes[0]);
-const SIG=(s,c='')=>s?`<span class="sig ${c}" aria-hidden="true">${[...s].map(k=>({U:'<i class="ar">↑</i>',D:'<i class="ar">↓</i>','.':'<i class="dot"></i>','-':'<i class="lg"></i>',R:'<i class="rep"></i>',' ':'<i class="sp"></i>'})[k]||'').join('')}</span>`:'';
+const SIG=(s,c='')=>s?`<span class="sig ${c}" aria-hidden="true">${[...s].map(k=>({U:'<i class="ar">↑</i>',D:'<i class="ar">↓</i>','.':'<i class="dot"></i>','-':'<i class="lg"></i>',R:'<i class="rep">'+'<i></i>'.repeat(5)+'</i>',' ':'<i class="sp"></i>'})[k]||'').join('')}</span>`:'';
 const SAY=s=>{if(!s)return 'Pas de signal sonore.';if(s==='R')return 'Signaux sonores répétitifs.';return s.split(' ').map(g=>{const n=(g.match(/\./g)||[]).length,l=g.includes('-');return (g[0]==='U'?'Envoyé':'Affalé')+' avec '+(l?'1 son long':n+' son'+(n>1?'s':''))}).join(' ; ')+'.'};
 const snd=s=>s?`<span class="snd" aria-label="${s}">${s.split(' ').map(x=>`<i class="${x==='L'?'l':''}"></i>`).join('')}</span>`:'';
 const esc=t=>t; // contenus fixes
