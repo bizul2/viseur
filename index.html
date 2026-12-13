@@ -423,7 +423,7 @@ body:has(#rotate){overflow:hidden}}
 </div>
 <div class="cknext" id="cnext"></div>
 <div class="ckbtns" id="cbtns"></div>
-<small id="cnote">Sons à chaque signal et bips les 5 dernières secondes. Mettez l'iPhone hors mode silencieux pour les entendre.</small>
+<small id="cnote">Son à chaque signal ; avant chacun : 2 bips à chaque minute ronde, 1 bip à 30, 20 et 10 s, puis 5-4-3-2-1. Mettez l'iPhone hors mode silencieux pour les entendre.</small>
 </div>
 </section>
 
@@ -921,8 +921,13 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
    $('cnext').innerHTML=`${flag(nx.f)}<div><b>Dans ${fmtT(s-nx.t)} : ${nx.n}</b><span>${nx.d} · ${nx.s==='l'?'1 son long':'1 son'}</span></div>`}
   else{$('clbl').textContent='Départ donné il y a';$('cnext').innerHTML=''}
   if(lastS!==null&&s!==lastS){ // sons, joués une seule fois à chaque seconde franchie
-   for(const e of EV){if(lastS>e.t&&s<=e.t)beep(e.s==='l'?1.6:.5,880);
-    else if(s>e.t&&s-e.t<=5&&lastS!==s)beep(.08,1320)}}
+   const sig=EV.find(e=>lastS>e.t&&s<=e.t),nx=EV.find(e=>e.t<s);
+   if(sig)beep(sig.s==='l'?1.6:.5,880);                      // le signal lui-même
+   else if(nx){const d=s-nx.t;                                // avant le prochain signal :
+    if(d<=5)beep(.08,1320);                                   //  5-4-3-2-1 : petits bips
+    else if(d===10||d===20||d===30)beep(.18,1100);            //  30, 20, 10 s : un bip
+    else if(s%60===0){beep(.12,1000);setTimeout(()=>beep(.12,1000),200)}} // chaque minute ronde : deux bips
+  }
   if(lastS===null||(lastS>0)!==(s>0))btns();
   lastS=s}
  function run(){clearInterval(timer);keep();lastS=null;tick();if(T)timer=setInterval(tick,100)}
