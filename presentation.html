@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b4c7cf">
-<meta name="description" content="Une app iPhone pour le bateau comité : cap et distance des bouées à partir du vent, guidage GPS jusqu'au point de mouillage, signaux de course.">
+<meta name="description" content="Une app pour smartphone (iPhone et Android) pour le bateau comité : cap et distance des bouées à partir du vent, guidage GPS jusqu'au point de mouillage, signaux de course.">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <title>Viseur, mouillage des bouées</title>
@@ -54,6 +54,8 @@ p{margin:0;max-width:62ch}
 .home{flex:none;height:30px;display:grid;place-items:center;background:#e3eaed}
 .home i{width:134px;height:5px;border-radius:3px;background:#000}
 
+.os{font:600 15px/1 var(--text);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:28px 0 14px}
+.intro+.os{margin-top:0}
 /* déroulé : la ligne pointillée relie les étapes comme le comité à la bouée */
 section{padding:72px 0}
 section+section{border-top:.5px solid var(--soft)}
@@ -101,10 +103,10 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
 <div class="hero">
  <div>
   <h1>Les bouées au bon endroit, du premier coup.</h1>
-  <p class="lead">Une app iPhone pour le bateau comité, en mer comme sur un lac. Vous donnez le vent et la distance, elle donne le cap, puis vous guide jusqu'au point de mouillage.</p>
+  <p class="lead">Une app pour le bateau comité, sur iPhone comme sur Android, en mer comme sur un lac. Vous donnez le vent et la distance, elle donne le cap, puis vous guide jusqu'au point de mouillage.</p>
   <div class="ctas">
    <a class="btn pri" href="./">Ouvrir l'app</a>
-   <a class="btn" href="#installer">L'installer sur iPhone</a>
+   <a class="btn" href="#installer">L'installer sur son téléphone</a>
   </div>
  </div>
 
@@ -128,7 +130,7 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
   <p>L'app suit l'ordre du travail du comité, depuis l'arrivée sur la zone jusqu'à la ligne vérifiée.</p>
  </div>
  <ol class="route">
-  <li><div><h3>Relever le vent</h3><p>Tapez la direction, faites tourner la rose, ou pointez le haut de l'iPhone face au vent : <b>la boussole prend le cap pour vous</b>.</p></div></li>
+  <li><div><h3>Relever le vent</h3><p>Tapez la direction, faites tourner la rose, ou pointez le haut du téléphone face au vent : <b>la boussole prend le cap pour vous</b>.</p></div></li>
   <li><div><h3>Choisir la marque et la distance</h3><p>Bouée viseur de la ligne de départ, bouée au vent, porte sous le vent ou angle libre. La distance se règle en milles, en kilomètres ou en mètres, avec un biais de ligne si besoin.</p></div></li>
   <li><div><h3>Prendre la position du comité</h3><p>Un appui sur «&nbsp;Prendre ma position GPS&nbsp;», ou les coordonnées tapées à la main, au même format que Navionics (46° 31.126' N). L'app calcule aussitôt le point exact de la bouée.</p></div></li>
   <li><div><h3>Suivre la flèche</h3><p>Le semi-rigide affiche une grande flèche et la distance restante. L'écran reste allumé ; «&nbsp;Sur zone&nbsp;» s'affiche quand vous êtes au point. Le point peut aussi partir vers Navionics, Plans ou Google Maps.</p></div></li>
@@ -155,11 +157,11 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
   </div>
   <div>
    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#fff" stroke="#1b6d99" stroke-width="2.5"/><path d="M22 4a18 18 0 0 1 0 36Z" fill="#1c1c1e"/></svg>
-   <div><h3>Clair ou sombre</h3><p>Un bouton en haut de l'écran passe l'app en clair, pour le plein soleil, ou en sombre, pour la fin de journée. Par défaut, elle suit le réglage de l'iPhone.</p></div>
+   <div><h3>Clair ou sombre</h3><p>Un bouton en haut de l'écran passe l'app en clair, pour le plein soleil, ou en sombre, pour la fin de journée. Par défaut, elle suit le réglage du téléphone.</p></div>
   </div>
   <div>
    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 30c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 6 4" fill="none" stroke="#1b6d99" stroke-width="2.5" stroke-linecap="round"/><path d="M4 38c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 6 4" fill="none" stroke="#1b6d99" stroke-width="2.5" stroke-linecap="round" opacity=".5"/><path d="M22 4v16M16 14l6 6 6-6" fill="none" stroke="#1b7a6d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div><h3>Fonctionne sans réseau</h3><p>Une fois installée, l'app marche sur l'eau sans connexion, en mer comme sur un lac. Le GPS de l'iPhone n'a pas besoin du réseau. Vos derniers réglages sont gardés.</p></div>
+   <div><h3>Fonctionne sans réseau</h3><p>Une fois installée, l'app marche sur l'eau sans connexion, en mer comme sur un lac. Le GPS du téléphone n'a pas besoin du réseau. Vos derniers réglages sont gardés.</p></div>
   </div>
  </div>
 </section>
@@ -168,19 +170,26 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
  <div class="install">
   <div>
    <div class="intro">
-    <h2>L'installer sur iPhone</h2>
-    <p>Rien à télécharger sur l'App Store : l'app s'ajoute à l'écran d'accueil depuis Safari. Une minute, à faire à terre avec du réseau.</p>
+    <h2>L'installer sur son téléphone</h2>
+    <p>Rien à télécharger sur l'App Store ni sur Google Play : l'app s'ajoute à l'écran d'accueil depuis le navigateur. Une minute, à faire à terre avec du réseau.</p>
    </div>
+   <h3 class="os">iPhone</h3>
    <ol class="route">
-    <li><div><h3>Ouvrir l'app dans Safari</h3><p>Avec le bouton «&nbsp;Ouvrir l'app&nbsp;» de cette page. Il faut Safari, pas un autre navigateur.</p></div></li>
+    <li><div><h3>Ouvrir l'app dans Safari</h3><p>Avec le bouton «&nbsp;Ouvrir l'app&nbsp;» de cette page.</p></div></li>
     <li><div><h3>Appuyer sur Partager</h3><p>Le carré avec une flèche vers le haut <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>, en bas de l'écran.</p></div></li>
     <li><div><h3>Choisir «&nbsp;Sur l'écran d'accueil&nbsp;»</h3><p>Puis «&nbsp;Ajouter&nbsp;». L'icône Viseur apparaît avec vos autres apps.</p></div></li>
+   </ol>
+   <h3 class="os">Android</h3>
+   <ol class="route">
+    <li><div><h3>Ouvrir l'app dans Chrome</h3><p>Avec le bouton «&nbsp;Ouvrir l'app&nbsp;» de cette page.</p></div></li>
+    <li><div><h3>Ouvrir le menu ⋮</h3><p>Les trois points en haut à droite.</p></div></li>
+    <li><div><h3>Choisir «&nbsp;Installer l'application&nbsp;»</h3><p>Ou «&nbsp;Ajouter à l'écran d'accueil&nbsp;», selon le téléphone. L'icône Viseur apparaît avec vos autres apps.</p></div></li>
    </ol>
   </div>
   <div class="note">
    <h3>Avant la première sortie</h3>
-   <p>Ouvrez l'app une fois et <b>autorisez la position</b> et la boussole quand l'iPhone le demande. Si vous avez refusé : Réglages › Confidentialité › Service de localisation › Sites Safari.</p>
-   <p>Le GPS d'un iPhone est précis à quelques mètres à découvert. L'app indique la précision à chaque mesure : <b>attendez qu'elle soit stable</b> avant de prendre la position du comité.</p>
+   <p>Ouvrez l'app une fois et <b>autorisez la position</b> et la boussole quand le téléphone le demande. Si vous avez refusé sur iPhone : Réglages › Confidentialité › Service de localisation › Sites Safari ; sur Android : Paramètres › Applications › Chrome › Autorisations › Position.</p>
+   <p>Le GPS d'un smartphone est précis à quelques mètres à découvert. L'app indique la précision à chaque mesure : <b>attendez qu'elle soit stable</b> avant de prendre la position du comité.</p>
    <p>Réglez la <b>déclinaison magnétique</b> dans Réglages si vous comparez avec un compas de relèvement (environ +3° E en Suisse).</p>
   </div>
  </div>
