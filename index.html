@@ -33,14 +33,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,
 body.scrolled .nav{border-bottom-color:var(--soft)}
 .navin{min-height:44px;display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;font:600 17px/1 -apple-system,system-ui,sans-serif}
 #ntitle,#nsum{transition:opacity .2s}
-body:not(.scrolled):not([data-page=cap]) :is(#ntitle,#nsum){opacity:0}
 #nsum{font:500 12px/1.1 var(--round);color:var(--mute);font-variant-numeric:tabular-nums}
 .lt{max-width:560px;margin:0 auto 12px;padding-inline:4px}
 .lt h1{margin:0;font:700 34px/1.15 -apple-system,system-ui,sans-serif;letter-spacing:.01em}
 #lsum{font:500 15px/1.3 var(--round);color:var(--mute);font-variant-numeric:tabular-nums;margin-top:2px}
-body[data-page=cap] .lt{display:none}
+.lt{display:none}
 #lsum{display:none}
-@media(max-height:700px){body[data-page=dist] .lt{display:none}body[data-page=dist] #ntitle{opacity:1!important}}
 
 /* ---- lecture du cap ---- */
 .read{text-align:center;margin-top:2px}
@@ -83,8 +81,8 @@ select{font:400 17px/1.2 -apple-system,system-ui,sans-serif;width:100%;min-heigh
 button,.btn{font:500 17px/1.2 -apple-system,system-ui,sans-serif;min-height:48px;border-radius:999px;border:0;background:var(--fill);color:var(--sea);cursor:pointer;padding:6px 16px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
 button:active,.btn:active{background-image:linear-gradient(var(--press),var(--press));transform:scale(.96)}
 button:disabled{opacity:.4;cursor:default;transform:none}
-.pri{background:var(--seafill);color:#fff;font-weight:600}
-.hot{background:var(--buoy);color:#fff;font-weight:600}
+.pri{background:var(--seafill);color:#fff;font-weight:600;min-height:50px}
+.hot{background:var(--buoy);color:#fff;font-weight:600;min-height:50px}
 .step{display:grid;grid-template-columns:repeat(2,48px) minmax(0,1fr) repeat(2,48px);gap:6px;align-items:center}
 .step button,.step3 button{font:600 18px/1 var(--round);color:var(--ink);padding:0}
 .step3{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:5px;align-items:center}
@@ -143,10 +141,9 @@ td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric
 .ll .row{padding-right:0;min-height:46px}
 .ll .row+.row{border-top:.5px solid var(--soft)}
 .ll input{width:62%;font:500 18px/1.2 var(--round);padding:7px 12px;text-align:right}
-#bbtns .btns{gap:6px}
+#bbtns .btns{gap:8px}
 #p-gps .card{gap:10px}
 .coord small{white-space:normal}
-#bbtns .btns :is(button,.btn){min-height:44px}
 .row>span:first-child{flex:1 1 auto}
 .row .sub{display:block;font-size:12px;color:var(--mute);line-height:1.2}
 #offf .row{min-height:48px}
@@ -319,7 +316,7 @@ html.t-dark{color-scheme:dark}
 <div id="bnone" class="msg">Prenez d'abord la position du comité.</div>
 <div id="bres" class="coord" hidden><span id="bcoord"></span><small id="bdec"></small></div>
 <div id="bbtns" hidden>
-<button class="hot" id="go" style="width:100%;min-height:52px;font-size:18px;margin-bottom:6px">Guider vers la bouée</button>
+<button class="hot" id="go" style="width:100%;margin-bottom:8px">Guider vers la bouée</button>
 <div class="btns">
 <button id="copy" aria-label="Copier les coordonnées">Copier</button>
 <button id="gpx" aria-label="Envoyer un fichier GPX (Navionics…)">Navionics</button>
@@ -838,7 +835,7 @@ function showPage(p){
  window.scrollTo(0,0);onScroll();save();if(p==='cap')draw();
 }
 showPage(st.page);
-function onScroll(){document.body.classList.toggle('scrolled',scrollY>(st.page==='cap'?2:44))}
+function onScroll(){document.body.classList.toggle('scrolled',scrollY>2)}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 render();
 
