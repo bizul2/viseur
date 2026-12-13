@@ -45,6 +45,11 @@ body.scrolled .nav{border-bottom-color:var(--soft)}
 .lab{color:var(--mute);font-size:15px}
 #rcap{font:600 clamp(56px,17vw,72px)/1.05 var(--round);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #rsub{color:var(--mute);font-size:14px;line-height:1.2}
+body.winding #rcap,body.winding #rlbl,body.winding #wtag{color:var(--wind)}
+body.winding .readcard{box-shadow:0 0 0 2px var(--wind)}
+.wbox{position:relative;display:block;min-width:0}
+.wbox span{position:absolute;top:5px;left:0;right:0;text-align:center;font:700 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wind);pointer-events:none}
+.wbox input{width:100%;color:var(--wind);padding-top:12px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:.5px solid var(--soft)}
 .stats div{padding:8px 4px 0;text-align:center}
 .stats div+div{border-left:.5px solid var(--soft)}
@@ -301,7 +306,7 @@ body:has(#rotate){overflow:hidden}}
 <div class="field">
 <div class="step">
 <button data-w="-10">−10</button><button data-w="-1">−1</button>
-<input id="wind" type="number" inputmode="numeric" min="0" max="359" value="220" aria-label="Direction d'où vient le vent (°)">
+<label class="wbox"><span>Vent</span><input id="wind" type="number" inputmode="numeric" min="0" max="359" value="220" aria-label="Direction d'où vient le vent (°)"></label>
 <button data-w="1">+1</button><button data-w="10">+10</button>
 </div>
 <button class="pri" id="aimwind">Viser le vent avec l'iPhone</button>
@@ -581,6 +586,8 @@ function render(){
  $('rcap').textContent=f3(b);
  $('wtag').textContent=f3(st.wind);$('sdist').textContent=fmt(st.dist,2)+' '+ulab();$('sret').textContent=f3(b+180);
  $('rsub').textContent=card(b)+(st.decl?' · compas '+f3(b-st.decl):'');
+ // pendant qu'on tourne la rose, le grand chiffre montre le vent qu'on règle
+ if(document.body.classList.contains('winding')){$('rlbl').textContent='Réglage du vent';$('rcap').textContent=f3(st.wind);$('rsub').textContent='Vent du '+card(st.wind)+' · cap bouée '+f3(b)}
  $('nsum').textContent=$('lsum').textContent=m.s+' · cap '+f3(b)+' · '+fmt(st.dist,2)+' '+ulab()+' · vent '+f3(st.wind);
  for(const x of document.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',x.dataset.m===st.mode);
  for(const x of document.querySelectorAll('[data-u]'))x.setAttribute('aria-pressed',x.dataset.u===st.unit);
@@ -651,6 +658,7 @@ const paint=()=>{frame=0;render()};
 svg.addEventListener('pointerdown',e=>{
  const p=polar(e);if(p.d<0.18||grab)return;
  grab={id:e.pointerId,last:p.a,acc:0,w0:st.wind};
+ document.body.classList.add('winding');render();
  try{svg.setPointerCapture(e.pointerId)}catch(_){}
  e.preventDefault();
 });
@@ -661,7 +669,7 @@ svg.addEventListener('pointermove',e=>{
  const w=r360(grab.w0+grab.acc);
  if(w!==st.wind){st.wind=w;if(!frame)frame=requestAnimationFrame(paint)}
 });
-const release=e=>{if(grab&&e.pointerId===grab.id){grab=null;if(frame){cancelAnimationFrame(frame);frame=0}render()}};
+const release=e=>{if(grab&&e.pointerId===grab.id){grab=null;document.body.classList.remove('winding');if(frame){cancelAnimationFrame(frame);frame=0}render()}};
 svg.addEventListener('pointerup',release);
 svg.addEventListener('pointercancel',release);
 svg.addEventListener('lostpointercapture',release);
