@@ -46,6 +46,9 @@ body.scrolled .nav{border-bottom-color:var(--soft)}
 #rcap{font:600 clamp(56px,17vw,72px)/1.05 var(--round);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #rsub{color:var(--mute);font-size:14px;line-height:1.2}
 body.winding #rcap,body.winding #rlbl,body.winding #wtag{color:var(--wind)}
+body.angling #rcap,body.angling #rlbl{color:var(--sea)}
+body.angling .readcard{box-shadow:0 0 0 2px var(--sea)}
+#off{color:var(--sea)}
 body.winding .readcard{box-shadow:0 0 0 2px var(--wind)}
 .wbox{position:relative;display:block;min-width:0}
 .wbox span{position:absolute;top:5px;left:0;right:0;text-align:center;font:700 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wind);pointer-events:none}
@@ -162,9 +165,9 @@ details.foot[open] summary::after{transform:rotate(90deg)}
 .row>span:first-child{flex:1 1 auto}
 .row .sub{display:block;font-size:12px;color:var(--mute);line-height:1.2}
 #offf .row{min-height:48px}
-body.free #rose{width:clamp(160px,calc(100dvh - 608px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),300px)}
+body.free #rose{width:clamp(160px,calc(100dvh - 614px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),300px)}
 #p-cap #offf{padding:0 0 0 16px}
-@media(max-height:740px){body.free #rose{width:clamp(130px,calc(100dvh - 548px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),210px)}#offf .row{min-height:40px}#offf .sub{display:none}#offf .pm button{min-height:32px}body.free #p-cap{gap:8px}}
+@media(max-height:740px){body.free #rose{width:clamp(130px,calc(100dvh - 554px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),210px)}#offf .row{min-height:40px}#offf .sub{display:none}#offf .pm button{min-height:32px}body.free #p-cap{gap:8px}}
 .row select{width:auto;max-width:62%;min-height:44px;padding:0 24px 0 0;background-color:transparent;background-position:right 0 center;color:var(--gray);text-align:right;text-align-last:right;font-size:17px}
 .row .units{width:200px;flex:none}
 .row .units button{min-height:32px;font-size:13px}
@@ -587,6 +590,7 @@ function render(){
  $('wtag').textContent=f3(st.wind);$('sdist').textContent=fmt(st.dist,2)+' '+ulab();$('sret').textContent=f3(b+180);
  $('rsub').textContent=card(b)+(st.decl?' · compas '+f3(b-st.decl):'');
  // pendant qu'on tourne la rose, le grand chiffre montre le vent qu'on règle
+ if(document.body.classList.contains('angling')){const o=st.off;$('rlbl').textContent='Réglage de l\'angle';$('rcap').textContent=(o>0?'+':o<0?'−':'')+Math.abs(o)+'°';$('rsub').textContent=(o===0?'face au vent':o>0?'à droite face au vent':'à gauche face au vent')+' · cap bouée '+f3(b)}
  if(document.body.classList.contains('winding')){$('rlbl').textContent='Réglage du vent';$('rcap').textContent=f3(st.wind);$('rsub').textContent='Vent du '+card(st.wind)+' · cap bouée '+f3(b)}
  $('nsum').textContent=$('lsum').textContent=m.s+' · cap '+f3(b)+' · '+fmt(st.dist,2)+' '+ulab()+' · vent '+f3(st.wind);
  for(const x of document.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',x.dataset.m===st.mode);
@@ -799,13 +803,20 @@ function renderCheck(){
 }
 
 // ---------- saisies ----------
+// réglage en cours : le grand chiffre de la page Cap montre la valeur qu'on modifie, puis revient au cap
+const holdT={};
+function hold(cls,k){document.body.classList.add(cls);clearTimeout(holdT[cls]);
+ holdT[cls]=setTimeout(()=>{if(document.activeElement!==$(k)){document.body.classList.remove(cls);render()}},1800)}
+for(const [k,cls] of [['off','angling'],['wind','winding']]){
+ $(k).addEventListener('focus',()=>{document.body.classList.add(cls);render()});
+ $(k).addEventListener('blur',()=>{document.body.classList.remove(cls);render()})}
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  const d=t.dataset;
  if(d.p){showPage(d.p);return}
- if(d.w)st.wind=r360(st.wind+ +d.w);
+ if(d.w){st.wind=r360(st.wind+ +d.w);hold('winding','wind')}
  else if(d.b)st.bias+= +d.b;
- else if(d.o)st.off=s180(st.off+ +d.o);
+ else if(d.o){st.off=s180(st.off+ +d.o);hold('angling','off')}
  else if(d.m)st.mode=d.m;
  else if(d.u){const M=meters();st.unit=d.u;st.dist=+(M/UNITS[d.u].f).toFixed(d.u==='m'?0:3);dcustom=false}
  else if(d.c)st.dist=+d.c;
