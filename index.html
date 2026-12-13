@@ -542,7 +542,8 @@ function draw(){
  // vent : flèche courte, posée sur le bord de la rose ; le centre reste libre pour la ligne de la bouée
  const [wx,wy]=pt(st.wind,R-3),[wx2,wy2]=pt(st.wind,R*0.7);
  const ux=Math.sin(st.wind*rad),uy=-Math.cos(st.wind*rad),bx0=wx2+ux*18,by0=wy2+uy*18,a1x=bx0-uy*10,a1y=by0+ux*10,a2x=bx0+uy*10,a2y=by0-ux*10;
- h+=`<line x1="${wx}" y1="${wy}" x2="${bx0}" y2="${by0}" stroke="var(--wind)" stroke-width="5.5" stroke-linecap="round"/><path d="M${wx2} ${wy2}L${a1x} ${a1y}L${a2x} ${a2y}Z" fill="var(--wind)" stroke="var(--wind)" stroke-width="2" stroke-linejoin="round"/>`;
+ // dessinée plus bas, par-dessus les chiffres, avec un liseré de la couleur du fond pour bien ressortir
+ const arrow=(col,lw,hw)=>`<line x1="${wx}" y1="${wy}" x2="${bx0}" y2="${by0}" stroke="${col}" stroke-width="${lw}" stroke-linecap="round"/><path d="M${wx2} ${wy2}L${a1x} ${a1y}L${a2x} ${a2y}Z" fill="${col}" stroke="${col}" stroke-width="${hw}" stroke-linejoin="round"/>`;
  // ligne et bouée
  const b=bearing(),rb=R*0.5,[bx,by]=pt(b,rb);
  if(st.mode==='pin'){const [ox,oy]=pt(st.wind+90+st.bias,R*0.45);h+=`<line x1="${c}" y1="${c}" x2="${ox}" y2="${oy}" stroke="var(--mute)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`}
@@ -550,8 +551,10 @@ function draw(){
  h+=`<circle cx="${bx}" cy="${by}" r="10" fill="var(--buoy)" stroke="var(--field)" stroke-width="3"/>`;
  h+=`<g transform="translate(${c} ${c}) rotate(${st.wind})"><path d="M0 -17 C8 -9 8 8 6 14 L-6 14 C-8 8 -8 -9 0 -17Z" fill="var(--sea)" stroke="var(--field)" stroke-width="2"/></g>`;
  // chiffres et lettres à l'intérieur du cercle : la rose prend toute la largeur
- for(let a=30;a<360;a+=30){if(a%90===0)continue;const [x,y]=pt(a,R-12-fs);h+=tx(x,y,a,'var(--mute)',fs,500)}
- for(const [a,t] of [[0,'N'],[90,'E'],[180,'S'],[270,'O']]){const [x,y]=pt(a,R-14-fs);h+=tx(x,y,t,'var(--ink)',fs+4,700)}
+ // le chiffre caché par la flèche du vent est omis : la flèche indique déjà cette direction
+ for(let a=30;a<360;a+=30){if(a%90===0||Math.abs(s180(a-st.wind))<12)continue;const [x,y]=pt(a,R-12-fs);h+=tx(x,y,a,'var(--mute)',fs,500)}
+ for(const [a,t] of [[0,'N'],[90,'E'],[180,'S'],[270,'O']]){if(Math.abs(s180(a-st.wind))<10)continue;const [x,y]=pt(a,R-14-fs);h+=tx(x,y,t,'var(--ink)',fs+4,700)}
+ h+=arrow('var(--field)',11,7)+arrow('var(--wind)',5.5,2);
  // cap de la bouée : petit, à côté de la bouée, décalé juste assez pour ne jamais couvrir la ligne
  const t=f3(b),lfs=Math.max(13,fs),hw=t.length*lfs*0.3,hh=lfs*0.55,cb=Math.cos(b*rad),sb=Math.sin(b*rad);
  const side=s180(st.wind-b)>0?-1:1,off=hw*Math.abs(cb)+hh*Math.abs(sb)+12;
