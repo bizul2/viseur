@@ -192,6 +192,17 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 .flag.pen{box-shadow:none}
 .fl2{display:flex;flex-direction:column;gap:3px;flex:none}
 .fl2 .flag{width:44px;height:29px}
+.ckmain{text-align:center;padding:4px 0 0}
+.cktime{font:700 76px/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)}
+.cktime.last{color:var(--buoy)}
+.cktime.go{color:var(--wind)}
+.cklbl{font:500 15px/1.3 -apple-system,system-ui,sans-serif;color:var(--mute);margin-top:4px}
+.cknext{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:10px 12px}
+.cknext:empty{display:none}
+.cknext b{display:block;font-size:16px}
+.cknext span{display:block;font-size:14px;color:var(--mute)}
+.ckbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ckbtns .pri:only-child{grid-column:1/-1}
 .tl{display:grid;gap:0;border-radius:16px;padding:2px 12px;background:var(--bg)}
 .tl>div{display:grid;grid-template-columns:62px 58px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:.5px solid var(--soft)}
 .tl>div:first-child{border-top:0}
@@ -379,6 +390,19 @@ body:has(#rotate){overflow:hidden}}
 </div>
 <!-- ===== Page SIGNAUX ===== -->
 <div class="page" id="p-sig" hidden>
+<section class="grp" id="chrono">
+<h2>Chrono de départ</h2>
+<div class="card">
+<div class="ckmain">
+<div class="cktime" id="ctime" aria-live="off">5:00</div>
+<div class="cklbl" id="clbl">Procédure 5-4-1-0</div>
+</div>
+<div class="cknext" id="cnext"></div>
+<div class="ckbtns" id="cbtns"></div>
+<small id="cnote">Sons à chaque signal et bips les 5 dernières secondes. Mettez l'iPhone hors mode silencieux pour les entendre.</small>
+</div>
+</section>
+
 <section class="grp">
 <h2>Procédure de départ</h2>
 <div class="card">
@@ -828,6 +852,50 @@ const PROC=[
  ['0','SERIE','Départ','Pavillon de série amené','1'],
 ];
 $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':''}">${t}${t==='0'?'':'<small style="display:block;font:500 12px -apple-system,system-ui;color:var(--mute)">min</small>'}</div>${flag(f)}<div><b>${n}${snd(s==='L'?'L':s)}</b><span>${d}${s==='L'?' avec 1 son long':' avec 1 son'}.</span></div></div>`).join('');
+
+// ---------- chrono de départ (5-4-1-0) ----------
+{
+ const EV=[ // secondes avant le départ, pavillon, texte, son
+  {t:300,f:'SERIE',n:'Avertissement',d:'Envoyer le pavillon de série',s:'c'},
+  {t:240,f:'P',n:'Préparatoire',d:'Envoyer P (ou I, Z, U, noir)',s:'c'},
+  {t:60,f:'P',n:'Une minute',d:'Amener le pavillon préparatoire',s:'l'},
+  {t:0,f:'SERIE',n:'Départ',d:'Amener le pavillon de série',s:'c'}];
+ let T=+localStorage.getItem('chronoT')||0,timer=0,ac=null,lastS=null;
+ const keep=()=>{try{T?localStorage.setItem('chronoT',T):localStorage.removeItem('chronoT')}catch(e){}};
+ function beep(len,fr){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=fr;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.01);g.gain.setValueAtTime(.35,t+len-.03);g.gain.linearRampToValueAtTime(0,t+len);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}catch(e){}}
+ const fmtT=s=>{const a=Math.abs(s);return Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
+ function btns(){
+  const b=$('cbtns');
+  b.innerHTML=!T?'<button class="pri" data-ck="go">Lancer le décompte (5 min)</button>'
+   :(Date.now()<T?'<button data-ck="sync">Synchroniser</button><button data-ck="stop">Arrêter</button>'
+   :'<button data-ck="next">Série suivante</button><button data-ck="stop">Arrêter</button>')}
+ function tick(){
+  if(!T){$('ctime').textContent='5:00';$('ctime').className='cktime';$('clbl').textContent='Procédure 5-4-1-0 · prêt';$('cnext').innerHTML='';lastS=null;btns();return}
+  const ms=T-Date.now(),s=Math.ceil(ms/1000);
+  $('ctime').textContent=(s<=0?'+':'')+fmtT(s<=0?-s+0:s);
+  $('ctime').className='cktime'+(s<=0?' go':s<=60?' last':'');
+  const nx=EV.find(e=>e.t<s);const cur=EV.filter(e=>e.t>=s).pop();
+  if(s>0&&nx){$('clbl').textContent=cur?'En cours : '+cur.n.toLowerCase():'Avant l\'avertissement';
+   $('cnext').innerHTML=`${flag(nx.f)}<div><b>Dans ${fmtT(s-nx.t)} : ${nx.n}</b><span>${nx.d} · ${nx.s==='l'?'1 son long':'1 son'}</span></div>`}
+  else{$('clbl').textContent='Départ donné il y a';$('cnext').innerHTML=''}
+  if(lastS!==null&&s!==lastS){ // sons, joués une seule fois à chaque seconde franchie
+   for(const e of EV){if(lastS>e.t&&s<=e.t)beep(e.s==='l'?1.6:.5,880);
+    else if(s>e.t&&s-e.t<=5&&lastS!==s)beep(.08,1320)}}
+  if(lastS===null||(lastS>0)!==(s>0))btns();
+  lastS=s}
+ function run(){clearInterval(timer);keep();lastS=null;tick();if(T)timer=setInterval(tick,100)}
+ $('cbtns').addEventListener('click',e=>{const k=e.target.closest('[data-ck]')?.dataset.ck;if(!k)return;
+  if(k==='go'){beep(.01,880);T=Date.now()+300000;if(typeof wake==='function')wake()}
+  else if(k==='sync'){const r=T-Date.now();T=Date.now()+Math.max(60,Math.round(r/60000)*60)*1000}
+  else if(k==='next'){T=T+300000;if(T-Date.now()<60000)T=Date.now()+300000}
+  else if(k==='stop'){if(!confirm('Arrêter le chrono ?'))return;T=0}
+  run()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastS=null;tick()}});
+ run();
+}
 
 const LIST=(rows)=>rows.map(([codes,n,d,s,c])=>`<div${c?` class="${c}"`:''}>${fl(codes)}<div><b>${n}${snd(s)}</b><span>${d}</span></div></div>`).join('');
 $('fprep').innerHTML=LIST([
