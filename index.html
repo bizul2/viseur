@@ -223,6 +223,13 @@ html.t-light{color-scheme:light}
 html.t-dark{color-scheme:dark}
 #theme{position:absolute;right:calc(env(safe-area-inset-right) + 8px);bottom:2px;width:44px;min-height:44px;padding:0;background:transparent;color:var(--sea)}
 #theme svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#rotate{display:none}
+@media (orientation:landscape) and (max-height:500px){
+#rotate{display:flex;position:fixed;inset:0;z-index:999;background:var(--bg);color:var(--ink);flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;font:600 19px/1.3 -apple-system,system-ui,sans-serif;padding:20px}
+#rotate svg{width:64px;height:64px;color:var(--sea);animation:rot 2.4s ease-in-out infinite}
+#rotate small{font-weight:400;font-size:15px;color:var(--mute)}
+body:has(#rotate){overflow:hidden}}
+@keyframes rot{0%,30%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
 </style>
 </head>
 <body>
@@ -842,5 +849,6 @@ render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<div id="rotate" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Tournez l'iPhone en position verticale<small>Viseur s'utilise en mode portrait.</small></div>
 </body>
 </html>
