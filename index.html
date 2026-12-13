@@ -202,7 +202,9 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 .cknext b{display:block;font-size:16px}
 .cknext span{display:block;font-size:14px;color:var(--mute)}
 .ckbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ckbtns .pri:only-child{grid-column:1/-1}
+.ckbtns .pri:only-child,.ckbtns .ckdur,.ckbtns .ckdur+.pri{grid-column:1/-1}
+.ckdur{padding-right:0;min-height:44px}
+.ckdur b{font:600 19px/1.2 var(--round);margin-right:4px}
 .tl{display:grid;gap:0;border-radius:16px;padding:2px 12px;background:var(--bg)}
 .tl>div{display:grid;grid-template-columns:62px 58px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:.5px solid var(--soft)}
 .tl>div:first-child{border-top:0}
@@ -860,7 +862,7 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
   {t:240,f:'P',n:'Préparatoire',d:'Envoyer P (ou I, Z, U, noir)',s:'c'},
   {t:60,f:'P',n:'Une minute',d:'Amener le pavillon préparatoire',s:'l'},
   {t:0,f:'SERIE',n:'Départ',d:'Amener le pavillon de série',s:'c'}];
- let T=+localStorage.getItem('chronoT')||0,timer=0,ac=null,lastS=null;
+ let T=+localStorage.getItem('chronoT')||0,M=+localStorage.getItem('chronoM')||5,timer=0,ac=null,lastS=null;
  const keep=()=>{try{T?localStorage.setItem('chronoT',T):localStorage.removeItem('chronoT')}catch(e){}};
  function beep(len,fr){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
   const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=fr;
@@ -869,11 +871,11 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
  const fmtT=s=>{const a=Math.abs(s);return Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
  function btns(){
   const b=$('cbtns');
-  b.innerHTML=!T?'<button class="pri" data-ck="go">Lancer le décompte (5 min)</button>'
+  b.innerHTML=!T?`<div class="row ckdur"><span>Durée</span><span class="ist"><b>${M} min</b><span class="pm"><button data-ck="m-">−</button><button data-ck="m+">+</button></span></span></div><button class="pri" data-ck="go">Lancer le décompte (${M} min)</button>`
    :(Date.now()<T?'<button data-ck="sync">Synchroniser</button><button data-ck="stop">Arrêter</button>'
    :'<button data-ck="next">Série suivante</button><button data-ck="stop">Arrêter</button>')}
  function tick(){
-  if(!T){$('ctime').textContent='5:00';$('ctime').className='cktime';$('clbl').textContent='Procédure 5-4-1-0 · prêt';$('cnext').innerHTML='';lastS=null;btns();return}
+  if(!T){$('ctime').textContent=M+':00';$('ctime').className='cktime';$('clbl').textContent=M>5?`Avertissement à 5:00 · procédure 5-4-1-0`:'Procédure 5-4-1-0 · prêt';$('cnext').innerHTML='';lastS=null;btns();return}
   const ms=T-Date.now(),s=Math.ceil(ms/1000);
   $('ctime').textContent=(s<=0?'+':'')+fmtT(s<=0?-s+0:s);
   $('ctime').className='cktime'+(s<=0?' go':s<=60?' last':'');
@@ -888,7 +890,8 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
   lastS=s}
  function run(){clearInterval(timer);keep();lastS=null;tick();if(T)timer=setInterval(tick,100)}
  $('cbtns').addEventListener('click',e=>{const k=e.target.closest('[data-ck]')?.dataset.ck;if(!k)return;
-  if(k==='go'){beep(.01,880);T=Date.now()+300000;if(typeof wake==='function')wake()}
+  if(k==='m-'||k==='m+'){M=Math.min(30,Math.max(5,M+(k==='m+'?1:-1)));try{localStorage.setItem('chronoM',M)}catch(e){};btns();tick();return}
+  if(k==='go'){beep(.01,880);T=Date.now()+M*60000;if(typeof wake==='function')wake()}
   else if(k==='sync'){const r=T-Date.now();T=Date.now()+Math.max(60,Math.round(r/60000)*60)*1000}
   else if(k==='next'){T=T+300000;if(T-Date.now()<60000)T=Date.now()+300000}
   else if(k==='stop'){if(!confirm('Arrêter le chrono ?'))return;T=0}
