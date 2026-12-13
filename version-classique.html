@@ -193,9 +193,9 @@ html.t-dark{color-scheme:dark}
 <input id="wind" type="number" inputmode="numeric" min="0" max="359" value="220" aria-label="Direction d'où vient le vent (°)">
 <button data-w="1">+1</button><button data-w="10">+10</button>
 </div>
-<button id="aimwind">Viser le vent avec l'iPhone</button>
+<button id="aimwind">Viser le vent avec le téléphone</button>
 <div id="aimbox" class="msg" hidden>
-Tenez l'iPhone à plat, le haut pointé face au vent.
+Tenez le téléphone à plat, le haut pointé face au vent.
 <div class="din" id="aimhdg">—</div>
 <div class="btns"><button class="pri" id="aimok">Prendre ce cap</button><button id="aimcancel">Annuler</button></div>
 </div>
@@ -316,7 +316,7 @@ Tenez l'iPhone à plat, le haut pointé face au vent.
 <label for="decl">En degrés (E +, W −)</label>
 <input id="decl" type="text" inputmode="decimal" autocomplete="off" step="0.5" value="0">
 </div>
-<small>Le GPS donne des caps vrais. La déclinaison sert à convertir la boussole de l'iPhone et à afficher un cap compas. En France, environ +1° à +2° E.</small>
+<small>Le GPS donne des caps vrais. La déclinaison sert à convertir la boussole du téléphone et à afficher un cap compas. En France, environ +1° à +2° E.</small>
 </section>
 </div>
 <!-- ===== Page SIGNAUX ===== -->
@@ -607,7 +607,7 @@ function guideUpdate(){
  const c=fix.coords,me={lat:c.latitude,lon:c.longitude};
  const d=dist(me,T),b=brg(me,T),spdKn=c.speed!=null&&c.speed>=0?c.speed*3600/NM:null,cog=c.heading!=null&&!isNaN(c.heading)&&spdKn>0.8?c.heading:null;
  let rot=b,mode;
- if(heading!==null){rot=b-heading;mode='Flèche selon la boussole : iPhone à plat, haut vers l\'avant du bateau'}
+ if(heading!==null){rot=b-heading;mode='Flèche selon la boussole : téléphone à plat, haut vers l\'avant du bateau'}
  else if(cog!==null){rot=b-cog;mode='Flèche selon la route GPS : avancez pour qu\'elle soit juste'}
  else mode='Nord en haut : la flèche indique le cap vrai';
  const here=d<=Math.max(15,c.accuracy||0);
