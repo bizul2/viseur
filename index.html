@@ -211,6 +211,7 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 .flist>div.sub.last{margin-bottom:8px}
 .flist>div:has(+.sub){padding-bottom:6px}
 .sub .flag{width:44px;height:29px}
+.sub .flag.pan{width:36px;height:36px;box-shadow:none;border-radius:0;justify-self:center}
 .sub b{font-size:15px}
 .sub span{font-size:13.5px;line-height:1.3}
 .src{display:block;text-align:center;padding:0 8px;font-size:13px}
@@ -780,12 +781,6 @@ const PG=(pts,c)=>`<polygon points="${pts}" fill="${c}"/>`;
 const BLUE='#1f4fa0',RED='#d62a2a',YEL='#ffcf1a',BLK='#111',WHT='#fff';
 const GRN='#1e9b3c';
 const FLAGS={
- // panneaux de la règle 33 (affichés avec C)
- TRI:R_(0,0,60,40,WHT)+PG('30,7 48,33 12,33',GRN),
- RECT:R_(0,0,60,40,WHT)+R_(14,10,32,20,RED),
- PLUS:R_(0,0,60,40,WHT)+R_(26,8,8,24,BLK)+R_(18,16,24,8,BLK),
- MOINS:R_(0,0,60,40,WHT)+R_(16,16,28,8,BLK),
- CAP:R_(0,0,60,40,WHT)+'<text x="30" y="28" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-weight="700" font-size="19" fill="#111">245</text>',
  P:R_(0,0,60,40,BLUE)+R_(20,13.3,20,13.4,WHT),
  I:R_(0,0,60,40,YEL)+`<circle cx="30" cy="20" r="10" fill="${BLK}"/>`,
  Z:PG('0,0 60,0 30,20',YEL)+PG('60,0 60,40 30,20',BLUE)+PG('0,40 60,40 30,20',RED)+PG('0,0 0,40 30,20',BLK),
@@ -805,7 +800,15 @@ const FLAGS={
  BLEU:R_(0,0,60,40,BLUE),
  SERIE:R_(0,0,60,40,'#eef2f4')+`<text x="30" y="21" text-anchor="middle" dominant-baseline="central" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700" fill="#45576a">Série</text>`,
 };
+// panneaux de la règle 33, dessinés comme dans le livre des règles
+const PAN={
+ TRI:'<polygon points="20,2.5 37,37.5 3,37.5" fill="#52976b" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>',
+ RECT:'<rect x="2.5" y="2.5" width="35" height="35" fill="#e5352a" stroke="#111" stroke-width="1.6"/>',
+ MOINS:'<rect x="2.5" y="2.5" width="35" height="35" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M11 20h18" stroke="#111" stroke-width="2.6"/>',
+ PLUS:'<rect x="2.5" y="2.5" width="35" height="35" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M11 20h18M20 11v18" stroke="#111" stroke-width="2.6"/>',
+ CAP:'<rect x="2.5" y="2.5" width="35" height="35" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="20" y="25" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-weight="700" font-size="13" fill="#111">245</text>'};
 function flag(code){
+ if(PAN[code])return `<svg class="flag pan" viewBox="0 0 40 40" aria-hidden="true">${PAN[code]}</svg>`;
  if(code==='AP'||code==='SUB1'){
   const id='fc'+(++clipN);
   const shape=code==='AP'?'0,0 60,10 60,30 0,40':'0,0 60,20 0,40';
@@ -852,8 +855,8 @@ $('fcourse').innerHTML=LIST([
  [['CAP'],'Cap','Nouveau cap compas vers la marque suivante.','','sub'],
  [['TRI'],'Triangle vert','Marque déplacée vers la droite (tribord).','','sub'],
  [['RECT'],'Rectangle rouge','Marque déplacée vers la gauche (bâbord).','','sub'],
- [['PLUS'],'Signe +','Bord vers la marque rallongé.','','sub'],
- [['MOINS'],'Signe −','Bord vers la marque raccourci.','','sub last'],
+ [['MOINS'],'Signe −','Bord vers la marque raccourci.','','sub'],
+ [['PLUS'],'Signe +','Bord vers la marque rallongé.','','sub last'],
  [['M'],'M — Marque manquante','L\'objet qui porte ce pavillon remplace une marque manquante : contournez-le.'],
  [['L'],'L — À portée de voix','Sur l\'eau : venez à portée de voix ou suivez ce bateau. À terre : avis affiché.','1'],
  [['Y'],'Y — Gilets obligatoires','Portez un équipement individuel de flottabilité.','1'],
