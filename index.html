@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Viseur">
-<meta name="theme-color" content="#f2f2f7">
+<meta name="theme-color" content="#dfe4ea">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -16,12 +16,12 @@
 <style>
 /* ===== Essai « style Apple » : couleurs et contrôles du système iOS ===== */
 :root{color-scheme:light dark;
---bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--field:var(--card);
---fill:light-dark(#7676801f,#7676803d);--fill2:light-dark(#fff,#636366);--panel:var(--fill);
---ink:light-dark(#000,#fff);--mute:light-dark(#3c3c4399,#ebebf599);--soft:light-dark(#c6c6c8,#38383a);--gray:light-dark(#8e8e93,#8d8d93);
+--bg:light-dark(#dfe4ea,#000);--card:light-dark(#fff,#1c1c1e);--field:var(--card);
+--fill:light-dark(#76768033,#7676803d);--fill2:light-dark(#fff,#636366);--panel:var(--fill);
+--ink:light-dark(#000,#fff);--mute:light-dark(#3c3c43cc,#ebebf599);--soft:light-dark(#b3b8c0,#38383a);--gray:light-dark(#636368,#8d8d93);
 --sea:light-dark(#1b6d99,#5cb2e3);--seafill:light-dark(#1b6d99,#1f74aa);--petrol:var(--sea);
 --buoy:light-dark(#d9531f,#ff8a4c);--wind:light-dark(#1b7a6d,#5fd0bf);
---press:light-dark(#0000001c,#ffffff26);--bar:light-dark(#f8f8fa,#121214);
+--press:light-dark(#0000001c,#ffffff26);--bar:light-dark(#f4f6f9,#121214);
 --round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--bg)}
@@ -58,7 +58,7 @@ main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right)
 #p-cap{gap:12px}
 .grp{display:grid;gap:7px}
 .grp>h2{margin:0 0 0 18px;font:400 13px/1.3 -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
-.card{background:var(--card);border-radius:22px;padding:14px 16px;display:grid;gap:12px}
+.card{background:var(--card);border-radius:22px;padding:14px 16px;display:grid;gap:12px;box-shadow:0 1px 3px light-dark(#00000014,transparent)}
 .readcard{padding-top:10px;padding-bottom:10px}
 .card table:empty{display:none}
 .card small{font-size:13px;line-height:1.35}
@@ -816,7 +816,7 @@ const MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',SUN='<cir
 function applyTheme(){const d=isDark(),h=document.documentElement;
  h.classList.toggle('t-dark',st.theme==='dark');h.classList.toggle('t-light',st.theme==='light');
  $('theme').querySelector('svg').innerHTML=d?SUN:MOON;$('theme').setAttribute('aria-label',d?'Passer en clair':'Passer en sombre');
- themeMeta.content=d?'#000000':'#f2f2f7';draw()}
+ themeMeta.content=d?'#000000':'#dfe4ea';draw()}
 $('theme').addEventListener('click',()=>{st.theme=isDark()?'light':'dark';applyTheme();save()});
 sysDark.addEventListener('change',applyTheme);
 applyTheme();
