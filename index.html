@@ -114,7 +114,20 @@ td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric
 .lres span{font-size:14px;color:var(--mute)}
 .msg{background:var(--fill);border-radius:14px;padding:10px 14px;font-size:15px}
 .msg.err{background:light-dark(#ff3b301f,#ff453a33)}
-#aimbox .din{font-size:38px;line-height:1.2;text-align:center}
+/* panneau « Viser le vent » : monte du bas, comme une feuille iOS */
+.sheet{position:fixed;inset:0;z-index:9;background:#00000059;display:flex;align-items:flex-end;justify-content:center;animation:shfade .2s ease-out}
+.sheetin{width:100%;max-width:560px;background:var(--card);border-radius:30px 30px 0 0;padding:8px 20px calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:8px;text-align:center;animation:shup .35s cubic-bezier(.2,.9,.3,1.05);box-shadow:0 -6px 30px #00000026}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--soft);margin:0 auto 6px}
+.shtitle{font:600 17px/1.2 -apple-system,system-ui,sans-serif}
+.shhint{margin:0;color:var(--mute);font-size:15px;line-height:1.35}
+#aimdial{width:120px;height:120px;margin:4px auto 0;display:block}
+#aimrot{transition:transform .15s linear}
+#aimhdg{font:600 76px/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--wind)}
+#aimsub{color:var(--mute);font-size:15px;min-height:1.4em}
+.sheetin .btns{margin-top:8px}
+@keyframes shup{from{transform:translateY(100%)}}
+@keyframes shfade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet,.sheetin{animation:none}#aimrot{transition:none}}
 
 /* page Réglages : lignes façon app Réglages */
 .list{padding:0 0 0 16px;gap:0}
@@ -124,6 +137,22 @@ td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric
 .row input{width:84px;font:500 17px/1.2 var(--round);background:transparent;padding:6px 0;text-align:right;color:var(--gray)}
 .row input:focus{color:var(--sea)}
 .foot{margin:0;padding:0 18px;font-size:13px;line-height:1.35;color:var(--mute)}
+.foot b{color:var(--ink);font-weight:600}
+.row>span:first-child{flex:1 1 auto}
+.row select{width:auto;max-width:62%;min-height:44px;padding:0 24px 0 0;background-color:transparent;background-position:right 0 center;color:var(--gray);text-align:right;text-align-last:right;font-size:17px}
+.row .units{width:200px;flex:none}
+.row .units button{min-height:32px;font-size:13px}
+.ist{display:flex;align-items:center;gap:8px;flex:none}
+.ist input{width:58px;font:600 19px/1.2 var(--round);background:transparent;padding:6px 0;text-align:right;color:var(--ink)}
+.ist .u{color:var(--gray);margin-left:-6px}
+.pm{display:inline-flex;background:var(--fill);border-radius:999px;flex:none}
+.pm button{min-height:38px;width:48px;padding:0;background:transparent;color:var(--ink);font:400 24px/1 -apple-system,system-ui,sans-serif;border-radius:999px;position:relative}
+.pm button+button::before{content:"";position:absolute;left:0;top:9px;bottom:9px;border-left:1px solid var(--soft)}
+.list>.lres{margin-right:16px;border-bottom:0}
+.list>.rowbtn{padding:0 16px 14px 0}
+.rowbtn button{width:100%}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 
 @media(max-height:740px){#p-cap .seg4 button{min-height:32px}#rcap{font-size:52px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#aimwind{min-height:40px}#rose{width:clamp(150px,calc(100dvh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
 
@@ -216,11 +245,6 @@ html.t-dark{color-scheme:dark}
 <button data-w="1">+1</button><button data-w="10">+10</button>
 </div>
 <button id="aimwind">Viser le vent avec l'iPhone</button>
-<div id="aimbox" class="msg" hidden>
-Tenez l'iPhone à plat, le haut pointé face au vent.
-<div class="din" id="aimhdg">—</div>
-<div class="btns"><button class="pri" id="aimok">Prendre ce cap</button><button id="aimcancel">Annuler</button></div>
-</div>
 </div>
 </section>
 </div>
@@ -228,66 +252,35 @@ Tenez l'iPhone à plat, le haut pointé face au vent.
 <!-- ===== Page DISTANCE ===== -->
 <div class="page" id="p-dist" hidden>
 <section class="grp">
-<h2>Distance</h2>
-<div class="card">
-<div class="drow">
-<input id="dist" type="text" inputmode="decimal" autocomplete="off" step="0.05" min="0" value="0.6" aria-label="Distance">
-<div class="units" id="units"></div>
+<h2>Distance de la bouée</h2>
+<div class="card list">
+<div class="row"><span>Unité</span><div class="units" id="units"></div></div>
+<label class="row" for="dsel"><span>Distance</span><select id="dsel"></select></label>
+<label class="row" for="dist" id="drow" hidden><span>Autre distance</span><span class="rv"><input id="dist" type="text" inputmode="decimal" autocomplete="off" value="0.6"><span id="dunit"></span></span></label>
 </div>
-<div class="chips" id="chips"></div>
-</div>
+<p class="foot" id="dconv"></p>
 </section>
 
 <section class="grp">
 <h2>Longueur de ligne de départ</h2>
-<div class="card">
-<div class="field">
-<label for="boat">Type de bateau</label>
-<select id="boat"></select>
-</div>
-<div class="field">
-<label for="nb">Nombre de bateaux</label>
-<div class="step">
-<button data-n="-5">−5</button><button data-n="-1">−1</button>
-<input id="nb" type="number" inputmode="numeric" min="1" value="20">
-<button data-n="1">+1</button><button data-n="5">+5</button>
-</div>
-</div>
-<div class="lrow">
-<div class="field"><label for="loa">Longueur (m)</label><input id="loa" type="text" inputmode="decimal" autocomplete="off" value="4,24"></div>
-<div class="field"><label for="fac">Facteur</label><div class="step3"><button data-f="-0.5">−</button><input id="fac" type="text" inputmode="decimal" autocomplete="off" value="1,5"><button data-f="0.5">+</button></div></div>
-</div>
+<div class="card list">
+<label class="row" for="boat"><span>Bateau</span><select id="boat"></select></label>
+<div class="row"><span>Nombre de bateaux</span><span class="ist"><input id="nb" type="number" inputmode="numeric" min="1" value="20" aria-label="Nombre de bateaux"><span class="pm"><button data-n="-1" aria-label="Un bateau de moins">−</button><button data-n="1" aria-label="Un bateau de plus">+</button></span></span></div>
+<label class="row" for="loa"><span>Longueur du bateau</span><span class="rv"><input id="loa" type="text" inputmode="decimal" autocomplete="off" value="4,24">m</span></label>
+<div class="row"><span>Facteur</span><span class="ist"><input id="fac" type="text" inputmode="decimal" autocomplete="off" value="1,5" aria-label="Facteur"><span class="pm"><button data-f="-0.5" aria-label="Diminuer le facteur">−</button><button data-f="0.5" aria-label="Augmenter le facteur">+</button></span></span></div>
 <div class="lres"><b id="lline">—</b><span id="lcalc"></span></div>
-<button class="pri" id="luse">Utiliser pour la ligne de départ</button>
-<small>Règle World Sailing et FFVoile : nombre de bateaux × longueur du bateau × facteur. Facteur 1,5 pour les dériveurs, 2 pour les skiffs et catamarans, 3 pour les planches. À augmenter par vent ou mer forts, ou avec du courant.</small>
+<div class="rowbtn"><button class="pri" id="luse">Utiliser pour la ligne de départ</button></div>
 </div>
-</section>
-
-<section class="grp">
-<h2>Conversions</h2>
-<div class="card">
-<table id="conv"></table>
-<table id="time"></table>
-</div>
+<p class="foot">Règle World Sailing et FFVoile : bateaux × longueur × facteur. Facteur 1,5 pour les dériveurs, 2 pour les skiffs et catamarans, 3 pour les planches. À augmenter par vent fort, avec des vagues ou du courant.</p>
 </section>
 
 <section class="grp">
 <h2>Correction de ligne</h2>
-<div class="card">
-<div class="field" id="offf" hidden>
-<label for="off">Angle par rapport au vent (°)</label>
-<input id="off" type="number" inputmode="numeric" value="90" min="-180" max="180">
+<div class="card list">
+<div class="row"><span>Biais de ligne</span><span class="ist"><input id="bias" type="number" inputmode="numeric" value="0" aria-label="Biais de ligne en degrés"><span class="u">°</span><span class="pm"><button data-b="-1" aria-label="Moins un degré">−</button><button data-b="1" aria-label="Plus un degré">+</button></span></span></div>
+<div class="row" id="offf" hidden><span>Angle par rapport au vent</span><span class="ist"><input id="off" type="number" inputmode="numeric" value="90" min="-180" max="180" aria-label="Angle par rapport au vent en degrés"><span class="u">°</span></span></div>
 </div>
-<div class="field">
-<label for="bias">Correction / biais de ligne (°)</label>
-<div class="step">
-<button data-b="-5">−5</button><button data-b="-1">−1</button>
-<input id="bias" type="number" inputmode="numeric" value="0">
-<button data-b="1">+1</button><button data-b="5">+5</button>
-</div>
-<small>+ tourne le cap dans le sens horaire. 0 = ligne parfaitement perpendiculaire au vent.</small>
-</div>
-</div>
+<p class="foot">+ tourne le cap dans le sens horaire. 0 = ligne perpendiculaire au vent.</p>
 </section>
 </div>
 
@@ -350,7 +343,7 @@ Tenez l'iPhone à plat, le haut pointé face au vent.
 <div class="card list">
 <label class="row" for="decl"><span>Déclinaison (E +, W −)</span><span class="rv"><input id="decl" type="text" inputmode="decimal" autocomplete="off" step="0.5" value="0">°</span></label>
 </div>
-<p class="foot">Le GPS donne des caps vrais. La déclinaison sert à convertir la boussole de l'iPhone et à afficher un cap compas. En France, environ +1° à +2° E.</p>
+<p class="foot">Le GPS donne des caps vrais. La déclinaison sert à convertir la boussole de l'iPhone et à afficher un cap compas. En Suisse, environ +3° E.</p>
 </section>
 </div>
 <!-- ===== Page SIGNAUX ===== -->
@@ -404,6 +397,18 @@ Tenez l'iPhone à plat, le haut pointé face au vent.
 <button data-p="sig"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>Signaux</button>
 <button data-p="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Réglages</button>
 </nav>
+
+<div id="aimbox" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Viser le vent">
+<div class="sheetin">
+<div class="grab"></div>
+<b class="shtitle">Viser le vent</b>
+<p class="shhint">Tenez l'iPhone à plat, le haut pointé face au vent. Le chiffre suit vos mouvements.</p>
+<svg id="aimdial" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="56" fill="none" stroke="var(--soft)" stroke-width="2"/><g id="aimrot"><text y="-40" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="var(--ink)" font-family="-apple-system,system-ui">N</text><path d="M0 -31 3 -24 -3 -24Z" fill="var(--buoy)"/></g><path d="M0 -52V-6" stroke="var(--wind)" stroke-width="5" stroke-linecap="round"/><path d="M-9 -14 0 0 9 -14" fill="none" stroke="var(--wind)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div id="aimhdg" class="din">…</div>
+<div id="aimsub">Recherche de la boussole…</div>
+<div class="btns"><button id="aimcancel">Annuler</button><button class="pri" id="aimok">Prendre ce cap</button></div>
+</div>
+</div>
 
 <div id="guide" hidden>
 <div class="gt"><span id="gtitle">Guidage</span><button id="stop">Fermer</button></div>
@@ -476,6 +481,9 @@ $('modes').innerHTML=MODES.map(m=>`<button data-m="${m.k}">${m.s}</button>`).joi
 $('boat').innerHTML=BOATS.map(b=>`<option value="${b.k}">${b.n}${b.l?' · '+fmt(b.l,2)+' m':''}</option>`).join('');
 $('units').innerHTML=Object.keys(UNITS).map(u=>`<button data-u="${u}">${UNITS[u].n}</button>`).join('');
 
+let dcustom=false;
+$('dist').addEventListener('input',()=>{dcustom=true});
+$('dsel').addEventListener('change',()=>{const v=$('dsel').value;if(v==='x'){dcustom=true;render();$('dist').focus();$('dist').select()}else{dcustom=false;st.dist=+v;render()}});
 const offset=()=>{const m=MODES.find(x=>x.k===st.mode);return (m.off===null?st.off:m.off)+st.bias};
 const bearing=()=>n360(Math.round(st.wind+offset()));
 const meters=()=>st.dist*UNITS[st.unit].f;
@@ -491,15 +499,16 @@ function render(){
  for(const x of document.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',x.dataset.m===st.mode);
  for(const x of document.querySelectorAll('[data-u]'))x.setAttribute('aria-pressed',x.dataset.u===st.unit);
  $('offf').hidden=st.mode!=='free';
- $('chips').innerHTML=u.chips.map(c=>`<button data-c="${c}">${fmt(c,2)}</button>`).join('');
- $('conv').innerHTML=[['Milles nautiques',fmt(M/NM,3)+' M'],['Kilomètres',fmt(M/1000,3)+' km'],['Mètres',fmt(M,0)+' m']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+ const hit=u.chips.find(c=>Math.abs(c-st.dist)<1e-9),custom=dcustom||hit===undefined;
+ $('dsel').innerHTML=u.chips.map(c=>`<option value="${c}">${fmt(c,2)} ${ulab()}</option>`).join('')+'<option value="x">Autre distance…</option>';
+ $('dsel').value=custom?'x':String(hit);$('drow').hidden=!custom;$('dunit').textContent=ulab();
  const L=Math.round(st.nb*st.loa*st.fac);
  $('boat').value=st.boat;
  $('lline').textContent=L>0?fmt(L,0)+' m':'—';
  $('lcalc').textContent=`${st.nb} bateaux × ${fmt(st.loa,2)} m × ${fmt(st.fac,2)}`+(L>0?` · ${fmt(L/NM,2)} M`:'');
  $('luse').disabled=!(L>0);
  const sec=st.spd>0?Math.round(M/NM/st.spd*3600):0,mn=Math.floor(sec/60),s=sec%60;
- $('time').innerHTML=st.spd>0?`<tr><td>Trajet à ${fmt(st.spd,1)} nds</td><td>${mn} min ${String(s).padStart(2,'0')} s</td></tr>`:'';
+ $('dconv').innerHTML=`Soit <b>${fmt(M/NM,2)} M</b> · <b>${fmt(M/1000,2)} km</b> · <b>${fmt(M,0)} m</b>`+(st.spd>0?`<br>Trajet à ${fmt(st.spd,1)} nds : <b>${mn} min ${String(s).padStart(2,'0')} s</b>`:'');
  for(const k of ['wind','bias','dist','spd','decl','off','nb','loa','fac'])if(document.activeElement!==$(k))$(k).value=$(k).type==='text'?String(st[k]).replace('.',','):st[k];
  if(st.com){if(document.activeElement!==$('clat'))$('clat').value=dm(st.com.lat,true);if(document.activeElement!==$('clon'))$('clon').value=dm(st.com.lon,false)}
  const T=target();
@@ -610,7 +619,7 @@ function onOrient(e){
  else if(e.absolute&&e.alpha!=null)h=360-e.alpha;
  if(h===null)return;
  heading=n360(h+(+st.decl||0));
- if(!$('aimbox').hidden)$('aimhdg').textContent='Vent du '+f3(heading);
+ if(!$('aimbox').hidden){$('aimhdg').textContent=f3(heading);$('aimsub').textContent='Vent du '+card(heading)+(st.decl?' · cap vrai':'');$('aimrot').style.transform=`rotate(${-heading}deg)`}
  guideUpdate();
 }
 async function startCompass(){
@@ -625,11 +634,12 @@ async function startCompass(){
  }catch(e){return false}
 }
 $('aimwind').addEventListener('click',async()=>{
- $('aimbox').hidden=false;$('aimhdg').textContent='…';
- if(!await startCompass())$('aimhdg').textContent='Boussole non autorisée';
+ $('aimbox').hidden=false;$('aimhdg').textContent='…';$('aimsub').textContent='Recherche de la boussole…';
+ if(!await startCompass()){$('aimhdg').textContent='—';$('aimsub').textContent='Boussole non autorisée : rouvrez l\'app et acceptez l\'accès.'}
 });
 $('aimok').addEventListener('click',()=>{if(heading!==null){st.wind=r360(heading);render()}$('aimbox').hidden=true});
 $('aimcancel').addEventListener('click',()=>$('aimbox').hidden=true);
+$('aimbox').addEventListener('click',e=>{if(e.target===$('aimbox'))$('aimbox').hidden=true});
 
 // ---------- guidage ----------
 let watch=null,fix=null,lock=null;
@@ -694,7 +704,7 @@ document.addEventListener('click',e=>{
  if(d.w)st.wind=r360(st.wind+ +d.w);
  else if(d.b)st.bias+= +d.b;
  else if(d.m)st.mode=d.m;
- else if(d.u){const M=meters();st.unit=d.u;st.dist=+(M/UNITS[d.u].f).toFixed(d.u==='m'?0:3)}
+ else if(d.u){const M=meters();st.unit=d.u;st.dist=+(M/UNITS[d.u].f).toFixed(d.u==='m'?0:3);dcustom=false}
  else if(d.c)st.dist=+d.c;
  else if(d.n)st.nb=Math.max(1,st.nb+ +d.n);
  else if(d.f)st.fac=Math.max(1,st.fac+ +d.f);

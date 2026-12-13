@@ -1,5 +1,5 @@
 // Garde l'app disponible hors réseau (en mer).
-const CACHE = 'bouees-v27';
+const CACHE = 'bouees-v28';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
