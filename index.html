@@ -63,7 +63,7 @@ main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right)
 .card table:empty{display:none}
 .card small{font-size:13px;line-height:1.35}
 .hint{text-align:center;color:var(--mute);font-size:14px;margin:0}
-#rose{display:block;width:clamp(180px,calc(100dvh - 560px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),320px);aspect-ratio:1;margin:0 auto;touch-action:manipulation;cursor:pointer}
+#rose{display:block;width:clamp(180px,calc(100dvh - 560px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),320px);aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 .windcard{gap:10px}
 h2{margin:0;font:700 21px/1.2 var(--round)}
 label,.lbl{font-size:15px;color:var(--mute)}
@@ -237,7 +237,7 @@ html.t-dark{color-scheme:dark}
 </section>
 
 <section class="card windcard">
-<svg id="rose" aria-label="Rose des vents : glissez le doigt sur le bord pour régler la direction du vent"></svg>
+<svg id="rose" aria-label="Rose des vents : faites-la tourner du doigt pour régler la direction du vent"></svg>
 <div class="field">
 <div class="step">
 <button data-w="-10">−10</button><button data-w="-1">−1</button>
@@ -554,23 +554,28 @@ function draw(){
  svg.innerHTML=h;
 }
 const roseRO=new ResizeObserver(draw);roseRO.observe(svg);
-function fromPointer(e){
- const r=svg.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
- if(Math.hypot(x,y)<14)return;
- st.wind=r360(Math.atan2(x,-y)/rad);render();
-}
-let down=null,turning=false;
-const zone=(x,y)=>{const r=svg.getBoundingClientRect();return Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)/(r.width/2)};
-// doigt : glisser sur le bord = tourner le vent ; glisser depuis le centre = défiler la page ; toucher bref = placer le vent
-svg.addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length>1)return;down={x:t.clientX,y:t.clientY,t:Date.now()};turning=zone(t.clientX,t.clientY)>0.55;if(turning){e.preventDefault();fromPointer(t)}},{passive:false});
-svg.addEventListener('touchmove',e=>{if(turning){e.preventDefault();fromPointer(e.touches[0])}},{passive:false});
-svg.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(!turning&&down&&Math.hypot(t.clientX-down.x,t.clientY-down.y)<10&&Date.now()-down.t<600)fromPointer(t);turning=false;down=null});
-svg.addEventListener('touchcancel',()=>{turning=false;down=null});
-// souris
-let mdrag=false;
-svg.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;mdrag=true;svg.setPointerCapture(e.pointerId);fromPointer(e)});
-svg.addEventListener('pointermove',e=>{if(mdrag)fromPointer(e)});
-svg.addEventListener('pointerup',()=>mdrag=false);
+// Rotation de la rose : on « attrape » la rose et elle tourne avec le doigt, comme un bouton rotatif.
+// Pas de saut au premier contact : seul le mouvement compte, et l'affichage suit à chaque image.
+const polar=e=>{const r=svg.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return {a:Math.atan2(x,-y)/rad,d:Math.hypot(x,y)/(r.width/2)}};
+let grab=null,frame=0;
+const paint=()=>{frame=0;render()};
+svg.addEventListener('pointerdown',e=>{
+ const p=polar(e);if(p.d<0.18||grab)return;
+ grab={id:e.pointerId,last:p.a,acc:0,w0:st.wind};
+ try{svg.setPointerCapture(e.pointerId)}catch(_){}
+ e.preventDefault();
+});
+svg.addEventListener('pointermove',e=>{
+ if(!grab||e.pointerId!==grab.id)return;
+ const p=polar(e);if(p.d<0.12)return; // trop près du centre : l'angle n'est pas fiable
+ grab.acc+=s180(p.a-grab.last);grab.last=p.a;
+ const w=r360(grab.w0+grab.acc);
+ if(w!==st.wind){st.wind=w;if(!frame)frame=requestAnimationFrame(paint)}
+});
+const release=e=>{if(grab&&e.pointerId===grab.id){grab=null;if(frame){cancelAnimationFrame(frame);frame=0}render()}};
+svg.addEventListener('pointerup',release);
+svg.addEventListener('pointercancel',release);
+svg.addEventListener('lostpointercapture',release);
 
 // ---------- messages ----------
 function msg(id,t,err){const el=$(id);el.hidden=!t;el.textContent=t||'';el.classList.toggle('err',!!err)}

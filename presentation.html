@@ -50,7 +50,7 @@ p{margin:0;max-width:62ch}
 .reading b{font:600 clamp(48px,12vw,64px)/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .reading .w{text-align:right}
 .reading .w b{font-size:28px;color:var(--wind)}
-#rose{display:block;width:100%;max-width:330px;aspect-ratio:1;margin:0 auto;touch-action:manipulation;cursor:grab}
+#rose{display:block;width:100%;max-width:330px;aspect-ratio:1;margin:0 auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .demo small{color:var(--mute);font-size:14px;text-align:center}
 
 /* déroulé : la ligne pointillée relie les étapes comme le comité à la bouée */
@@ -118,7 +118,7 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
    <div class="w"><span>Vent du</span><b id="dwind">220°</b></div>
   </div>
   <svg id="rose" role="slider" tabindex="0" aria-label="Direction du vent" aria-valuemin="0" aria-valuemax="359" aria-valuenow="220"></svg>
-  <small>Essayez : faites glisser le doigt sur le bord pour tourner le vent.</small>
+  <small>Essayez : faites tourner la rose du doigt, sur son anneau, pour changer le vent.</small>
  </div>
 </div>
 
@@ -214,17 +214,18 @@ function draw(){
  document.getElementById('dlbl').textContent=NAMES[off];
  svg.setAttribute('aria-valuenow',wind);svg.setAttribute('aria-valuetext','Vent du '+f3(wind)+', cap '+f3(b));
 }
-function set(e){const r=svg.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;if(Math.hypot(x,y)<14)return;wind=n360(Math.atan2(x,-y)/rad);draw()}
-const zone=t=>{const r=svg.getBoundingClientRect();return Math.hypot(t.clientX-r.left-r.width/2,t.clientY-r.top-r.height/2)/(r.width/2)};
-let turning=false,down=null;
-svg.addEventListener('touchstart',e=>{if(e.touches.length>1)return;const t=e.touches[0];down={x:t.clientX,y:t.clientY};turning=zone(t)>.55;if(turning){e.preventDefault();set(t)}},{passive:false});
-svg.addEventListener('touchmove',e=>{if(turning){e.preventDefault();set(e.touches[0])}},{passive:false});
-svg.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(!turning&&down&&Math.hypot(t.clientX-down.x,t.clientY-down.y)<10)set(t);turning=false;down=null});
-let drag=false;
-svg.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;svg.setPointerCapture(e.pointerId);set(e)});
-svg.addEventListener('pointermove',e=>{if(drag)set(e)});
-svg.addEventListener('pointerup',()=>drag=false);
-svg.addEventListener('pointercancel',()=>drag=false);
+const polar=t=>{const r=svg.getBoundingClientRect(),x=t.clientX-r.left-r.width/2,y=t.clientY-r.top-r.height/2;return {a:Math.atan2(x,-y)/rad,d:Math.hypot(x,y)/(r.width/2)}};
+let grab=null,frame=0;
+const start=(t,id)=>{const p=polar(t);if(p.d<.45)return false;grab={id,last:p.a,acc:0,w0:wind};return true};
+const move=t=>{const p=polar(t);if(p.d<.12)return;grab.acc+=((p.a-grab.last)%360+540)%360-180;grab.last=p.a;const w=n360(grab.w0+grab.acc);if(w!==wind){wind=w;if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()})}};
+svg.addEventListener('touchstart',e=>{if(e.touches.length>1||grab)return;if(start(e.touches[0],'t'))e.preventDefault()},{passive:false});
+svg.addEventListener('touchmove',e=>{if(grab&&grab.id==='t'){e.preventDefault();move(e.touches[0])}},{passive:false});
+svg.addEventListener('touchend',()=>{if(grab&&grab.id==='t')grab=null});
+svg.addEventListener('touchcancel',()=>{grab=null});
+svg.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;if(start(e,e.pointerId)){try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
+svg.addEventListener('pointermove',e=>{if(grab&&grab.id===e.pointerId)move(e)});
+svg.addEventListener('pointerup',()=>{if(grab&&grab.id!=='t')grab=null});
+svg.addEventListener('pointercancel',()=>{if(grab&&grab.id!=='t')grab=null});
 svg.addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];if(s){e.preventDefault();wind=n360(wind+s);draw()}});
 for(const btn of document.querySelectorAll('[data-m]'))btn.addEventListener('click',()=>{off=+btn.dataset.m;for(const x of document.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',x===btn);draw()});
 draw();
