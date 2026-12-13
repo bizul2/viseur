@@ -12,6 +12,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <title>Viseur</title>
+<script>
+// filet de sécurité : si une erreur bloque l'app, on l'affiche au lieu d'un écran vide
+window.addEventListener('error',e=>{try{const d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;z-index:9999;background:#fff3f0;color:#7a1d0e;border:1px solid #e8392a;border-radius:14px;padding:10px 12px;font:13px -apple-system,system-ui,sans-serif';d.textContent='Erreur : '+(e.message||'inconnue')+' (ligne '+(e.lineno||'?')+'). Fermez et rouvrez l\'app.';document.body.appendChild(d)}catch(_){}});
+</script>
 <script>try{const t=JSON.parse(localStorage.getItem('mouillage')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.classList.add('t-'+t)}catch(e){}</script>
 <style>
 /* ===== Essai « style Apple » : couleurs et contrôles du système iOS ===== */
