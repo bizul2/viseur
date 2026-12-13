@@ -138,6 +138,11 @@ td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric
 .row input:focus{color:var(--sea)}
 .foot{margin:0;padding:0 18px;font-size:13px;line-height:1.35;color:var(--mute)}
 .foot b{color:var(--ink);font-weight:600}
+details.foot summary{list-style:none;cursor:pointer;color:var(--sea);font-weight:500;padding:2px 0}
+details.foot summary::-webkit-details-marker{display:none}
+details.foot summary::after{content:" ›";display:inline-block;transition:transform .2s}
+details.foot[open] summary{margin-bottom:4px}
+details.foot[open] summary::after{transform:rotate(90deg)}
 .ll .row{padding-right:0;min-height:46px}
 .ll .row+.row{border-top:.5px solid var(--soft)}
 .ll input{width:62%;font:500 18px/1.2 var(--round);padding:7px 12px;text-align:right}
@@ -290,7 +295,7 @@ body:has(#rotate){overflow:hidden}}
 <div class="lres"><b id="lline">—</b><span id="lcalc"></span></div>
 <div class="rowbtn"><button class="pri" id="luse">Utiliser pour la ligne de départ</button></div>
 </div>
-<p class="foot">Règle World Sailing et FFVoile : bateaux × longueur × facteur. Facteur 1,5 pour les dériveurs, 2 pour les skiffs et catamarans, 3 pour les planches. À augmenter par vent fort, avec des vagues ou du courant.</p>
+<details class="foot"><summary>Bateaux × longueur × facteur (World Sailing)</summary>Facteur 1,5 pour les dériveurs, 2 pour les skiffs et catamarans, 3 pour les planches. À augmenter par vent fort, avec des vagues ou du courant.</details>
 </section>
 
 <section class="grp">
@@ -298,7 +303,7 @@ body:has(#rotate){overflow:hidden}}
 <div class="card list">
 <div class="row"><span>Biais de ligne</span><span class="ist"><input id="bias" type="number" inputmode="numeric" value="0" aria-label="Biais de ligne en degrés"><span class="u">°</span><span class="pm"><button data-b="-1" aria-label="Moins un degré">−</button><button data-b="1" aria-label="Plus un degré">+</button></span></span></div>
 </div>
-<p class="foot">Le biais tourne volontairement la ligne de quelques degrés. À <b>0°</b>, elle est perpendiculaire au vent : aucun côté n'est avantagé. En <b>+</b> (sens horaire), la bouée viseur passe plus au vent et <b>le côté viseur est favorisé</b> ; en <b>−</b>, c'est le côté comité.<br>Un léger biais côté viseur (souvent 3 à 5°) aide à étaler la flotte, qui se masse volontiers près du comité. Il sert aussi à anticiper une bascule du vent ou à compenser le courant. Pour les autres marques, il décale simplement le cap de la bouée.</p>
+<details class="foot"><summary>À quoi sert le biais ?</summary>Le biais tourne volontairement la ligne de quelques degrés. À <b>0°</b>, elle est perpendiculaire au vent : aucun côté n'est avantagé. En <b>+</b> (sens horaire), la bouée viseur passe plus au vent et <b>le côté viseur est favorisé</b> ; en <b>−</b>, c'est le côté comité.<br>Un léger biais côté viseur (souvent 3 à 5°) aide à étaler la flotte, qui se masse volontiers près du comité. Il sert aussi à anticiper une bascule du vent ou à compenser le courant. Pour les autres marques, il décale simplement le cap de la bouée.</details>
 </section>
 </div>
 
