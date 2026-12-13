@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Viseur">
-<meta name="theme-color" content="#bcd5e3">
+<meta name="theme-color" content="#b4c7cf">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -16,12 +16,12 @@
 <style>
 /* ===== Essai « style Apple » : couleurs et contrôles du système iOS ===== */
 :root{color-scheme:light dark;
---bg:light-dark(#bcd5e3,#000);--card:light-dark(#fff,#1c1c1e);--field:var(--card);
+--bg:light-dark(#b4c7cf,#000);--card:light-dark(#fff,#1c1c1e);--field:var(--card);
 --fill:light-dark(#245a742b,#7676803d);--fill2:light-dark(#fff,#636366);--panel:var(--fill);
---ink:light-dark(#000,#fff);--mute:light-dark(#263a46cc,#ebebf599);--soft:light-dark(#98b5c6,#38383a);--gray:light-dark(#566a76,#8d8d93);
+--ink:light-dark(#000,#fff);--mute:light-dark(#263a46cc,#ebebf599);--soft:light-dark(#8ba5b1,#38383a);--gray:light-dark(#566a76,#8d8d93);
 --sea:light-dark(#1b6d99,#5cb2e3);--seafill:light-dark(#2a7fb0,#2a7fb0);--petrol:var(--sea);
 --buoy:light-dark(#d9531f,#ff8a4c);--wind:light-dark(#1b7a6d,#5fd0bf);
---press:light-dark(#0000001c,#ffffff26);--bar:light-dark(#e3eef5,#121214);
+--press:light-dark(#0000001c,#ffffff26);--bar:light-dark(#e3eaed,#121214);
 --round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--bg)}
@@ -823,7 +823,7 @@ const MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',SUN='<cir
 function applyTheme(){const d=isDark(),h=document.documentElement;
  h.classList.toggle('t-dark',st.theme==='dark');h.classList.toggle('t-light',st.theme==='light');
  $('theme').querySelector('svg').innerHTML=d?SUN:MOON;$('theme').setAttribute('aria-label',d?'Passer en clair':'Passer en sombre');
- themeMeta.content=d?'#000000':'#bcd5e3';draw()}
+ themeMeta.content=d?'#000000':'#b4c7cf';draw()}
 $('theme').addEventListener('click',()=>{st.theme=isDark()?'light':'dark';applyTheme();save()});
 sysDark.addEventListener('change',applyTheme);
 applyTheme();
