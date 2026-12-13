@@ -107,7 +107,7 @@ td{padding:10px 0;border-bottom:.5px solid var(--soft);vertical-align:baseline}
 tr:last-child td{border-bottom:0}
 #time td{border-top:.5px solid var(--soft)}
 td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric:tabular-nums}
-.coord{font:600 clamp(17px,5.4vw,24px)/1.25 var(--round);white-space:nowrap;text-align:center;border-block:.5px solid var(--soft);padding:8px 0}
+.coord{font:600 28px/1.18 var(--round);white-space:nowrap;text-align:center;border-block:.5px solid var(--soft);padding:8px 0}
 .coord small{display:block;font:400 14px -apple-system,system-ui,sans-serif;color:var(--mute);margin-top:4px}
 .lres{border-block:.5px solid var(--soft);padding:6px 0;text-align:center}
 .lres b{display:block;font:600 28px/1.15 var(--round);font-variant-numeric:tabular-nums}
@@ -149,6 +149,8 @@ details.foot[open] summary::after{transform:rotate(90deg)}
 .ll .row+.row{border-top:.5px solid var(--soft)}
 .ll input{width:62%;font:500 18px/1.2 var(--round);padding:7px 12px;text-align:right}
 #bbtns .btns{gap:8px}
+#bbtns .btns :is(button,.btn){min-height:50px}
+#go{min-height:56px!important;font-size:19px}
 #p-gps .card{gap:10px}
 .coord small{white-space:normal}
 .row>span:first-child{flex:1 1 auto}
@@ -537,7 +539,7 @@ function render(){
  $('btitle').textContent=m.lbl;$('gtitle').textContent=m.lbl;
  $('bnone').hidden=!!T;$('bres').hidden=!T;$('bbtns').hidden=!T;
  if(T){
-  $('bcoord').textContent=dm(T.lat,true)+'  '+dm(T.lon,false);
+  $('bcoord').innerHTML=dm(T.lat,true)+'<br>'+dm(T.lon,false);
   $('bdec').textContent=`${T.lat.toFixed(6)}, ${T.lon.toFixed(6)} · ${f3(b)} à ${fmt(st.dist,2)} ${ulab()} du comité`;
   $('amap').href=`https://maps.apple.com/?ll=${T.lat.toFixed(6)},${T.lon.toFixed(6)}&q=${encodeURIComponent(m.lbl)}`;
   $('gmap').href=`https://www.google.com/maps/search/?api=1&query=${T.lat.toFixed(6)},${T.lon.toFixed(6)}`;
