@@ -207,17 +207,27 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 .ckdur{padding-right:0;min-height:44px}
 .ckdur b{font:600 19px/1.2 var(--round);margin-right:4px}
 .tl{display:grid;gap:0;border-radius:16px;padding:2px 12px;background:var(--bg)}
-.tl>div{display:grid;grid-template-columns:62px 58px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:.5px solid var(--soft)}
+.tl>div{display:grid;grid-template-columns:44px 66px minmax(0,1fr);gap:8px;align-items:center;padding:10px 0;border-top:.5px solid var(--soft)}
 .tl>div:first-child{border-top:0}
 .tl .t{font:700 22px/1 var(--round);text-align:center;color:var(--sea)}
 .tl .t.go{color:var(--buoy)}
 .tl b{display:block;font-size:16px}
 .tl span{display:block;font-size:14px;color:var(--mute);line-height:1.35}
+.sig{display:flex;align-items:center;justify-content:center;gap:2.5px;margin-top:5px;color:var(--ink);white-space:nowrap;min-height:14px}
+.sig i{display:block;font-style:normal}
+.sig .ar{font:500 17px/1 -apple-system,system-ui,sans-serif;margin:0 1px 0 0}
+.sig .dot{width:6.5px;height:6.5px;border-radius:50%;background:currentColor}
+.sig .lg{width:15px;height:2px;background:currentColor}
+.sig .rep{width:46px;height:2px;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)}
+.sig .sp{width:6px}
+.card .sig{display:flex;font-size:inherit;color:var(--ink)}
+.card .sig.inl{display:inline-flex;margin:0 2px;vertical-align:middle}
+.fcol{display:flex;flex-direction:column;align-items:center}
 .card .snd{display:inline-flex;gap:3px;vertical-align:middle;margin-left:8px;white-space:nowrap}
 .snd i{display:block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
 .snd i.l{width:22px;border-radius:4px}
 .flist{display:grid;gap:0}
-.flist>div{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:.5px solid var(--soft)}
+.flist>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:.5px solid var(--soft)}
 .flist>div:first-child{border-top:0}
 .flist b{display:block;font-size:16px}
 .flist span{display:block;font-size:14px;color:var(--mute);line-height:1.35}
@@ -410,9 +420,9 @@ body:has(#rotate){overflow:hidden}}
 <h2>Procédure de départ</h2>
 <div class="card">
 <p class="intro">Règle 26 : le départ se donne en 5 minutes. <b>Le temps se prend sur les pavillons</b> ; un signal sonore manqué ou en retard ne compte pas.</p>
-<p class="intro">Signaux sonores : <span class="snd"><i></i></span> 1 son, <span class="snd"><i class="l"></i></span> 1 son long.</p>
+<p class="intro" id="legend"></p>
 <div class="tl" id="proc"></div>
-<small>Avant la procédure, le comité envoie en général le <b>pavillon orange</b> (avec 1 son) pour indiquer que la ligne est mouillée, au moins 5 min avant l'avertissement. Pour plusieurs séries, le départ d'une série sert souvent d'avertissement à la suivante.</small>
+<small>Avant la procédure, le comité envoie en général le <b>pavillon orange</b> pour indiquer que la ligne est mouillée, au moins 5 min avant l'avertissement. Pour plusieurs séries, le départ d'une série sert souvent d'avertissement à la suivante.</small>
 </div>
 </section>
 
@@ -845,16 +855,19 @@ function flag(code){
  return `<svg class="flag" viewBox="0 0 60 40" aria-hidden="true">${FLAGS[code]}</svg>`;
 }
 const fl=codes=>codes.length>1?`<div class="fl2">${codes.map(flag).join('')}</div>`:flag(codes[0]);
+const SIG=(s,c='')=>s?`<span class="sig ${c}" aria-hidden="true">${[...s].map(k=>({U:'<i class="ar">↑</i>',D:'<i class="ar">↓</i>','.':'<i class="dot"></i>','-':'<i class="lg"></i>',R:'<i class="rep"></i>',' ':'<i class="sp"></i>'})[k]||'').join('')}</span>`:'';
+const SAY=s=>{if(!s)return 'Pas de signal sonore.';if(s==='R')return 'Signaux sonores répétitifs.';return s.split(' ').map(g=>{const n=(g.match(/\./g)||[]).length,l=g.includes('-');return (g[0]==='U'?'Envoyé':'Affalé')+' avec '+(l?'1 son long':n+' son'+(n>1?'s':''))}).join(' ; ')+'.'};
 const snd=s=>s?`<span class="snd" aria-label="${s}">${s.split(' ').map(x=>`<i class="${x==='L'?'l':''}"></i>`).join('')}</span>`:'';
 const esc=t=>t; // contenus fixes
 
 const PROC=[
- ['−5','SERIE','Avertissement','Pavillon de série envoyé','1'],
- ['−4','P','Préparatoire','P, I, Z, U ou pavillon noir envoyé','1'],
- ['−1','P','Une minute','Pavillon préparatoire amené','L'],
- ['0','SERIE','Départ','Pavillon de série amené','1'],
+ ['−5','SERIE','Avertissement','Pavillon de série','U.'],
+ ['−4','P','Préparatoire','P, I, Z, U ou pavillon noir','U.'],
+ ['−1','P','Une minute','Pavillon préparatoire affalé','D-'],
+ ['0','SERIE','Départ','Pavillon de série affalé','D.'],
 ];
-$('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':''}">${t}${t==='0'?'':'<small style="display:block;font:500 12px -apple-system,system-ui;color:var(--mute)">min</small>'}</div>${flag(f)}<div><b>${n}${snd(s==='L'?'L':s)}</b><span>${d}${s==='L'?' avec 1 son long':' avec 1 son'}.</span></div></div>`).join('');
+$('legend').innerHTML=`${SIG('U','inl')} envoyé, ${SIG('D','inl')} affalé, ${SIG('.','inl')} un son, ${SIG('-','inl')} un son long, ${SIG('R','inl')} sons répétitifs.`;
+$('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':''}">${t}${t==='0'?'':'<small style="display:block;font:500 12px -apple-system,system-ui;color:var(--mute)">min</small>'}</div><div class="fcol">${flag(f)}${SIG(s)}</div><div><b>${n}</b><span>${d}. ${SAY(s)}</span></div></div>`).join('');
 
 // ---------- chrono de départ (5-4-1-0) ----------
 {
@@ -901,40 +914,40 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
  run();
 }
 
-const LIST=(rows)=>rows.map(([codes,n,d,s,c])=>`<div${c?` class="${c}"`:''}>${fl(codes)}<div><b>${n}${snd(s)}</b><span>${d}</span></div></div>`).join('');
+const LIST=(rows)=>rows.map(([codes,n,d,s,c])=>`<div${c?` class="${c}"`:''}><div class="fcol">${fl(codes)}${SIG(s)}</div><div><b>${n}</b><span>${d}</span></div></div>`).join('');
 $('fprep').innerHTML=LIST([
- [['P'],'P — Préparatoire','Pas de pénalité particulière : un bateau du mauvais côté au départ doit simplement revenir et repartir.'],
- [['I'],'I — Règle 30.1','Dans la dernière minute, un bateau du côté parcours doit revenir en contournant une extrémité de la ligne avant de prendre le départ.'],
- [['Z'],'Z — Pénalité de 20 %','Dans le triangle (ligne et 1re marque) pendant la dernière minute : pénalité de 20 % sur les points, sans instruction.'],
- [['U'],'U — Disqualification UFD','Dans le triangle pendant la dernière minute : disqualifié sans instruction, sauf si la course est recourue.'],
- [['NOIR'],'Pavillon noir — BFD','Dans le triangle pendant la dernière minute : disqualifié sans instruction, même si la course est recourue. Numéros affichés.'],
+ [['P'],'P — Signal préparatoire','Pas de pénalité particulière : un bateau du mauvais côté au départ doit simplement revenir et repartir.','U. D-'],
+ [['I'],'I — Règle 30.1','Dans la dernière minute, un bateau du côté parcours doit revenir en contournant une extrémité de la ligne avant de prendre le départ.','U. D-'],
+ [['Z'],'Z — Règle 30.2','Dans le triangle (ligne et 1re marque) pendant la dernière minute : pénalité de 20 % sur les points, sans instruction.','U. D-'],
+ [['U'],'U — Règle 30.3','Dans le triangle pendant la dernière minute : disqualifié (UFD) sans instruction, sauf si la course est recourue.','U. D-'],
+ [['NOIR'],'Pavillon noir — Règle 30.4','Dans le triangle pendant la dernière minute : disqualifié (BFD) sans instruction, même si la course est recourue. Numéros affichés.','U. D-'],
 ]);
 $('frec').innerHTML=LIST([
- [['X'],'X — Rappel individuel','Un ou plusieurs bateaux partis trop tôt et identifiés. Reste envoyé jusqu\'à leur retour, au plus 4 min (ou jusqu\'à 1 min avant un autre départ).','1'],
- [['SUB1'],'1er substitut — Rappel général','Départ annulé pour tous. Nouvel avertissement 1 min après l\'amenée (1 son).','1 1'],
+ [['X'],'X — Rappel individuel','Un ou plusieurs bateaux partis trop tôt et identifiés. Reste envoyé jusqu\'à leur retour, au plus 4 min (ou jusqu\'à 1 min avant un autre départ).','U.'],
+ [['SUB1'],'Premier substitut — Rappel général','Départ annulé pour tous. Le signal d\'avertissement sera fait 1 min après l\'affalé.','U.. D.'],
 ]);
 $('fpost').innerHTML=LIST([
- [['AP'],'Aperçu — Retard','Courses non parties retardées. L\'avertissement sera donné 1 min après l\'amenée (1 son).','1 1'],
- [['AP','H'],'Aperçu sur H','Retard ; autres signaux à terre.','1 1'],
- [['AP','A'],'Aperçu sur A','Retard ; plus de course aujourd\'hui.','1 1'],
- [['N'],'N — Annulation','Toutes les courses parties sont annulées ; retour à la zone de départ. Avertissement 1 min après l\'amenée.','1 1 1'],
- [['N','H'],'N sur H','Annulation ; autres signaux à terre.','1 1 1'],
- [['N','A'],'N sur A','Annulation ; plus de course aujourd\'hui.','1 1 1'],
+ [['AP'],'Aperçu — Retard','Les courses dont le départ n\'a pas été donné sont retardées. Avertissement 1 min après l\'affalé, sauf nouveau retard ou annulation.','U.. D.'],
+ [['AP','H'],'Aperçu sur H','Courses retardées. Signaux ultérieurs à terre.','U..'],
+ [['AP','A'],'Aperçu sur A','Courses retardées. Plus de courses aujourd\'hui.','U..'],
+ [['N'],'N — Annulation','Toutes les courses en cours sont annulées ; revenez sur la zone de départ. Avertissement 1 min après l\'affalé, sauf nouvelle annulation ou retard.','U... D.'],
+ [['N','H'],'N sur H','Courses en cours annulées. Signaux ultérieurs à terre.','U...'],
+ [['N','A'],'N sur A','Courses en cours annulées. Plus de courses aujourd\'hui.','U...'],
 ]);
 $('fcourse').innerHTML=LIST([
- [['S'],'S — Parcours réduit','Arrivée sur la ligne indiquée (règle 32.2).','1 1'],
- [['C'],'C — Changement de parcours','Position de la marque suivante changée. Envoyé près de la marque, avec des sons répétés, et accompagné d\'un des panneaux suivants (règle 33) :'],
+ [['S'],'S — Parcours réduit','Le parcours a été réduit. La règle 32.2 s\'applique.','U..'],
+ [['C'],'C — Changer le bord suivant','La position de la marque suivante a été changée. Envoyé près de la marque, avec un des panneaux suivants (règle 33) :','R'],
  [['CAP'],'Cap','Nouveau cap compas vers la marque suivante.','','sub'],
- [['TRI'],'Triangle vert','Marque déplacée vers la droite (tribord).','','sub'],
- [['RECT'],'Rectangle rouge','Marque déplacée vers la gauche (bâbord).','','sub'],
- [['MOINS'],'Signe −','Bord vers la marque raccourci.','','sub'],
- [['PLUS'],'Signe +','Bord vers la marque rallongé.','','sub last'],
- [['M'],'M — Marque manquante','L\'objet qui porte ce pavillon remplace une marque manquante : contournez-le.'],
- [['L'],'L — À portée de voix','Sur l\'eau : venez à portée de voix ou suivez ce bateau. À terre : avis affiché.','1'],
- [['Y'],'Y — Gilets obligatoires','Portez un équipement individuel de flottabilité.','1'],
- [['V'],'V — Sécurité','Écoutez le canal radio de sécurité pour des instructions.'],
- [['ORANGE'],'Pavillon orange','Usage courant (selon les IC) : extrémité de la ligne de départ, comité en place.','1'],
- [['BLEU'],'Pavillon bleu','Usage courant (selon les IC) : bateau d\'arrivée en position sur la ligne.'],
+ [['TRI'],'Triangle vert','Marque déplacée à tribord.','','sub'],
+ [['RECT'],'Carré rouge','Marque déplacée à bâbord.','','sub'],
+ [['MOINS'],'Signe −','Pour diminuer la longueur du bord.','','sub'],
+ [['PLUS'],'Signe +','Pour augmenter la longueur du bord.','','sub last'],
+ [['M'],'M — Marque manquante','L\'objet arborant ce signal remplace une marque manquante.','R'],
+ [['L'],'L — Avis ou portée de voix','À terre : un avis aux concurrents a été publié. Sur l\'eau : venez à portée de voix ou suivez ce bateau.','U.'],
+ [['Y'],'Y — Gilets obligatoires','Portez un équipement individuel de flottabilité (règle 40).','U.'],
+ [['V'],'V — Sécurité','Veillez le canal du comité de course pour recevoir des instructions de sécurité (règle 37).','U-'],
+ [['ORANGE'],'Pavillon orange','Le mât arborant ce pavillon est une extrémité de la ligne de départ. Pas de signal sonore.',''],
+ [['BLEU'],'Pavillon bleu','Le mât arborant ce pavillon est une extrémité de la ligne d\'arrivée. Pas de signal sonore.',''],
 ]);
 
 // ---------- pas de zoom (pincement iOS) ----------
