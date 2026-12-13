@@ -16,7 +16,12 @@
 // filet de sécurité : si une erreur bloque l'app, on l'affiche au lieu d'un écran vide
 window.addEventListener('error',e=>{try{const d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;z-index:9999;background:#fff3f0;color:#7a1d0e;border:1px solid #e8392a;border-radius:14px;padding:10px 12px;font:13px -apple-system,system-ui,sans-serif';d.textContent='Erreur : '+(e.message||'inconnue')+' (ligne '+(e.lineno||'?')+'). Fermez et rouvrez l\'app.';document.body.appendChild(d)}catch(_){}});
 </script>
-<script>try{const t=JSON.parse(localStorage.getItem('mouillage')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.classList.add('t-'+t)}catch(e){}</script>
+<script>
+// ?demo : l'app tourne dans la page de présentation ; elle ne lit ni n'écrit les réglages de l'utilisateur
+window.DEMO=/[?&]demo\b/.test(location.search);
+window.LS=DEMO?(()=>{const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}})():localStorage;
+if(DEMO)document.documentElement.classList.add('t-light','demo');
+try{const t=JSON.parse(LS.getItem('mouillage')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.classList.add('t-'+t)}catch(e){}</script>
 <style>
 /* ===== Essai « style Apple » : couleurs et contrôles du système iOS ===== */
 :root{color-scheme:light dark;
@@ -541,9 +546,10 @@ const BOATS=[
  {g:'Catamarans',k:'h16',n:'Hobie Cat 16',l:5.05,f:2},{g:'Catamarans',k:'n17',n:'Nacra 17',l:5.25,f:2},
  {g:'Catamarans',k:'f18',n:'F18',l:5.52,f:2},{g:'Catamarans',k:'d35',n:'D35',l:10.81,f:2},
  {g:'',k:'other',n:'Autre bateau',l:null,f:1.5}];
-try{Object.assign(st,JSON.parse(localStorage.getItem('mouillage')||'{}'))}catch(e){}
+try{Object.assign(st,JSON.parse(LS.getItem('mouillage')||'{}'))}catch(e){}
 if(!BOATS.some(b=>b.k===st.boat))st.boat='other';
-const save=()=>{try{localStorage.setItem('mouillage',JSON.stringify(st))}catch(e){}};
+if(DEMO)st.theme='light';
+const save=()=>{try{LS.setItem('mouillage',JSON.stringify(st))}catch(e){}};
 const n360=a=>((a%360)+360)%360;
 const r360=a=>n360(Math.round(a));
 const s180=a=>{a=n360(a);return a>180?a-360:a};
@@ -903,8 +909,8 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
   {t:240,f:'P',n:'Préparatoire',d:'Envoyer P (ou I, Z, U, noir)',s:'c'},
   {t:60,f:'P',n:'Une minute',d:'Amener le pavillon préparatoire',s:'l'},
   {t:0,f:'SERIE',n:'Départ',d:'Amener le pavillon de série',s:'c'}];
- let T=+localStorage.getItem('chronoT')||0,M=+localStorage.getItem('chronoM')||5,timer=0,ac=null,lastS=null;
- const keep=()=>{try{T?localStorage.setItem('chronoT',T):localStorage.removeItem('chronoT')}catch(e){}};
+ let T=+LS.getItem('chronoT')||0,M=+LS.getItem('chronoM')||5,timer=0,ac=null,lastS=null;
+ const keep=()=>{try{T?LS.setItem('chronoT',T):LS.removeItem('chronoT')}catch(e){}};
  function beep(len,fr){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
   const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=fr;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.01);g.gain.setValueAtTime(.35,t+len-.03);g.gain.linearRampToValueAtTime(0,t+len);
@@ -936,7 +942,7 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
   lastS=s}
  function run(){clearInterval(timer);keep();lastS=null;tick();if(T)timer=setInterval(tick,100)}
  $('cbtns').addEventListener('click',e=>{const k=e.target.closest('[data-ck]')?.dataset.ck;if(!k)return;
-  if(k==='m-'||k==='m+'){M=Math.min(30,Math.max(5,M+(k==='m+'?1:-1)));try{localStorage.setItem('chronoM',M)}catch(e){};btns();tick();return}
+  if(k==='m-'||k==='m+'){M=Math.min(30,Math.max(5,M+(k==='m+'?1:-1)));try{LS.setItem('chronoM',M)}catch(e){};btns();tick();return}
   if(k==='go'){beep(.01,880);T=Date.now()+M*60000;if(typeof wake==='function')wake()}
   else if(k==='sync'){const r=T-Date.now();T=Date.now()+Math.floor(r/60000)*60000}
   else if(k==='next'){T=T+300000;if(T-Date.now()<60000)T=Date.now()+300000}
@@ -1012,7 +1018,7 @@ function onScroll(){document.body.classList.toggle('scrolled',scrollY>2)}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 render();
 
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!DEMO&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 <div id="rotate" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Tournez l'iPhone en position verticale<small>Viseur s'utilise en mode portrait.</small></div>
