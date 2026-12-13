@@ -203,9 +203,9 @@ function draw(){
  for(let a=30;a<360;a+=30){if(a%90===0)continue;const [x,y]=pt(a,R+20);h+=tx(x,y,a,'#6c6c70',14,500)}
  for(const [a,t] of [[0,'N'],[90,'E'],[180,'S'],[270,'O']]){const [x,y]=pt(a,R+20);h+=tx(x,y,t,'#000',19,700)}
  const b=n360(wind+off);
- const [wx,wy]=pt(wind,R-8),[wx2,wy2]=pt(wind,R*.36),ux=Math.sin(wind*rad),uy=-Math.cos(wind*rad),bx0=wx2+ux*24,by0=wy2+uy*24;
- h+=`<line x1="${wx}" y1="${wy}" x2="${wx2}" y2="${wy2}" stroke="#1b7a6d" stroke-width="6" stroke-linecap="round"/><path d="M${wx2} ${wy2}L${bx0-uy*12} ${by0+ux*12}L${bx0+uy*12} ${by0-ux*12}Z" fill="#1b7a6d" stroke="#1b7a6d" stroke-width="3" stroke-linejoin="round"/>`;
- const [bx,by]=pt(b,R*.72);
+ const [wx,wy]=pt(wind,R-6),[wx2,wy2]=pt(wind,R*.7),ux=Math.sin(wind*rad),uy=-Math.cos(wind*rad),bx0=wx2+ux*20,by0=wy2+uy*20;
+ h+=`<line x1="${wx}" y1="${wy}" x2="${bx0}" y2="${by0}" stroke="#1b7a6d" stroke-width="6" stroke-linecap="round"/><path d="M${wx2} ${wy2}L${bx0-uy*11} ${by0+ux*11}L${bx0+uy*11} ${by0-ux*11}Z" fill="#1b7a6d" stroke="#1b7a6d" stroke-width="2" stroke-linejoin="round"/>`;
+ const [bx,by]=pt(b,R*.5);
  h+=`<line x1="${c}" y1="${c}" x2="${bx}" y2="${by}" stroke="#d9531f" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/><circle cx="${bx}" cy="${by}" r="12" fill="#d9531f" stroke="#fff" stroke-width="3"/>`;
  h+=`<g transform="translate(${c} ${c}) rotate(${wind})"><path d="M0 -17 C8 -9 8 8 6 14 L-6 14 C-8 8 -8 -9 0 -17Z" fill="#1b6d99" stroke="#fff" stroke-width="2"/></g>`;
  svg.setAttribute('viewBox',`0 0 ${W} ${W}`);svg.innerHTML=h;

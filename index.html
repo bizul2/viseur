@@ -539,12 +539,12 @@ function draw(){
  let h=`<circle cx="${c}" cy="${c}" r="${R}" fill="var(--field)" stroke="var(--soft)" stroke-width="2"/>`;
  for(let a=0;a<360;a+=10){const big=a%90===0,mid=a%30===0,[x1,y1]=pt(a,R),[x2,y2]=pt(a,R-(big?12:mid?9:5));
   h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mute)" stroke-width="${big?2.5:mid?1.5:1}" stroke-linecap="round" opacity="${mid?1:.75}"/>`}
- // vent : flèche venant du bord vers le centre
- const [wx,wy]=pt(st.wind,R-3),[wx2,wy2]=pt(st.wind,R*0.3);
- const ux=Math.sin(st.wind*rad),uy=-Math.cos(st.wind*rad),bx0=wx2+ux*22,by0=wy2+uy*22,a1x=bx0-uy*11,a1y=by0+ux*11,a2x=bx0+uy*11,a2y=by0-ux*11;
- h+=`<line x1="${wx}" y1="${wy}" x2="${wx2}" y2="${wy2}" stroke="var(--wind)" stroke-width="6" stroke-linecap="round"/><path d="M${wx2} ${wy2}L${a1x} ${a1y}L${a2x} ${a2y}Z" fill="var(--wind)" stroke="var(--wind)" stroke-width="3" stroke-linejoin="round"/>`;
+ // vent : flèche courte, posée sur le bord de la rose ; le centre reste libre pour la ligne de la bouée
+ const [wx,wy]=pt(st.wind,R-3),[wx2,wy2]=pt(st.wind,R*0.7);
+ const ux=Math.sin(st.wind*rad),uy=-Math.cos(st.wind*rad),bx0=wx2+ux*18,by0=wy2+uy*18,a1x=bx0-uy*10,a1y=by0+ux*10,a2x=bx0+uy*10,a2y=by0-ux*10;
+ h+=`<line x1="${wx}" y1="${wy}" x2="${bx0}" y2="${by0}" stroke="var(--wind)" stroke-width="5.5" stroke-linecap="round"/><path d="M${wx2} ${wy2}L${a1x} ${a1y}L${a2x} ${a2y}Z" fill="var(--wind)" stroke="var(--wind)" stroke-width="2" stroke-linejoin="round"/>`;
  // ligne et bouée
- const b=bearing(),rb=R*0.6,[bx,by]=pt(b,rb);
+ const b=bearing(),rb=R*0.5,[bx,by]=pt(b,rb);
  if(st.mode==='pin'){const [ox,oy]=pt(st.wind+90+st.bias,R*0.45);h+=`<line x1="${c}" y1="${c}" x2="${ox}" y2="${oy}" stroke="var(--mute)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`}
  h+=`<line x1="${c}" y1="${c}" x2="${bx}" y2="${by}" stroke="var(--buoy)" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>`;
  h+=`<circle cx="${bx}" cy="${by}" r="10" fill="var(--buoy)" stroke="var(--field)" stroke-width="3"/>`;
