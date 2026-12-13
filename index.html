@@ -54,7 +54,7 @@ body.scrolled .nav{border-bottom-color:var(--soft)}
 
 /* ---- contenu : listes groupées iOS ---- */
 main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 80px) calc(env(safe-area-inset-left) + 16px)}
-.page{display:grid;gap:22px;max-width:560px;margin:0 auto}
+.page{display:grid;gap:16px;max-width:560px;margin:0 auto}
 #p-cap{gap:12px}
 .grp{display:grid;gap:7px}
 .grp>h2{margin:0 0 0 18px;font:400 13px/1.3 -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
@@ -110,8 +110,10 @@ td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric
 .coord{font:600 clamp(17px,5.4vw,24px)/1.25 var(--round);white-space:nowrap;text-align:center;border-block:.5px solid var(--soft);padding:8px 0}
 .coord small{display:block;font:400 14px -apple-system,system-ui,sans-serif;color:var(--mute);margin-top:4px}
 .lres{border-block:.5px solid var(--soft);padding:6px 0;text-align:center}
-.lres b{display:block;font:600 30px/1.15 var(--round);font-variant-numeric:tabular-nums}
-.lres span{font-size:14px;color:var(--mute)}
+.lres b{display:block;font:600 28px/1.15 var(--round);font-variant-numeric:tabular-nums}
+.lres span{font-size:14px}
+.lres details{padding:0;text-align:left}
+.lres summary{text-align:center}
 .msg{background:var(--fill);border-radius:14px;padding:10px 14px;font-size:15px}
 .msg.err{background:light-dark(#ff3b301f,#ff453a33)}
 /* panneau « Viser le vent » : monte du bas, comme une feuille iOS */
@@ -292,10 +294,9 @@ body:has(#rotate){overflow:hidden}}
 <div class="row"><span>Bateaux inscrits</span><span class="ist"><input id="nb" type="number" inputmode="numeric" min="1" value="20" aria-label="Nombre de bateaux"><span class="pm"><button data-n="-1" aria-label="Un bateau de moins">−</button><button data-n="1" aria-label="Un bateau de plus">+</button></span></span></div>
 <label class="row" for="loa"><span>Longueur du bateau</span><span class="rv"><input id="loa" type="text" inputmode="decimal" autocomplete="off" value="4,24">m</span></label>
 <div class="row"><span>Facteur</span><span class="ist"><input id="fac" type="text" inputmode="decimal" autocomplete="off" value="1,5" aria-label="Facteur"><span class="pm"><button data-f="-0.5" aria-label="Diminuer le facteur">−</button><button data-f="0.5" aria-label="Augmenter le facteur">+</button></span></span></div>
-<div class="lres"><b id="lline">—</b><span id="lcalc"></span></div>
+<div class="lres"><b id="lline">—</b><details class="foot"><summary><span id="lcalc"></span></summary>Règle World Sailing : bateaux × longueur × facteur. Facteur 1,5 pour les dériveurs, 2 pour les skiffs et catamarans, 3 pour les planches. À augmenter par vent fort, avec des vagues ou du courant.</details></div>
 <div class="rowbtn"><button class="pri" id="luse">Utiliser pour la ligne de départ</button></div>
 </div>
-<details class="foot"><summary>Bateaux × longueur × facteur (World Sailing)</summary>Facteur 1,5 pour les dériveurs, 2 pour les skiffs et catamarans, 3 pour les planches. À augmenter par vent fort, avec des vagues ou du courant.</details>
 </section>
 
 <section class="grp">
