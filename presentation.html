@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="description" content="Une app iPhone pour le bateau comité : cap et distance des bouées à partir du vent, guidage GPS jusqu'au point de mouillage, signaux de course.">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<title>Viseur, mouillage des bouées</title>
+<style>
+:root{
+ --bg:#f2f2f7;--card:#fff;--panel:#7676801f;--ink:#000;--mute:#6c6c70;--soft:#c6c6c8;
+ --petrol:#1b6d99;--buoy:#d9531f;--wind:#1b7a6d;
+ --round:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",-apple-system,system-ui,sans-serif;
+ --text:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:18px/1.55 var(--text);-webkit-text-size-adjust:100%}
+a{color:var(--petrol)}
+:focus-visible{outline:3px solid var(--petrol);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 calc(env(safe-area-inset-right) + 22px) 0 calc(env(safe-area-inset-left) + 22px)}
+h1,h2,h3{font-family:var(--text);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,64px);line-height:1.06;letter-spacing:-.025em}
+h2{font-size:clamp(27px,3.6vw,36px);line-height:1.12;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:62ch}
+.lead{font-size:20px;color:var(--mute);max-width:34ch}
+
+/* en-tête */
+.top{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 18px) 0 0}
+.top img{width:40px;height:40px;border-radius:22.5%;box-shadow:0 0 0 .5px #0000001f}
+.top b{font:600 18px/1 var(--text)}
+
+/* héros : démonstration en direct */
+.hero{display:grid;gap:36px;align-items:center;padding:40px 0 64px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;padding:64px 0 96px}}
+.hero .lead{margin-top:20px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font:600 17px/1 var(--text);text-decoration:none;background:var(--panel);color:var(--petrol);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.btn.pri{background:var(--petrol);color:#fff}
+.btn:active{transform:scale(.96);filter:brightness(.92)}
+
+.demo{background:var(--card);border-radius:30px;padding:22px 22px 18px;display:grid;gap:14px;box-shadow:0 10px 40px #0000000d}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--panel);border-radius:999px;padding:3px}
+.seg button{font:500 15px/1 var(--text);min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 2px 7px #00000024,0 0 0 .5px #0000000a}
+.reading{display:flex;justify-content:space-between;align-items:end;gap:12px;border-bottom:.5px solid var(--soft);padding-bottom:12px}
+.reading span{display:block;font-size:14px;color:var(--mute)}
+.reading b{font:600 clamp(48px,12vw,64px)/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.reading .w{text-align:right}
+.reading .w b{font-size:28px;color:var(--wind)}
+#rose{display:block;width:100%;max-width:330px;aspect-ratio:1;margin:0 auto;touch-action:manipulation;cursor:grab}
+.demo small{color:var(--mute);font-size:14px;text-align:center}
+
+/* déroulé : la ligne pointillée relie les étapes comme le comité à la bouée */
+section{padding:72px 0}
+section+section{border-top:.5px solid var(--soft)}
+.intro{display:grid;gap:14px;margin-bottom:40px}
+.intro p{color:var(--mute)}
+ol.route{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+ol.route li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;position:relative;padding-bottom:34px}
+ol.route li:last-child{padding-bottom:0}
+ol.route li::before{content:counter(s);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2.5px solid var(--petrol);color:var(--petrol);font:700 22px/1 var(--round);position:relative;z-index:1}
+ol.route li:last-child::before{background:var(--buoy);border-color:var(--buoy);color:#fff}
+ol.route li:not(:last-child)::after{content:"";position:absolute;left:25px;top:56px;bottom:4px;border-left:3px dashed var(--petrol);opacity:.45}
+ol.route h3{padding-top:12px;margin-bottom:6px}
+ol.route p{color:var(--mute)}
+ol.route p b{color:var(--ink);font-weight:600}
+
+/* aussi dans l'app */
+.more{display:grid;gap:30px 48px}
+@media(min-width:760px){.more{grid-template-columns:1fr 1fr}}
+.more>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.more svg{width:44px;height:44px}
+.more h3{margin:4px 0 6px}
+.more p{color:var(--mute);font-size:17px}
+
+/* installation */
+.install{display:grid;gap:40px;align-items:start}
+@media(min-width:860px){.install{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.install ol.route li::before{width:44px;height:44px;font-size:19px}
+.install ol.route li{grid-template-columns:44px minmax(0,1fr);padding-bottom:26px}
+.install ol.route li:not(:last-child)::after{left:21px;top:48px}
+.install ol.route h3{padding-top:8px}
+.share{display:inline-block;width:20px;height:20px;vertical-align:-3px;color:var(--petrol)}
+.note{background:var(--card);border-radius:22px;padding:22px;display:grid;gap:12px}
+.note p{font-size:16px;color:var(--mute)}
+.note p b{color:var(--ink)}
+
+footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px solid var(--soft);color:var(--mute);font-size:15px;display:grid;gap:8px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><img src="apple-touch-icon.png" alt=""><b>Viseur</b></header>
+
+<div class="hero">
+ <div>
+  <h1>Les bouées au bon endroit, du premier coup.</h1>
+  <p class="lead">Une app iPhone pour le bateau comité. Vous donnez le vent et la distance, elle donne le cap, puis vous guide jusqu'au point de mouillage.</p>
+  <div class="ctas">
+   <a class="btn pri" href="./">Ouvrir l'app</a>
+   <a class="btn" href="#installer">L'installer sur iPhone</a>
+  </div>
+ </div>
+
+ <div class="demo" aria-label="Essai : faites tourner le vent pour voir le cap de la bouée changer">
+  <div class="seg" role="group" aria-label="Marque à poser">
+   <button data-m="-90" aria-pressed="true">Départ</button>
+   <button data-m="0" aria-pressed="false">Au vent</button>
+   <button data-m="180" aria-pressed="false">Porte</button>
+  </div>
+  <div class="reading">
+   <div><span id="dlbl">Cap vers la bouée viseur</span><b id="dcap">130°</b></div>
+   <div class="w"><span>Vent du</span><b id="dwind">220°</b></div>
+  </div>
+  <svg id="rose" role="slider" tabindex="0" aria-label="Direction du vent" aria-valuemin="0" aria-valuemax="359" aria-valuenow="220"></svg>
+  <small>Essayez : faites glisser le doigt sur le bord pour tourner le vent.</small>
+ </div>
+</div>
+
+<section>
+ <div class="intro">
+  <h2>Sur l'eau, en cinq gestes</h2>
+  <p>L'app suit l'ordre du travail du comité, depuis l'arrivée sur la zone jusqu'à la ligne vérifiée.</p>
+ </div>
+ <ol class="route">
+  <li><div><h3>Relever le vent</h3><p>Tapez la direction, faites tourner la rose, ou pointez le haut de l'iPhone face au vent : <b>la boussole prend le cap pour vous</b>.</p></div></li>
+  <li><div><h3>Choisir la marque et la distance</h3><p>Bouée viseur de la ligne de départ, bouée au vent, porte sous le vent ou angle libre. La distance se règle en milles, en kilomètres ou en mètres, avec un biais de ligne si besoin.</p></div></li>
+  <li><div><h3>Prendre la position du comité</h3><p>Un appui sur «&nbsp;Prendre ma position GPS&nbsp;», ou les coordonnées tapées à la main. L'app calcule aussitôt le point exact de la bouée.</p></div></li>
+  <li><div><h3>Suivre la flèche</h3><p>Le semi-rigide affiche une grande flèche et la distance restante. L'écran reste allumé ; «&nbsp;Sur zone&nbsp;» s'affiche quand vous êtes au point. Le point peut aussi partir vers Navionics, Plans ou Google Maps.</p></div></li>
+  <li><div><h3>Vérifier la ligne</h3><p>«&nbsp;Bouée posée ici&nbsp;» enregistre la position réelle. L'app dit si la ligne est perpendiculaire au vent, ou quel côté est favorisé et de combien de degrés.</p></div></li>
+ </ol>
+</section>
+
+<section>
+ <div class="intro">
+  <h2>Aussi dans l'app</h2>
+ </div>
+ <div class="more">
+  <div>
+   <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="9" cy="28" r="6" fill="#d9531f"/><path d="M15 28h16" stroke="#1b6d99" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M37 16c4 4 4 12 3 15h-6c-1-3-1-11 3-15Z" fill="#1b6d99"/></svg>
+   <div><h3>Longueur de la ligne de départ</h3><p>Choisissez le type de bateau et le nombre d'inscrits : l'app applique la règle de World Sailing et de la FFVoile, puis reporte la longueur sur le cap de la bouée viseur.</p></div>
+  </div>
+  <div>
+   <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 40V6" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><rect x="11" y="6" width="26" height="18" fill="#1f4fa0"/><rect x="19.5" y="12" width="9" height="6" fill="#fff"/></svg>
+   <div><h3>Signaux de course</h3><p>La procédure de départ minute par minute et les pavillons à connaître (P, I, Z, U, noir, rappels, retards, annulations), d'après les Règles de Course 2025-2028.</p></div>
+  </div>
+  <div>
+   <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#fff" stroke="#1b6d99" stroke-width="2.5"/><path d="M22 4a18 18 0 0 1 0 36Z" fill="#1c1c1e"/></svg>
+   <div><h3>Clair ou sombre</h3><p>Un bouton en haut de l'écran passe l'app en clair, pour le plein soleil, ou en sombre, pour la fin de journée. Par défaut, elle suit le réglage de l'iPhone.</p></div>
+  </div>
+  <div>
+   <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 30c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 6 4" fill="none" stroke="#1b6d99" stroke-width="2.5" stroke-linecap="round"/><path d="M4 38c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 6 4" fill="none" stroke="#1b6d99" stroke-width="2.5" stroke-linecap="round" opacity=".5"/><path d="M22 4v16M16 14l6 6 6-6" fill="none" stroke="#1b7a6d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div><h3>Fonctionne sans réseau</h3><p>Une fois installée, l'app marche en mer sans connexion. Le GPS de l'iPhone n'a pas besoin du réseau. Vos derniers réglages sont gardés.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="installer">
+ <div class="install">
+  <div>
+   <div class="intro">
+    <h2>L'installer sur iPhone</h2>
+    <p>Rien à télécharger sur l'App Store : l'app s'ajoute à l'écran d'accueil depuis Safari. Une minute, à faire à terre avec du réseau.</p>
+   </div>
+   <ol class="route">
+    <li><div><h3>Ouvrir l'app dans Safari</h3><p>Avec le bouton «&nbsp;Ouvrir l'app&nbsp;» de cette page. Il faut Safari, pas un autre navigateur.</p></div></li>
+    <li><div><h3>Appuyer sur Partager</h3><p>Le carré avec une flèche vers le haut <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>, en bas de l'écran.</p></div></li>
+    <li><div><h3>Choisir «&nbsp;Sur l'écran d'accueil&nbsp;»</h3><p>Puis «&nbsp;Ajouter&nbsp;». L'icône Viseur apparaît avec vos autres apps.</p></div></li>
+   </ol>
+  </div>
+  <div class="note">
+   <h3>Avant la première sortie</h3>
+   <p>Ouvrez l'app une fois et <b>autorisez la position</b> et la boussole quand l'iPhone le demande. Si vous avez refusé : Réglages › Confidentialité › Service de localisation › Sites Safari.</p>
+   <p>Le GPS d'un iPhone est précis à quelques mètres à découvert. L'app indique la précision à chaque mesure : <b>attendez qu'elle soit stable</b> avant de prendre la position du comité.</p>
+   <p>Réglez la <b>déclinaison magnétique</b> dans Réglages si vous comparez avec un compas de relèvement (environ +1° à +2° E en France).</p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <p>Les Instructions de Course priment toujours sur l'app. Elle aide à poser le parcours ; elle ne remplace ni les instruments du bord, ni le jugement du président du comité.</p>
+ <p><a href="./">Ouvrir Viseur</a></p>
+</footer>
+
+</div>
+
+<script>
+{
+const svg=document.getElementById('rose'),rad=Math.PI/180;
+let wind=220,off=-90;
+const n360=a=>((Math.round(a)%360)+360)%360,f3=a=>String(n360(a)).padStart(3,'0')+'°';
+const NAMES={'-90':'Cap vers la bouée viseur','0':'Cap vers la bouée au vent','180':'Cap vers la porte'};
+function draw(){
+ const W=320,c=W/2,R=c-36,pt=(a,r)=>[c+r*Math.sin(a*rad),c-r*Math.cos(a*rad)];
+ const tx=(x,y,t,col,sz,w)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family='ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif' font-weight="${w}" font-size="${sz}" fill="${col}">${t}</text>`;
+ let h=`<circle cx="${c}" cy="${c}" r="${R}" fill="#fff" stroke="#c6c6c8" stroke-width="2"/>`;
+ for(let a=0;a<360;a+=10){const big=a%90===0,mid=a%30===0,[x1,y1]=pt(a,R),[x2,y2]=pt(a,R-(big?14:mid?10:5));h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6c6c70" stroke-width="${big?2.5:mid?1.5:1}" stroke-linecap="round"/>`}
+ for(let a=30;a<360;a+=30){if(a%90===0)continue;const [x,y]=pt(a,R+20);h+=tx(x,y,a,'#6c6c70',14,500)}
+ for(const [a,t] of [[0,'N'],[90,'E'],[180,'S'],[270,'O']]){const [x,y]=pt(a,R+20);h+=tx(x,y,t,'#000',19,700)}
+ const b=n360(wind+off);
+ const [wx,wy]=pt(wind,R-8),[wx2,wy2]=pt(wind,R*.36),ux=Math.sin(wind*rad),uy=-Math.cos(wind*rad),bx0=wx2+ux*24,by0=wy2+uy*24;
+ h+=`<line x1="${wx}" y1="${wy}" x2="${wx2}" y2="${wy2}" stroke="#1b7a6d" stroke-width="6" stroke-linecap="round"/><path d="M${wx2} ${wy2}L${bx0-uy*12} ${by0+ux*12}L${bx0+uy*12} ${by0-ux*12}Z" fill="#1b7a6d" stroke="#1b7a6d" stroke-width="3" stroke-linejoin="round"/>`;
+ const [bx,by]=pt(b,R*.72);
+ h+=`<line x1="${c}" y1="${c}" x2="${bx}" y2="${by}" stroke="#d9531f" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/><circle cx="${bx}" cy="${by}" r="12" fill="#d9531f" stroke="#fff" stroke-width="3"/>`;
+ h+=`<g transform="translate(${c} ${c}) rotate(${wind})"><path d="M0 -17 C8 -9 8 8 6 14 L-6 14 C-8 8 -8 -9 0 -17Z" fill="#1b6d99" stroke="#fff" stroke-width="2"/></g>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${W}`);svg.innerHTML=h;
+ document.getElementById('dcap').textContent=f3(b);
+ document.getElementById('dwind').textContent=f3(wind);
+ document.getElementById('dlbl').textContent=NAMES[off];
+ svg.setAttribute('aria-valuenow',wind);svg.setAttribute('aria-valuetext','Vent du '+f3(wind)+', cap '+f3(b));
+}
+function set(e){const r=svg.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;if(Math.hypot(x,y)<14)return;wind=n360(Math.atan2(x,-y)/rad);draw()}
+const zone=t=>{const r=svg.getBoundingClientRect();return Math.hypot(t.clientX-r.left-r.width/2,t.clientY-r.top-r.height/2)/(r.width/2)};
+let turning=false,down=null;
+svg.addEventListener('touchstart',e=>{if(e.touches.length>1)return;const t=e.touches[0];down={x:t.clientX,y:t.clientY};turning=zone(t)>.55;if(turning){e.preventDefault();set(t)}},{passive:false});
+svg.addEventListener('touchmove',e=>{if(turning){e.preventDefault();set(e.touches[0])}},{passive:false});
+svg.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(!turning&&down&&Math.hypot(t.clientX-down.x,t.clientY-down.y)<10)set(t);turning=false;down=null});
+let drag=false;
+svg.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;svg.setPointerCapture(e.pointerId);set(e)});
+svg.addEventListener('pointermove',e=>{if(drag)set(e)});
+svg.addEventListener('pointerup',()=>drag=false);
+svg.addEventListener('pointercancel',()=>drag=false);
+svg.addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];if(s){e.preventDefault();wind=n360(wind+s);draw()}});
+for(const btn of document.querySelectorAll('[data-m]'))btn.addEventListener('click',()=>{off=+btn.dataset.m;for(const x of document.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',x===btn);draw()});
+draw();
+}
+</script>
+</body>
+</html>
