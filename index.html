@@ -39,7 +39,7 @@ body:not(.scrolled):not([data-page=cap]) :is(#ntitle,#nsum){opacity:0}
 .lt h1{margin:0;font:700 34px/1.15 -apple-system,system-ui,sans-serif;letter-spacing:.01em}
 #lsum{font:500 15px/1.3 var(--round);color:var(--mute);font-variant-numeric:tabular-nums;margin-top:2px}
 body[data-page=cap] .lt{display:none}
-body[data-page=dist] #lsum{display:none}
+#lsum{display:none}
 @media(max-height:700px){body[data-page=dist] .lt{display:none}body[data-page=dist] #ntitle{opacity:1!important}}
 
 /* ---- lecture du cap ---- */
@@ -109,7 +109,7 @@ td{padding:10px 0;border-bottom:.5px solid var(--soft);vertical-align:baseline}
 tr:last-child td{border-bottom:0}
 #time td{border-top:.5px solid var(--soft)}
 td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric:tabular-nums}
-.coord{font:600 26px/1.25 var(--round);text-align:center;border-block:.5px solid var(--soft);padding:12px 0}
+.coord{font:600 clamp(17px,5.4vw,24px)/1.25 var(--round);white-space:nowrap;text-align:center;border-block:.5px solid var(--soft);padding:8px 0}
 .coord small{display:block;font:400 14px -apple-system,system-ui,sans-serif;color:var(--mute);margin-top:4px}
 .lres{border-block:.5px solid var(--soft);padding:6px 0;text-align:center}
 .lres b{display:block;font:600 30px/1.15 var(--round);font-variant-numeric:tabular-nums}
@@ -140,6 +140,13 @@ td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric
 .row input:focus{color:var(--sea)}
 .foot{margin:0;padding:0 18px;font-size:13px;line-height:1.35;color:var(--mute)}
 .foot b{color:var(--ink);font-weight:600}
+.ll .row{padding-right:0;min-height:46px}
+.ll .row+.row{border-top:.5px solid var(--soft)}
+.ll input{width:62%;font:500 18px/1.2 var(--round);padding:7px 12px;text-align:right}
+#bbtns .btns{gap:6px}
+#p-gps .card{gap:10px}
+.coord small{white-space:normal}
+#bbtns .btns :is(button,.btn){min-height:44px}
 .row>span:first-child{flex:1 1 auto}
 .row .sub{display:block;font-size:12px;color:var(--mute);line-height:1.2}
 #offf .row{min-height:48px}
@@ -298,13 +305,11 @@ html.t-dark{color-scheme:dark}
 <div class="card">
 <button class="pri" id="here">Prendre ma position GPS</button>
 <div class="msg" id="gpsmsg" hidden></div>
-<div class="field">
-<label for="clat">Latitude</label>
-<input class="txt" id="clat" placeholder="47 12,345 N" autocomplete="off" autocapitalize="characters">
-<label for="clon">Longitude</label>
-<input class="txt" id="clon" placeholder="002 45,678 W" autocomplete="off" autocapitalize="characters">
-<small>Par le GPS, ou à taper : degrés minutes (47 12,345 N) ou degrés décimaux (47.2057).</small>
+<div class="ll">
+<label class="row" for="clat"><span>Latitude</span><input class="txt" id="clat" placeholder="47 12,345 N" autocomplete="off" autocapitalize="characters"></label>
+<label class="row" for="clon"><span>Longitude</span><input class="txt" id="clon" placeholder="002 45,678 W" autocomplete="off" autocapitalize="characters"></label>
 </div>
+<small>Ou à taper : degrés minutes (47 12,345 N) ou décimaux (47.2057).</small>
 </div>
 </section>
 
@@ -314,12 +319,12 @@ html.t-dark{color-scheme:dark}
 <div id="bnone" class="msg">Prenez d'abord la position du comité.</div>
 <div id="bres" class="coord" hidden><span id="bcoord"></span><small id="bdec"></small></div>
 <div id="bbtns" hidden>
-<button class="hot" id="go" style="width:100%;min-height:58px;font-size:18px;margin-bottom:8px">Guider vers la bouée</button>
+<button class="hot" id="go" style="width:100%;min-height:52px;font-size:18px;margin-bottom:6px">Guider vers la bouée</button>
 <div class="btns">
-<button id="copy">Copier les coordonnées</button>
-<button id="gpx">Envoyer GPX (Navionics…)</button>
-<a class="btn" id="amap" href="#">Ouvrir dans Plans</a>
-<a class="btn" id="gmap" href="#">Ouvrir Google Maps</a>
+<button id="copy" aria-label="Copier les coordonnées">Copier</button>
+<button id="gpx" aria-label="Envoyer un fichier GPX (Navionics…)">Navionics</button>
+<a class="btn" id="amap" href="#" aria-label="Ouvrir dans Plans">Plans</a>
+<a class="btn" id="gmap" href="#" aria-label="Ouvrir dans Google Maps">Google Maps</a>
 </div>
 </div>
 <div class="msg" id="bmsg" hidden></div>
