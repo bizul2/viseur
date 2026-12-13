@@ -164,6 +164,8 @@ details.foot[open] summary::after{transform:rotate(90deg)}
 .coord small{white-space:normal}
 .row>span:first-child{flex:1 1 auto}
 .row .sub{display:block;font-size:12px;color:var(--mute);line-height:1.2}
+.row .qlink{font:500 13px/1.2 -apple-system,system-ui,sans-serif;color:var(--sea);background:none;min-height:0;padding:3px 0 0;border-radius:0;justify-content:flex-start}
+#biasx:not([open]){display:none}
 #offf .row{min-height:48px}
 body.free #rose{width:clamp(160px,calc(100dvh - 614px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),300px)}
 #p-cap #offf{padding:0 0 0 16px}
@@ -344,9 +346,9 @@ body:has(#rotate){overflow:hidden}}
 <section class="grp">
 <h2>Correction de ligne</h2>
 <div class="card list">
-<div class="row"><span>Biais de ligne</span><span class="ist"><input id="bias" type="number" inputmode="numeric" value="0" aria-label="Biais de ligne en degrés"><span class="u">°</span><span class="pm"><button data-b="-1" aria-label="Moins un degré">−</button><button data-b="1" aria-label="Plus un degré">+</button></span></span></div>
+<div class="row"><span>Biais de ligne<button type="button" class="sub qlink" id="biasq" aria-expanded="false">À quoi sert-il ? ›</button></span><span class="ist"><input id="bias" type="number" inputmode="numeric" value="0" aria-label="Biais de ligne en degrés"><span class="u">°</span><span class="pm"><button data-b="-1" aria-label="Moins un degré">−</button><button data-b="1" aria-label="Plus un degré">+</button></span></span></div>
 </div>
-<details class="foot"><summary>À quoi sert le biais ?</summary>Le biais tourne volontairement la ligne de quelques degrés. À <b>0°</b>, elle est perpendiculaire au vent : aucun côté n'est avantagé. En <b>+</b> (sens horaire), la bouée viseur passe plus au vent et <b>le côté viseur est favorisé</b> ; en <b>−</b>, c'est le côté comité.<br>Un léger biais côté viseur (souvent 3 à 5°) aide à étaler la flotte, qui se masse volontiers près du comité. Il sert aussi à anticiper une bascule du vent ou à compenser le courant. Pour les autres marques, il décale simplement le cap de la bouée.</details>
+<details class="foot" id="biasx"><summary hidden>À quoi sert le biais ?</summary>Le biais tourne volontairement la ligne de quelques degrés. À <b>0°</b>, elle est perpendiculaire au vent : aucun côté n'est avantagé. En <b>+</b> (sens horaire), la bouée viseur passe plus au vent et <b>le côté viseur est favorisé</b> ; en <b>−</b>, c'est le côté comité.<br>Un léger biais côté viseur (souvent 3 à 5°) aide à étaler la flotte, qui se masse volontiers près du comité. Il sert aussi à anticiper une bascule du vent ou à compenser le courant. Pour les autres marques, il décale simplement le cap de la bouée.</details>
 </section>
 </div>
 
@@ -803,6 +805,7 @@ function renderCheck(){
 }
 
 // ---------- saisies ----------
+$('biasq').addEventListener('click',e=>{e.stopPropagation();const d=$('biasx');d.open=!d.open;$('biasq').setAttribute('aria-expanded',d.open);$('biasq').textContent=d.open?'Masquer l\'explication ‹':'À quoi sert-il ? ›'});
 // réglage en cours : le grand chiffre de la page Cap montre la valeur qu'on modifie, puis revient au cap
 const holdT={};
 function hold(cls,k){document.body.classList.add(cls);clearTimeout(holdT[cls]);
