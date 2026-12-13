@@ -35,10 +35,12 @@ body.scrolled .nav{border-bottom-color:var(--soft)}
 #ntitle,#nsum{transition:opacity .2s}
 body:not(.scrolled):not([data-page=cap]) :is(#ntitle,#nsum){opacity:0}
 #nsum{font:500 12px/1.1 var(--round);color:var(--mute);font-variant-numeric:tabular-nums}
-.lt{max-width:560px;margin:0 auto 18px;padding-inline:4px}
+.lt{max-width:560px;margin:0 auto 12px;padding-inline:4px}
 .lt h1{margin:0;font:700 34px/1.15 -apple-system,system-ui,sans-serif;letter-spacing:.01em}
 #lsum{font:500 15px/1.3 var(--round);color:var(--mute);font-variant-numeric:tabular-nums;margin-top:2px}
 body[data-page=cap] .lt{display:none}
+body[data-page=dist] #lsum{display:none}
+@media(max-height:700px){body[data-page=dist] .lt{display:none}body[data-page=dist] #ntitle{opacity:1!important}}
 
 /* ---- lecture du cap ---- */
 .read{text-align:center;margin-top:2px}
@@ -54,7 +56,7 @@ body[data-page=cap] .lt{display:none}
 
 /* ---- contenu : listes groupées iOS ---- */
 main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 80px) calc(env(safe-area-inset-left) + 16px)}
-.page{display:grid;gap:28px;max-width:560px;margin:0 auto}
+.page{display:grid;gap:22px;max-width:560px;margin:0 auto}
 #p-cap{gap:12px}
 .grp{display:grid;gap:7px}
 .grp>h2{margin:0 0 0 18px;font:400 13px/1.3 -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
@@ -109,8 +111,8 @@ tr:last-child td{border-bottom:0}
 td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric:tabular-nums}
 .coord{font:600 26px/1.25 var(--round);text-align:center;border-block:.5px solid var(--soft);padding:12px 0}
 .coord small{display:block;font:400 14px -apple-system,system-ui,sans-serif;color:var(--mute);margin-top:4px}
-.lres{border-block:.5px solid var(--soft);padding:10px 0;text-align:center}
-.lres b{display:block;font:600 34px/1.15 var(--round);font-variant-numeric:tabular-nums}
+.lres{border-block:.5px solid var(--soft);padding:6px 0;text-align:center}
+.lres b{display:block;font:600 30px/1.15 var(--round);font-variant-numeric:tabular-nums}
 .lres span{font-size:14px;color:var(--mute)}
 .msg{background:var(--fill);border-radius:14px;padding:10px 14px;font-size:15px}
 .msg.err{background:light-dark(#ff3b301f,#ff453a33)}
@@ -131,7 +133,7 @@ td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric
 
 /* page Réglages : lignes façon app Réglages */
 .list{padding:0 0 0 16px;gap:0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding-right:16px;color:var(--ink);font-size:17px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:47px;padding-right:16px;color:var(--ink);font-size:17px}
 .row+.row{border-top:.5px solid var(--soft)}
 .row .rv{display:flex;align-items:center;gap:4px;color:var(--gray);flex:none}
 .row input{width:84px;font:500 17px/1.2 var(--round);background:transparent;padding:6px 0;text-align:right;color:var(--gray)}
@@ -148,7 +150,7 @@ body.free #rose{width:clamp(160px,calc(100dvh - 608px - env(safe-area-inset-top)
 .row .units{width:200px;flex:none}
 .row .units button{min-height:32px;font-size:13px}
 .ist{display:flex;align-items:center;gap:8px;flex:none}
-.ist input{width:58px;font:600 19px/1.2 var(--round);background:transparent;padding:6px 0;text-align:right;color:var(--ink)}
+.ist input{width:46px;font:600 19px/1.2 var(--round);background:transparent;padding:6px 0;text-align:right;color:var(--ink)}
 .ist .u{color:var(--gray);margin-left:-6px}
 .pm{display:inline-flex;background:var(--fill);border-radius:999px;flex:none}
 .pm button{min-height:38px;width:48px;padding:0;background:transparent;color:var(--ink);font:400 24px/1 -apple-system,system-ui,sans-serif;border-radius:999px;position:relative}
@@ -271,7 +273,7 @@ html.t-dark{color-scheme:dark}
 <h2>Longueur de ligne de départ</h2>
 <div class="card list">
 <label class="row" for="boat"><span>Bateau</span><select id="boat"></select></label>
-<div class="row"><span>Nombre de bateaux</span><span class="ist"><input id="nb" type="number" inputmode="numeric" min="1" value="20" aria-label="Nombre de bateaux"><span class="pm"><button data-n="-1" aria-label="Un bateau de moins">−</button><button data-n="1" aria-label="Un bateau de plus">+</button></span></span></div>
+<div class="row"><span>Bateaux inscrits</span><span class="ist"><input id="nb" type="number" inputmode="numeric" min="1" value="20" aria-label="Nombre de bateaux"><span class="pm"><button data-n="-1" aria-label="Un bateau de moins">−</button><button data-n="1" aria-label="Un bateau de plus">+</button></span></span></div>
 <label class="row" for="loa"><span>Longueur du bateau</span><span class="rv"><input id="loa" type="text" inputmode="decimal" autocomplete="off" value="4,24">m</span></label>
 <div class="row"><span>Facteur</span><span class="ist"><input id="fac" type="text" inputmode="decimal" autocomplete="off" value="1,5" aria-label="Facteur"><span class="pm"><button data-f="-0.5" aria-label="Diminuer le facteur">−</button><button data-f="0.5" aria-label="Augmenter le facteur">+</button></span></span></div>
 <div class="lres"><b id="lline">—</b><span id="lcalc"></span></div>
@@ -513,7 +515,7 @@ function render(){
  $('lcalc').textContent=`${st.nb} bateaux × ${fmt(st.loa,2)} m × ${fmt(st.fac,2)}`+(L>0?` · ${fmt(L/NM,2)} M`:'');
  $('luse').disabled=!(L>0);
  const sec=st.spd>0?Math.round(M/NM/st.spd*3600):0,mn=Math.floor(sec/60),s=sec%60;
- $('dconv').innerHTML=`Soit <b>${fmt(M/NM,2)} M</b> · <b>${fmt(M/1000,2)} km</b> · <b>${fmt(M,0)} m</b>`+(st.spd>0?`<br>Trajet à ${fmt(st.spd,1)} nds : <b>${mn} min ${String(s).padStart(2,'0')} s</b>`:'');
+ $('dconv').innerHTML='Soit '+[['nm',`${fmt(M/NM,2)} M`],['km',`${fmt(M/1000,2)} km`],['m',`${fmt(M,0)} m`]].filter(x=>x[0]!==st.unit).map(x=>`<b>${x[1]}</b>`).join(' · ')+(st.spd>0?` · trajet <b>${mn} min ${String(s).padStart(2,'0')}</b> à ${fmt(st.spd,1)} nds`:'');
  for(const k of ['wind','bias','dist','spd','decl','off','nb','loa','fac'])if(document.activeElement!==$(k))$(k).value=$(k).type==='text'?String(st[k]).replace('.',','):st[k];
  if(st.com){if(document.activeElement!==$('clat'))$('clat').value=dm(st.com.lat,true);if(document.activeElement!==$('clon'))$('clon').value=dm(st.com.lon,false)}
  const T=target();
