@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b4c7cf">
-<meta name="description" content="Une app pour smartphone (iPhone et Android) pour le bateau comité : cap et distance des bouées à partir du vent, guidage GPS jusqu'au point de mouillage, signaux de course.">
+<meta name="description" content="Une app pour le comité de course (iPhone et Android) : cap et distance des bouées à partir du vent, guidage GPS jusqu'au point de mouillage, puis signaux et chrono jusqu'au départ.">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <title>Viseur, mouillage des bouées</title>
@@ -103,7 +103,7 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
 <div class="hero">
  <div>
   <h1>Les bouées au bon endroit, du premier coup.</h1>
-  <p class="lead">Une app pour le bateau comité, sur iPhone comme sur Android, en mer comme sur un lac. Vous donnez le vent et la distance, elle donne le cap, puis vous guide jusqu'au point de mouillage.</p>
+  <p class="lead">Une app pour le comité de course, sur iPhone comme sur Android, en mer comme sur un lac. Vous donnez le vent et la distance : elle donne le cap, vous guide jusqu'au point de mouillage, puis vous accompagne jusqu'au départ avec les signaux et le chrono.</p>
   <div class="ctas">
    <a class="btn pri" href="./">Ouvrir l'app</a>
    <a class="btn" href="#installer">L'installer sur son téléphone</a>
@@ -126,15 +126,14 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
 
 <section>
  <div class="intro">
-  <h2>Sur l'eau, en cinq gestes</h2>
-  <p>L'app suit l'ordre du travail du comité, depuis l'arrivée sur la zone jusqu'à la ligne vérifiée. L'app se suit en quatre étapes, numérotées sur les onglets en bas de l'écran : 1 Cap, 2 Distance, 3 GPS pour poser les bouées, puis 4 Signaux pour lancer la procédure et le chrono. Le titre indique l'étape (« Étape 1 sur 4 »), un lien en haut à droite mène à la suivante, et l'onglet de la page ouverte est foncé et surligné.</p>
+  <h2>Sur l'eau, en quatre étapes</h2>
+  <p>Du vent relevé jusqu'au signal de départ, l'app suit l'ordre du travail du comité. Chaque étape est un onglet en bas de l'écran, numéroté de 1 à 4 ; le titre indique où vous en êtes («&nbsp;Étape 1 sur 4&nbsp;») et un lien en haut à droite mène à l'étape suivante.</p>
  </div>
  <ol class="route">
-  <li><div><h3>Relever le vent</h3><p>Tapez la direction, faites tourner la rose, ou pointez le haut du téléphone face au vent : <b>la boussole prend le cap pour vous</b>.</p></div></li>
-  <li><div><h3>Choisir la marque et la distance</h3><p>Bouée viseur de la ligne de départ, bouée au vent, porte sous le vent ou angle libre. La distance se règle en milles, en kilomètres ou en mètres, avec un biais de ligne si besoin.</p></div></li>
-  <li><div><h3>Prendre la position du comité</h3><p>Un appui sur «&nbsp;Prendre ma position GPS&nbsp;», ou les coordonnées tapées à la main, au même format que Navionics (46° 31.126' N). L'app calcule aussitôt le point exact de la bouée.</p></div></li>
-  <li><div><h3>Suivre la flèche</h3><p>Le téléphone affiche au bateau comité une grande flèche et la distance restante. L'écran reste allumé ; «&nbsp;Sur zone&nbsp;» s'affiche quand vous êtes au point. Le point peut aussi partir vers Navionics, Plans ou Google Maps.</p></div></li>
-  <li><div><h3>Vérifier la ligne</h3><p>«&nbsp;Bouée posée ici&nbsp;» enregistre la position réelle. L'app dit si la ligne est perpendiculaire au vent, ou quel côté est favorisé et de combien de degrés.</p></div></li>
+  <li><div><h3>Cap : relever le vent, choisir la marque</h3><p>Tapez la direction du vent, faites tourner la rose, ou pointez le haut du téléphone face au vent : <b>la boussole prend le cap pour vous</b>. Choisissez ensuite la marque : bouée viseur de la ligne de départ, bouée au vent, porte sous le vent ou angle libre. L'app donne aussitôt le cap à suivre.</p></div></li>
+  <li><div><h3>Distance : régler la distance et la ligne</h3><p>La distance se règle en milles, en kilomètres ou en mètres. Pour la ligne de départ, choisissez la série (une trentaine, des dériveurs aux quillards des lacs suisses : Surprise, Lacustre, Toucan, Dragon, 5.5 Metre…) et le nombre d'inscrits : <b>l'app calcule la longueur</b> selon la règle de World Sailing, avec un biais de ligne si besoin.</p></div></li>
+  <li><div><h3>GPS : aller poser la bouée</h3><p>Un appui sur «&nbsp;Prendre ma position GPS&nbsp;», ou les coordonnées tapées au format Navionics (46° 31.126' N) : l'app calcule le point exact de la bouée. Le bateau comité suit ensuite <b>une grande flèche et la distance restante</b> ; «&nbsp;Sur zone&nbsp;» s'affiche au point. Le point peut aussi partir vers Navionics, Plans ou Google Maps. «&nbsp;Bouée posée ici&nbsp;» vérifie la ligne : perpendiculaire au vent, ou quel côté est favorisé.</p></div></li>
+  <li><div><h3>Signaux : donner le départ</h3><p>Le chrono lance la procédure 5‑4‑1‑0 et <b>annonce chaque pavillon à envoyer ou affaler</b>, avec des bips avant chaque signal. Synchronisation à la minute, série suivante enchaînée, durée réglable. Tous les pavillons utiles (préparatoires, rappels, retards, annulations, changement de parcours…) sont dessinés et notés comme dans les Règles de Course 2025-2028.</p></div></li>
  </ol>
 </section>
 
@@ -143,18 +142,6 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
   <h2>Aussi dans l'app</h2>
  </div>
  <div class="more">
-  <div>
-   <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="9" cy="28" r="6" fill="#d9531f"/><path d="M15 28h16" stroke="#1b6d99" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M37 16c4 4 4 12 3 15h-6c-1-3-1-11 3-15Z" fill="#1b6d99"/></svg>
-   <div><h3>Longueur de la ligne de départ</h3><p>Choisissez la série (une trentaine, des dériveurs aux quillards des lacs suisses : Surprise, Lacustre, Toucan, Dragon, 5.5 Metre…) et le nombre d'inscrits : l'app applique la règle de World Sailing, puis reporte la longueur sur le cap de la bouée viseur.</p></div>
-  </div>
-  <div>
-   <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 40V6" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><rect x="11" y="6" width="26" height="18" fill="#1f4fa0"/><rect x="19.5" y="12" width="9" height="6" fill="#fff"/></svg>
-   <div><h3>Signaux de course</h3><p>La procédure de départ et tous les pavillons (préparatoires, rappels, retards, annulations, changement de parcours…), dessinés et notés comme dans les Règles de Course 2025-2028 : ↑ envoyé, ↓ affalé, ● son.</p></div>
-  </div>
-  <div>
-   <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="24" r="16" fill="#fff" stroke="#1b6d99" stroke-width="2.5"/><path d="M22 24V14" stroke="#d9531f" stroke-width="2.5" stroke-linecap="round"/><path d="M18 4h8M22 4v4" stroke="#1b6d99" stroke-width="2.5" stroke-linecap="round"/></svg>
-   <div><h3>Chrono de départ</h3><p>Un décompte 5-4-1-0 qui annonce le prochain pavillon à envoyer ou affaler, avec des bips à chaque signal et avant chacun. Synchronisation à la minute, série suivante enchaînée, durée réglable.</p></div>
-  </div>
   <div>
    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#fff" stroke="#1b6d99" stroke-width="2.5"/><path d="M22 4a18 18 0 0 1 0 36Z" fill="#1c1c1e"/></svg>
    <div><h3>Clair ou sombre</h3><p>Un bouton en haut de l'écran passe l'app en clair, pour le plein soleil, ou en sombre, pour la fin de journée. Par défaut, elle suit le réglage du téléphone.</p></div>
