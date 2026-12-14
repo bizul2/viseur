@@ -203,7 +203,8 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 .tabbar button{background:transparent;flex-direction:column;gap:2px;min-height:50px;padding:2px 0;font-size:10px;font-weight:500;color:var(--gray);border-radius:12px}
 .tabbar button:active{background-image:none;transform:scale(.92)}
 .tabbar svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tabbar button[aria-current=page]{color:var(--sea)}
+.tabbar button[aria-current=page]{color:var(--ink);font-weight:700}
+.tabbar button[aria-current=page] svg{stroke-width:2.3;padding:2px 14px;margin:0 -14px;border-radius:999px;background:color-mix(in srgb,var(--sea) 24%,transparent);box-sizing:content-box}
 
 /* ---- page signaux ---- */
 .intro{margin:0;font-size:15px;color:var(--mute)}
