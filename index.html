@@ -203,6 +203,8 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 .tabbar button{background:transparent;flex-direction:column;gap:2px;min-height:50px;padding:2px 0;font-size:10px;font-weight:500;color:var(--gray);border-radius:12px}
 .tabbar button:active{background-image:none;transform:scale(.92)}
 .tabbar svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button{position:relative}
+.tabbar .tnum{position:absolute;top:1px;left:calc(50% + 7px);min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--seafill);color:#fff;font:700 10px/15px var(--round);text-align:center;box-shadow:0 0 0 2px var(--bar);z-index:1}
 .tabbar button[aria-current=page]{color:var(--ink);font-weight:700}
 .tabbar button[aria-current=page] svg{stroke-width:2.3;padding:2px 14px;margin:0 -14px;border-radius:999px;background:color-mix(in srgb,var(--sea) 24%,transparent);box-sizing:content-box}
 
@@ -282,6 +284,8 @@ padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bott
 /* ---- choix clair / sombre ---- */
 html.t-light{color-scheme:light}
 html.t-dark{color-scheme:dark}
+#next{position:absolute;left:calc(env(safe-area-inset-left) + 6px);bottom:2px;min-height:44px;padding:0 8px;background:transparent;color:var(--sea);font:400 17px/1 -apple-system,system-ui,sans-serif;white-space:nowrap}
+#next[hidden]{display:none}
 #theme{position:absolute;right:calc(env(safe-area-inset-right) + 8px);bottom:2px;width:44px;min-height:44px;padding:0;background:transparent;color:var(--sea)}
 #theme svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #rotate{display:none}
@@ -295,7 +299,7 @@ body:has(#rotate){overflow:hidden}}
 </head>
 <body>
 
-<header class="nav"><div class="navin"><span id="ntitle">Viseur</span><small id="nsum" hidden></small></div><button id="theme" aria-label="Passer en sombre"><svg viewBox="0 0 24 24"></svg></button></header>
+<header class="nav"><div class="navin"><span id="ntitle">Viseur</span><small id="nsum" hidden></small></div><button id="next" hidden></button><button id="theme" aria-label="Passer en sombre"><svg viewBox="0 0 24 24"></svg></button></header>
 
 <main>
 <div class="lt"><h1 id="ltitle">Viseur</h1><div id="lsum"></div></div>
@@ -480,9 +484,9 @@ body:has(#rotate){overflow:hidden}}
 </main>
 
 <nav class="tabbar" aria-label="Pages">
-<button data-p="cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 5.5 14.5 12 12 18.5 9.5 12Z" fill="currentColor" stroke="none"/></svg>Cap</button>
-<button data-p="dist"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="7" r="2.2"/><path d="M7 15.6 17 8.4" stroke-dasharray="2.5 2.5"/></svg>Distance</button>
-<button data-p="gps"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>GPS</button>
+<button data-p="cap"><b class="tnum" aria-hidden="true">1</b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 5.5 14.5 12 12 18.5 9.5 12Z" fill="currentColor" stroke="none"/></svg>Cap</button>
+<button data-p="dist"><b class="tnum" aria-hidden="true">2</b><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="7" r="2.2"/><path d="M7 15.6 17 8.4" stroke-dasharray="2.5 2.5"/></svg>Distance</button>
+<button data-p="gps"><b class="tnum" aria-hidden="true">3</b><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>GPS</button>
 <button data-p="sig"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>Signaux</button>
 <button data-p="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Réglages</button>
 </nav>
@@ -1007,13 +1011,15 @@ applyTheme();
 
 // ---------- pages ----------
 function showPage(p){
- const P={cap:'Viseur',dist:'Distance',gps:'GPS',sig:'Signaux de course',set:'Réglages'};
+ const P={cap:'Étape 1 sur 3 · Cap',dist:'Étape 2 sur 3 · Distance',gps:'Étape 3 sur 3 · GPS',sig:'Signaux de course',set:'Réglages'},NX={cap:['dist','Distance'],dist:['gps','GPS']};
  if(!P[p])p='cap';st.page=p;
  for(const k in P)$('p-'+k).hidden=k!==p;
  for(const x of document.querySelectorAll('[data-p]'))x.dataset.p===p?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current');
  $('ntitle').textContent=$('ltitle').textContent=P[p];document.body.dataset.page=p;$('nsum').hidden=p==='cap';
+ const nx=NX[p],nb=$('next');nb.hidden=!nx;if(nx){nb.textContent=nx[1]+' ›';nb.dataset.go=nx[0];nb.setAttribute('aria-label','Étape suivante : '+nx[1])}
  window.scrollTo(0,0);onScroll();save();if(p==='cap')draw();
 }
+$('next').addEventListener('click',e=>showPage(e.currentTarget.dataset.go));
 showPage(st.page);
 function onScroll(){document.body.classList.toggle('scrolled',scrollY>2)}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
