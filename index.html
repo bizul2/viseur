@@ -487,7 +487,7 @@ body:has(#rotate){overflow:hidden}}
 <button data-p="cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 5.5 14.5 12 12 18.5 9.5 12Z" fill="currentColor" stroke="none"/></svg><span><b class="tnum">1</b> Cap</span></button>
 <button data-p="dist"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="7" r="2.2"/><path d="M7 15.6 17 8.4" stroke-dasharray="2.5 2.5"/></svg><span><b class="tnum">2</b> Distance</span></button>
 <button data-p="gps"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b class="tnum">3</b> GPS</span></button>
-<button data-p="sig"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>Signaux</button>
+<button data-p="sig"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg><span><b class="tnum">4</b> Signaux</span></button>
 <button data-p="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Réglages</button>
 </nav>
 
@@ -1011,7 +1011,7 @@ applyTheme();
 
 // ---------- pages ----------
 function showPage(p){
- const P={cap:'Étape 1 sur 3 · Cap',dist:'Étape 2 sur 3 · Distance',gps:'Étape 3 sur 3 · GPS',sig:'Signaux de course',set:'Réglages'},NX={cap:['dist','Distance'],dist:['gps','GPS']};
+ const P={cap:'Étape 1 sur 4 · Cap',dist:'Étape 2 sur 4 · Distance',gps:'Étape 3 sur 4 · GPS',sig:'Étape 4 sur 4 · Signaux',set:'Réglages'},NX={cap:['dist','Distance'],dist:['gps','GPS'],gps:['sig','Signaux']};
  if(!P[p])p='cap';st.page=p;
  for(const k in P)$('p-'+k).hidden=k!==p;
  for(const x of document.querySelectorAll('[data-p]'))x.dataset.p===p?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current');
