@@ -204,7 +204,7 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 .tabbar button:active{background-image:none;transform:scale(.92)}
 .tabbar svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button{position:relative}
-.tabbar .tnum{position:absolute;top:1px;left:calc(50% + 7px);min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--seafill);color:#fff;font:700 10px/15px var(--round);text-align:center;box-shadow:0 0 0 2px var(--bar);z-index:1}
+.tabbar .tnum{font-weight:700}
 .tabbar button[aria-current=page]{color:var(--ink);font-weight:700}
 .tabbar button[aria-current=page] svg{stroke-width:2.3;padding:2px 14px;margin:0 -14px;border-radius:999px;background:color-mix(in srgb,var(--sea) 24%,transparent);box-sizing:content-box}
 
@@ -284,9 +284,9 @@ padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bott
 /* ---- choix clair / sombre ---- */
 html.t-light{color-scheme:light}
 html.t-dark{color-scheme:dark}
-#next{position:absolute;left:calc(env(safe-area-inset-left) + 6px);bottom:2px;min-height:44px;padding:0 8px;background:transparent;color:var(--sea);font:400 17px/1 -apple-system,system-ui,sans-serif;white-space:nowrap}
+#next{position:absolute;right:calc(env(safe-area-inset-right) + 6px);bottom:2px;min-height:44px;padding:0 8px;background:transparent;color:var(--sea);font:400 17px/1 -apple-system,system-ui,sans-serif;white-space:nowrap}
 #next[hidden]{display:none}
-#theme{position:absolute;right:calc(env(safe-area-inset-right) + 8px);bottom:2px;width:44px;min-height:44px;padding:0;background:transparent;color:var(--sea)}
+#theme{position:absolute;left:calc(env(safe-area-inset-left) + 8px);bottom:2px;width:44px;min-height:44px;padding:0;background:transparent;color:var(--sea)}
 #theme svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #rotate{display:none}
 @media (orientation:landscape) and (max-height:500px){
@@ -484,9 +484,9 @@ body:has(#rotate){overflow:hidden}}
 </main>
 
 <nav class="tabbar" aria-label="Pages">
-<button data-p="cap"><b class="tnum" aria-hidden="true">1</b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 5.5 14.5 12 12 18.5 9.5 12Z" fill="currentColor" stroke="none"/></svg>Cap</button>
-<button data-p="dist"><b class="tnum" aria-hidden="true">2</b><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="7" r="2.2"/><path d="M7 15.6 17 8.4" stroke-dasharray="2.5 2.5"/></svg>Distance</button>
-<button data-p="gps"><b class="tnum" aria-hidden="true">3</b><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>GPS</button>
+<button data-p="cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 5.5 14.5 12 12 18.5 9.5 12Z" fill="currentColor" stroke="none"/></svg><span><b class="tnum">1</b> Cap</span></button>
+<button data-p="dist"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="7" r="2.2"/><path d="M7 15.6 17 8.4" stroke-dasharray="2.5 2.5"/></svg><span><b class="tnum">2</b> Distance</span></button>
+<button data-p="gps"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b class="tnum">3</b> GPS</span></button>
 <button data-p="sig"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>Signaux</button>
 <button data-p="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Réglages</button>
 </nav>
