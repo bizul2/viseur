@@ -197,7 +197,7 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 @media(max-height:740px){#p-cap .seg4 button{min-height:32px}#rcap{font-size:52px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#aimwind{min-height:40px}#rose{width:clamp(150px,calc(100dvh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
 
 /* ---- barre d'onglets ---- */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);
 padding:6px calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 2px) calc(env(safe-area-inset-left) + 8px);
 background:var(--bar);border-top:.5px solid var(--soft)}
 .tabbar button{background:transparent;flex-direction:column;gap:2px;min-height:50px;padding:2px 0;font-size:10px;font-weight:500;color:var(--gray);border-radius:12px}
@@ -286,7 +286,10 @@ html.t-light{color-scheme:light}
 html.t-dark{color-scheme:dark}
 #next{position:absolute;right:calc(env(safe-area-inset-right) + 6px);bottom:2px;min-height:44px;padding:0 8px;background:transparent;color:var(--sea);font:400 17px/1 -apple-system,system-ui,sans-serif;white-space:nowrap}
 #next[hidden]{display:none}
-#theme{position:absolute;left:calc(env(safe-area-inset-left) + 8px);bottom:2px;width:44px;min-height:44px;padding:0;background:transparent;color:var(--sea)}
+#gear{position:absolute;left:calc(env(safe-area-inset-left) + 46px);bottom:2px;width:40px;min-height:44px;padding:0;background:transparent;color:var(--sea);border-radius:12px}
+#gear svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#gear[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--sea) 24%,transparent)}
+#theme{position:absolute;left:calc(env(safe-area-inset-left) + 6px);bottom:2px;width:40px;min-height:44px;padding:0;background:transparent;color:var(--sea)}
 #theme svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #rotate{display:none}
 @media (orientation:landscape) and (max-height:500px){
@@ -299,7 +302,7 @@ body:has(#rotate){overflow:hidden}}
 </head>
 <body>
 
-<header class="nav"><div class="navin"><span id="ntitle">Viseur</span><small id="nsum" hidden></small></div><button id="next" hidden></button><button id="theme" aria-label="Passer en sombre"><svg viewBox="0 0 24 24"></svg></button></header>
+<header class="nav"><div class="navin"><span id="ntitle">Viseur</span><small id="nsum" hidden></small></div><button id="next" hidden></button><button id="theme" aria-label="Passer en sombre"><svg viewBox="0 0 24 24"></svg></button><button id="gear" data-p="set" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button></header>
 
 <main>
 <div class="lt"><h1 id="ltitle">Viseur</h1><div id="lsum"></div></div>
@@ -488,7 +491,6 @@ body:has(#rotate){overflow:hidden}}
 <button data-p="dist"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="7" r="2.2"/><path d="M7 15.6 17 8.4" stroke-dasharray="2.5 2.5"/></svg><span><b class="tnum">2</b> Distance</span></button>
 <button data-p="gps"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b class="tnum">3</b> GPS</span></button>
 <button data-p="sig"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg><span><b class="tnum">4</b> Signaux</span></button>
-<button data-p="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Réglages</button>
 </nav>
 
 <div id="aimbox" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Viser le vent">
