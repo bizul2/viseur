@@ -889,7 +889,7 @@ document.addEventListener('click',e=>{
  else if(d.c)st.dist=+d.c;
  else if(d.n)st.nb=Math.max(1,st.nb+ +d.n);
  else if(d.f)st.fac=Math.max(1,st.fac+ +d.f);
- else if(t.id==='luse'){const L=Math.round(st.nb*st.loa*st.fac);if(!(L>0))return;st.mode='pin';st.dist=+(L/UNITS[st.unit].f).toFixed(st.unit==='m'?0:3);render();showPage('cap');return}
+ else if(t.id==='luse'){const L=Math.round(st.nb*st.loa*st.fac);if(!(L>0))return;st.mode='pin';st.dist=+(L/UNITS[st.unit].f).toFixed(st.unit==='m'?0:3);render();showPage('gps');return}
  else return;
  render();
 });
