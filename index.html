@@ -231,6 +231,17 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 .cknext:empty{display:none}
 .cknext b{display:block;font-size:16px}
 .cknext span{display:block;font-size:14px;color:var(--mute)}
+#wopen{min-height:38px;padding:0 16px;margin:6px 0;font-size:15px}
+.wbot{display:grid;gap:8px;padding:8px 16px 12px 0}
+.msg.warn{background:#c4511f;color:#fff}
+.cplbl{display:block;font-size:17px;margin-bottom:8px}
+.cpf{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.cpf button{flex-direction:column;gap:5px;min-height:62px;padding:6px 0 5px;border-radius:12px;background:transparent;color:var(--mute);font-size:12px;font-weight:500;line-height:1}
+.cpf .flag{width:36px;height:27px}
+.cpf .fl2{flex-direction:row;gap:2px;height:27px;align-items:center}
+.cpf .fl2 .flag{width:22px;height:16.5px}
+.cpf button[aria-pressed=true]{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--sea) 24%,transparent)}
+#cpt{display:block;margin-top:6px;min-height:2.6em}
 .ckbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ckbtns .pri:only-child,.ckbtns .ckdur,.ckbtns .ckdur+.pri{grid-column:1/-1}
 .ckdur{padding-right:0;min-height:44px}
@@ -451,8 +462,22 @@ body:has(#rotate){overflow:hidden}}
 </div>
 <div class="cknext" id="cnext"></div>
 <button class="hot" id="cksnd" hidden>Bips coupés : touchez ici</button>
+<div id="cprep"><span class="cplbl">Pavillon préparatoire</span><div class="cpf" id="cpf" role="group" aria-label="Pavillon préparatoire"></div><small id="cpt"></small></div>
 <div class="ckbtns" id="cbtns"></div>
 <small id="cnote">Son à chaque signal ; avant chacun : 2 bips à chaque minute ronde, 1 bip à 30, 20 et 10 s, puis 5-4-3-2-1. Coupez le mode silencieux du téléphone pour les entendre.</small>
+</div>
+</section>
+
+<section class="grp" id="wchk" aria-label="Vérification du vent">
+<div class="card list">
+<div class="row"><span>Le vent a-t-il tourné ?<span class="sub" id="wref"></span></span><button type="button" id="wopen">Vérifier</button></div>
+<div id="wbody" hidden>
+<label class="row" for="wnow"><span>Vent maintenant</span><span class="ist"><input id="wnow" type="number" inputmode="numeric" min="0" max="359" aria-label="Vent maintenant en degrés"><span class="u">°</span><span class="pm"><button type="button" data-wn="-5" aria-label="Moins cinq degrés">−</button><button type="button" data-wn="5" aria-label="Plus cinq degrés">+</button></span></span></label>
+<div class="wbot">
+<button type="button" id="waim">Viser le vent avec le téléphone</button>
+<div class="msg" id="wmsg" aria-live="polite"></div>
+<button type="button" class="pri" id="wuse" hidden>Utiliser ce vent</button>
+</div></div>
 </div>
 </section>
 
@@ -652,7 +677,7 @@ function render(){
   $('amap').href=`https://maps.apple.com/?ll=${T.lat.toFixed(6)},${T.lon.toFixed(6)}&q=${encodeURIComponent(m.lbl)}`;
   $('gmap').href=`https://www.google.com/maps/search/?api=1&query=${T.lat.toFixed(6)},${T.lon.toFixed(6)}`;
  }
- renderLaid();renderCheck();draw();guideUpdate();save();
+ renderLaid();renderCheck();renderWind();draw();guideUpdate();save();
 }
 
 // ---------- rose des vents (simple et lisible) ----------
@@ -774,13 +799,39 @@ async function startCompass(){
   compassOn=true;return true;
  }catch(e){return false}
 }
-$('aimwind').addEventListener('click',async()=>{
+let aimFor='wind'; // 'wind' : règle le vent · 'now' : vérification avant le départ
+async function openAim(k){
+ aimFor=k;
  $('aimbox').hidden=false;$('aimhdg').textContent='…';$('aimsub').textContent='Recherche de la boussole…';
  if(!await startCompass()){$('aimhdg').textContent='—';$('aimsub').textContent='Boussole non autorisée : rouvrez l\'app et acceptez l\'accès.'}
-});
-$('aimok').addEventListener('click',()=>{if(heading!==null){st.wind=r360(heading);render()}$('aimbox').hidden=true});
+}
+$('aimwind').addEventListener('click',()=>openAim('wind'));
+$('aimok').addEventListener('click',()=>{if(heading!==null){if(aimFor==='now')wnow=r360(heading);else st.wind=r360(heading);render()}$('aimbox').hidden=true});
 $('aimcancel').addEventListener('click',()=>$('aimbox').hidden=true);
 $('aimbox').addEventListener('click',e=>{if(e.target===$('aimbox'))$('aimbox').hidden=true});
+
+// ---------- le vent a-t-il tourné ? ----------
+let wnow=null;
+function renderWind(){
+ if(st.wlast!==st.wind){st.wlast=st.wind;st.windT=Date.now()}
+ $('wref').textContent='Réglé sur '+f3(st.wind)+(st.windT&&today(st.windT)?' à '+new Date(st.windT).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'');
+ if(document.activeElement!==$('wnow'))$('wnow').value=wnow===null?'':wnow;
+ const el=$('wmsg');el.classList.remove('warn');$('wuse').hidden=true;
+ if(wnow===null){el.textContent='Relevez le vent à nouveau : l\'app dit de combien il a tourné et quel côté de la ligne est favorisé.';return}
+ const sh=s180(wnow-st.wind),a=Math.abs(sh),laid=k=>st.com&&st.laid.filter(x=>x.mode===k&&today(x.t))[0],pin=laid('pin'),up=laid('up');
+ // ligne réellement posée, sinon ligne prévue ; + : la bouée viseur est plus au vent que le comité
+ const sq=Math.round(s180((pin?brg(st.com,pin):st.wind-90+st.bias)-(wnow-90)));
+ let t=a===0?'Le vent n\'a pas tourné.':`Le vent a tourné de ${a}° à ${sh>0?'droite':'gauche'}.`;
+ t+=Math.abs(sq)>45?` Ligne ${pin?'posée':'prévue'} : à refaire.`:sq===0?` Ligne ${pin?'posée':'prévue'} : aucun côté favorisé.`:` Ligne ${pin?'posée':'prévue'} : ${sq>0?'viseur':'comité'} favorisé de ${Math.abs(sq)}°.`;
+ if(up){const o=Math.round(s180(brg(st.com,up)-wnow));t+=o===0?' Bouée au vent dans l\'axe du vent.':` Bouée au vent : ${Math.abs(o)}° à ${o>0?'droite':'gauche'} de l'axe du vent.`}
+ el.textContent=t;el.classList.toggle('warn',a>=5);$('wuse').hidden=a===0;$('wuse').textContent=pin?'Replacer la bouée avec ce vent':'Utiliser ce vent';
+}
+$('wopen').addEventListener('click',()=>{const o=$('wbody').hidden;$('wbody').hidden=!o;$('wopen').textContent=o?'Fermer':'Vérifier';if(!o){wnow=null;renderWind()}});
+$('waim').addEventListener('click',()=>openAim('now'));
+$('wnow').addEventListener('input',()=>{const v=parseFloat($('wnow').value);wnow=isNaN(v)?null:r360(v);renderWind()});
+$('wnow').addEventListener('blur',()=>setTimeout(renderWind));
+$('wbody').addEventListener('click',e=>{const d=e.target.closest('[data-wn]')?.dataset.wn;if(!d)return;e.preventDefault();wnow=r360((wnow===null?st.wind:wnow)+ +d);renderWind()});
+$('wuse').addEventListener('click',()=>{if(wnow===null)return;st.wind=wnow;st.mode='pin';wnow=null;$('wbody').hidden=true;$('wopen').textContent='Vérifier';render();showPage('gps')});
 
 // ---------- guidage ----------
 let watch=null,fix=null,lock=null,goal=null; // goal : bouée posée vers laquelle on retourne
@@ -947,21 +998,32 @@ const SAY=s=>{if(!s)return 'Pas de signal sonore.';if(s==='R')return 'Signaux so
 const snd=s=>s?`<span class="snd" aria-label="${s}">${s.split(' ').map(x=>`<i class="${x==='L'?'l':''}"></i>`).join('')}</span>`:'';
 const esc=t=>t; // contenus fixes
 
+// pavillon préparatoire choisi (règles 26 et 30)
+const PREP={
+ P:{f:['P'],l:'P',n:'pavillon P',d:'P : parti trop tôt, un bateau revient et repart, sans autre pénalité.'},
+ I:{f:['I'],l:'I',n:'pavillon I',d:'I : trop tôt dans la dernière minute, retour par une extrémité de la ligne.'},
+ Z:{f:['Z'],l:'Z',n:'pavillon Z',d:'Z : trop tôt dans la dernière minute, 20 % de pénalité.'},
+ ZI:{f:['Z','I'],l:'Z + I',n:'pavillons Z et I',d:'Z + I : trop tôt dans la dernière minute, retour par une extrémité et 20 % de pénalité.'},
+ U:{f:['U'],l:'U',n:'pavillon U',d:'U : trop tôt dans la dernière minute, disqualifié, sauf si le départ est redonné.'},
+ NOIR:{f:['NOIR'],l:'Noir',n:'pavillon noir',d:'Noir : trop tôt dans la dernière minute, disqualifié, même si le départ est redonné.'}};
+let prep=LS.getItem('chronoP');if(!PREP[prep])prep='P';
 const PROC=[
  ['−5','SERIE','Avertissement','Pavillon de série','U.'],
- ['−4','P','Préparatoire','P, I, Z, U ou pavillon noir','U.'],
- ['−1','P','Une minute','Pavillon préparatoire affalé','D-'],
- ['0','SERIE','Départ','Pavillon de série affalé','D.'],
+ ['−4',null,'Préparatoire',null,'U.'],
+ ['−1',null,'Une minute',null,'D-'],
+ ['0','SERIE','Départ','Pavillon de série','D.'],
 ];
 $('legend').innerHTML=`${SIG('U','inl')} envoyé, ${SIG('D','inl')} affalé, ${SIG('.','inl')} un son, ${SIG('-','inl')} un son long, ${SIG('R','inl')} sons répétitifs.`;
-$('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':''}">${t}${t==='0'?'':'<small style="display:block;font:500 12px -apple-system,system-ui;color:var(--mute)">min</small>'}</div><div class="fcol">${flag(f)}${SIG(s)}</div><div><b>${n}</b><span>${d}. ${SAY(s)}</span></div></div>`).join('');
+const cap1=t=>t[0].toUpperCase()+t.slice(1);
+function renderProc(){$('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':''}">${t}${t==='0'?'':'<small style="display:block;font:500 12px -apple-system,system-ui;color:var(--mute)">min</small>'}</div><div class="fcol">${fl(f?[f]:PREP[prep].f)}${SIG(s)}</div><div><b>${n}</b><span>${d||cap1(PREP[prep].n)}. ${!f&&PREP[prep].f.length>1?SAY(s).replace(/^(Envoyé|Affalé)/,'$1s'):SAY(s)}</span></div></div>`).join('')}
+renderProc();
 
 // ---------- chrono de départ (5-4-1-0) ----------
 {
  const EV=[ // secondes avant le départ, pavillon, texte, son
   {t:300,f:'SERIE',n:'Avertissement',d:'Envoyer le pavillon de série',s:'c'},
-  {t:240,f:'P',n:'Préparatoire',d:'Envoyer P (ou I, Z, U, noir)',s:'c'},
-  {t:60,f:'P',n:'Une minute',d:'Amener le pavillon préparatoire',s:'l'},
+  {t:240,f:null,n:'Préparatoire',d:'Envoyer',s:'c'},
+  {t:60,f:null,n:'Une minute',d:'Amener',s:'l'},
   {t:0,f:'SERIE',n:'Départ',d:'Amener le pavillon de série',s:'c'}];
  let T=+LS.getItem('chronoT')||0,M=+LS.getItem('chronoM')||5,timer=0,ac=null,lastS=null;
  const keep=()=>{try{T?LS.setItem('chronoT',T):LS.removeItem('chronoT')}catch(e){}};
@@ -981,15 +1043,21 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
   b.innerHTML=!T?`<div class="row ckdur"><span>Durée</span><span class="ist"><b>${M} min</b><span class="pm"><button data-ck="m-">−</button><button data-ck="m+">+</button></span></span></div><button class="pri" data-ck="go">Lancer le décompte (${M} min)</button>`
    :(Date.now()<T?'<button data-ck="sync">Synchroniser</button><button data-ck="stop">Arrêter</button>'
    :'<button data-ck="next">Série suivante</button><button data-ck="stop">Arrêter</button>')}
+ // choix du pavillon : possible jusqu'au signal préparatoire (4:00), puis de nouveau après le départ
+ function prepUI(){$('cpf').innerHTML=Object.keys(PREP).map(k=>`<button data-pf="${k}" aria-pressed="${k===prep}" aria-label="${cap1(PREP[k].n)}">${fl(PREP[k].f)}${PREP[k].l}</button>`).join('');$('cpt').textContent=PREP[prep].d}
+ $('cpf').addEventListener('click',e=>{const k=e.target.closest('[data-pf]')?.dataset.pf;if(!k)return;
+  prep=k;try{LS.setItem('chronoP',k)}catch(e){};prepUI();renderProc();tick()});
+ prepUI();
  function tick(){
-  snd();
+  $('wchk').style.order=T?'':'-1'; // sous le chrono pendant le décompte
+  snd();{const r=T-Date.now();$('cprep').hidden=T>0&&r>0&&r<=240000}
   if(!T){$('ctime').textContent=M+':00';$('ctime').className='cktime';$('clbl').textContent=M>5?`Avertissement à 5:00 · procédure 5-4-1-0`:'Procédure 5-4-1-0 · prêt';$('cnext').innerHTML='';lastS=null;btns();return}
   const ms=T-Date.now(),s=Math.ceil(ms/1000);
   $('ctime').textContent=(s<=0?'+':'')+fmtT(s<=0?-s+0:s);
   $('ctime').className='cktime'+(s<=0?' go':s<=60?' last':'');
   const nx=EV.find(e=>e.t<s);const cur=EV.filter(e=>e.t>=s).pop();
   if(s>0&&nx){$('clbl').textContent=cur?'En cours : '+cur.n.toLowerCase():'Avant l\'avertissement';
-   $('cnext').innerHTML=`${flag(nx.f)}<div><b>Dans ${fmtT(s-nx.t)} : ${nx.n}</b><span>${nx.d} · ${nx.s==='l'?'1 son long':'1 son'}</span></div>`}
+   $('cnext').innerHTML=`${fl(nx.f?[nx.f]:PREP[prep].f)}<div><b>Dans ${fmtT(s-nx.t)} : ${nx.n}</b><span>${nx.f?nx.d:nx.d+(PREP[prep].f.length>1?' les ':' le ')+PREP[prep].n} · ${nx.s==='l'?'1 son long':'1 son'}</span></div>`}
   else{$('clbl').textContent='Départ donné il y a';$('cnext').innerHTML=''}
   if(lastS!==null&&s!==lastS){ // sons, joués une seule fois à chaque seconde franchie
    const sig=EV.find(e=>lastS>e.t&&s<=e.t),nx=EV.find(e=>e.t<s);
