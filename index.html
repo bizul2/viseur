@@ -133,6 +133,13 @@ td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric
 .lres details{padding:0;text-align:left}
 .lres summary{text-align:center}
 .msg{background:var(--fill);border-radius:14px;padding:10px 14px;font-size:15px}
+.laid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 16px 10px 0}
+.laid+.laid{border-top:.5px solid var(--soft)}
+.laid b{display:block;font-size:17px}
+.laid small{display:block;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.laid .lb{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1;margin-top:6px}
+.laid .lb button{min-height:44px}
+#cksnd{width:100%;margin-bottom:8px}
 .msg.err{background:light-dark(#ff3b301f,#ff453a33)}
 /* panneau « Viser le vent » : monte du bas, comme une feuille iOS */
 .sheet{position:fixed;inset:0;z-index:9;background:#00000059;display:flex;align-items:flex-end;justify-content:center;animation:shfade .2s ease-out}
@@ -194,7 +201,7 @@ body.free #rose{width:clamp(160px,calc(100dvh - 614px - env(safe-area-inset-top)
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 
-@media(max-height:740px){#p-cap .seg4 button{min-height:32px}#rcap{font-size:52px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#aimwind{min-height:40px}#rose{width:clamp(150px,calc(100dvh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
+@media(max-height:740px){#p-cap .seg4 button{min-height:32px}#rcap{font-size:52px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#p-cap .wbox span{top:4px;font-size:9px}#p-cap #wind{padding:13px 0 1px;font-size:23px;line-height:1.1}#aimwind{min-height:40px}#rose{width:clamp(150px,calc(100dvh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
 
 /* ---- barre d'onglets ---- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);
@@ -402,12 +409,16 @@ body:has(#rotate){overflow:hidden}}
 </div>
 </section>
 
+<section class="grp" id="laidsec" hidden>
+<h2>Bouées posées</h2>
+<div class="card list" id="laid"></div>
+</section>
+
 <section class="grp" id="check" hidden>
 <h2>Vérification de la ligne</h2>
 <div class="card">
 <table id="ctab"></table>
 <div class="msg" id="cverdict"></div>
-<button id="cclear">Effacer la bouée posée</button>
 </div>
 </section>
 </div>
@@ -439,6 +450,7 @@ body:has(#rotate){overflow:hidden}}
 <div class="cklbl" id="clbl">Procédure 5-4-1-0</div>
 </div>
 <div class="cknext" id="cnext"></div>
+<button class="hot" id="cksnd" hidden>Bips coupés : touchez ici</button>
 <div class="ckbtns" id="cbtns"></div>
 <small id="cnote">Son à chaque signal ; avant chacun : 2 bips à chaque minute ronde, 1 bip à 30, 20 et 10 s, puis 5-4-3-2-1. Coupez le mode silencieux du téléphone pour les entendre.</small>
 </div>
@@ -533,7 +545,7 @@ const MODES=[
  {k:'up',s:'Au vent',n:'Bouée au vent',off:0,lbl:'Bouée au vent'},
  {k:'down',s:'Porte',n:'Porte sous le vent',off:180,lbl:'Porte sous le vent'},
  {k:'free',s:'Libre',n:'Angle libre',off:null,lbl:'Angle libre'}];
-let st={wind:220,mode:'pin',off:90,bias:0,dist:0.6,unit:'nm',spd:12,decl:0,com:null,posed:null,nb:20,boat:'ilca',loa:4.19,fac:1.5};
+let st={wind:220,mode:'pin',off:90,bias:0,dist:0.6,unit:'nm',spd:12,decl:0,com:null,laid:[],nb:20,boat:'ilca',loa:4.19,fac:1.5};
 const BOATS=[
  // g : famille (groupe du menu) · l : longueur hors-tout en m · f : facteur de ligne
  {g:'Dériveurs',k:'opti',n:'Optimist',l:2.3,f:1.5},{g:'Dériveurs',k:'ilca',n:'ILCA (Laser)',l:4.19,f:1.5},
@@ -555,6 +567,10 @@ const BOATS=[
  {g:'',k:'other',n:'Autre bateau',l:null,f:1.5}];
 try{Object.assign(st,JSON.parse(LS.getItem('mouillage')||'{}'))}catch(e){}
 if(!BOATS.some(b=>b.k===st.boat))st.boat='other';
+if(!Array.isArray(st.laid))st.laid=[];
+// ancienne version : une seule bouée gardée, on la reprend dans la liste
+if(st.posed){st.laid.push({id:Date.now(),name:{pin:'Bouée viseur',up:'Bouée au vent',down:'Porte 1',free:'Bouée libre 1'}[st.posed.mode]||'Bouée',t:Date.now(),...st.posed})}
+delete st.posed;
 if(DEMO)st.theme='light';
 const save=()=>{try{LS.setItem('mouillage',JSON.stringify(st))}catch(e){}};
 const n360=a=>((a%360)+360)%360;
@@ -611,7 +627,7 @@ function render(){
  // pendant qu'on tourne la rose, le grand chiffre montre le vent qu'on règle
  if(document.body.classList.contains('angling')){const o=st.off;$('rlbl').textContent='Réglage de l\'angle';$('rcap').textContent=(o>0?'+':o<0?'−':'')+Math.abs(o)+'°';$('rsub').textContent=(o===0?'face au vent':o>0?'à droite face au vent':'à gauche face au vent')+' · cap bouée '+f3(b)}
  if(document.body.classList.contains('winding')){$('rlbl').textContent='Réglage du vent';$('rcap').textContent=f3(st.wind);$('rsub').textContent='Vent du '+card(st.wind)+' · cap bouée '+f3(b)}
- $('nsum').textContent=$('lsum').textContent=m.s+' · cap '+f3(b)+' · '+fmt(st.dist,2)+' '+ulab()+' · vent '+f3(st.wind);
+ $('nsum').textContent=$('lsum').textContent=m.s+' '+f3(b)+' · '+fmt(st.dist,2)+' '+ulab()+' · vent '+f3(st.wind);
  for(const x of document.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',x.dataset.m===st.mode);
  for(const x of document.querySelectorAll('[data-u]'))x.setAttribute('aria-pressed',x.dataset.u===st.unit);
  $('offf').hidden=st.mode!=='free';document.body.classList.toggle('free',st.mode==='free');
@@ -628,7 +644,7 @@ function render(){
  for(const k of ['wind','bias','dist','spd','decl','off','nb','loa','fac'])if(document.activeElement!==$(k))$(k).value=$(k).type==='text'?String(st[k]).replace('.',','):st[k];
  if(st.com){if(document.activeElement!==$('clat'))$('clat').value=dm(st.com.lat,true);if(document.activeElement!==$('clon'))$('clon').value=dm(st.com.lon,false)}
  const T=target();
- $('btitle').textContent=m.lbl;$('gtitle').textContent=m.lbl;
+ $('btitle').textContent=m.lbl;
  $('bnone').hidden=!!T;$('bres').hidden=!T;$('bbtns').hidden=!T;
  if(T){
   $('bcoord').innerHTML=dm(T.lat,true)+'<br>'+dm(T.lon,false);
@@ -636,7 +652,7 @@ function render(){
   $('amap').href=`https://maps.apple.com/?ll=${T.lat.toFixed(6)},${T.lon.toFixed(6)}&q=${encodeURIComponent(m.lbl)}`;
   $('gmap').href=`https://www.google.com/maps/search/?api=1&query=${T.lat.toFixed(6)},${T.lon.toFixed(6)}`;
  }
- renderCheck();draw();guideUpdate();save();
+ renderLaid();renderCheck();draw();guideUpdate();save();
 }
 
 // ---------- rose des vents (simple et lisible) ----------
@@ -706,7 +722,7 @@ $('here').addEventListener('click',()=>{
  if(!navigator.geolocation)return msg('gpsmsg','Ce navigateur ne donne pas accès au GPS.',true);
  msg('gpsmsg','Recherche de la position…');
  navigator.geolocation.getCurrentPosition(p=>{
-  st.com={lat:p.coords.latitude,lon:p.coords.longitude};st.posed=null;
+  st.com={lat:p.coords.latitude,lon:p.coords.longitude};
   msg('gpsmsg',`Position du comité enregistrée (± ${Math.round(p.coords.accuracy)} m) à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}.`);
   $('clat').value='';$('clon').value='';render();
  },e=>msg('gpsmsg',geoErr(e),true),{enableHighAccuracy:true,timeout:20000,maximumAge:0});
@@ -767,22 +783,27 @@ $('aimcancel').addEventListener('click',()=>$('aimbox').hidden=true);
 $('aimbox').addEventListener('click',e=>{if(e.target===$('aimbox'))$('aimbox').hidden=true});
 
 // ---------- guidage ----------
-let watch=null,fix=null,lock=null;
-async function wake(){try{if('wakeLock' in navigator)lock=await navigator.wakeLock.request('screen')}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(watch!==null&&document.visibilityState==='visible')wake()});
-$('go').addEventListener('click',async()=>{
+let watch=null,fix=null,lock=null,goal=null; // goal : bouée posée vers laquelle on retourne
+let chronoOn=()=>false;                  // défini par le chrono, plus bas
+async function wake(){try{if('wakeLock' in navigator&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function unwake(){if(watch!==null||chronoOn())return;try{lock&&lock.release()}catch(e){}lock=null}
+document.addEventListener('visibilitychange',()=>{if((watch!==null||chronoOn())&&document.visibilityState==='visible')wake()});
+async function openGuide(g){
  if(!navigator.geolocation)return msg('bmsg','Ce navigateur ne donne pas accès au GPS.',true);
  await startCompass();
+ goal=g;$('gtitle').textContent=g?'Retour : '+g.name:MODES.find(x=>x.k===st.mode).lbl;
+ $('posed').textContent=g?'Nouvelle position ici':'Bouée posée ici';
  $('guide').hidden=false;document.body.style.overflow='hidden';
  $('gdist').textContent='…';$('gdist').classList.remove('arrived');$('gmode').textContent='Recherche GPS…';
  if(watch===null)watch=navigator.geolocation.watchPosition(p=>{fix=p;guideUpdate()},e=>{$('gmode').textContent=geoErr(e)},{enableHighAccuracy:true,maximumAge:1000,timeout:30000});
  wake();
-});
-function stopGuide(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;fix=null;try{lock&&lock.release()}catch(e){}lock=null;$('guide').hidden=true;document.body.style.overflow=''}
+}
+$('go').addEventListener('click',()=>openGuide(null));
+function stopGuide(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;fix=null;goal=null;unwake();$('guide').hidden=true;document.body.style.overflow=''}
 $('stop').addEventListener('click',stopGuide);
 function guideUpdate(){
  if($('guide').hidden||!fix)return;
- const T=target();if(!T)return;
+ const T=goal||target();if(!T)return;
  const c=fix.coords,me={lat:c.latitude,lon:c.longitude};
  const d=dist(me,T),b=brg(me,T),spdKn=c.speed!=null&&c.speed>=0?c.speed*3600/NM:null,cog=c.heading!=null&&!isNaN(c.heading)&&spdKn>0.8?c.heading:null;
  let rot=b,mode;
@@ -793,7 +814,7 @@ function guideUpdate(){
  $('arrowg').style.transform=`rotate(${s180(rot)}deg)`;
  $('gdist').textContent=here?'Sur zone':fdist(d);
  $('gdist').classList.toggle('arrived',here);
- $('gmode').textContent=here?'Vous êtes au point de la bouée : mouillez.':mode;
+ $('gmode').textContent=here?(goal?'Vous êtes à la bouée.':'Vous êtes au point de la bouée : mouillez.'):mode;
  $('gbrg').textContent=f3(b)+(st.decl?` · ${f3(b-st.decl)} C`:'');
  $('gcog').textContent=(cog!==null?f3(cog):'—')+' · '+(spdKn!==null?fmt(spdKn,1)+' nds':'—');
  $('gfrom').textContent=st.com?f3(brg(st.com,me))+' · '+fdist(dist(st.com,me)):'—';
@@ -801,16 +822,42 @@ function guideUpdate(){
 }
 $('posed').addEventListener('click',()=>{
  if(!fix)return;
- st.posed={lat:fix.coords.latitude,lon:fix.coords.longitude,acc:Math.round(fix.coords.accuracy),mode:st.mode};
- stopGuide();render();$('check').scrollIntoView({behavior:'smooth'});
+ const c=fix.coords,P={lat:c.latitude,lon:c.longitude,acc:Math.round(c.accuracy),t:Date.now()};
+ if(goal){ // bouée déplacée
+  if(!confirm(`Enregistrer la nouvelle position de « ${goal.name} » ? L'ancienne sera effacée.`))return;
+  Object.assign(goal,P);
+ }else{
+  const same=st.laid.filter(x=>x.mode===st.mode);let old=null,name;
+  if(st.mode==='pin'||st.mode==='up'){old=same[0];name=st.mode==='pin'?'Bouée viseur':'Bouée au vent'}
+  else{const base=st.mode==='down'?'Porte ':'Bouée libre ';let n=1;while(same.some(x=>x.name===base+n))n++;
+   if(st.mode==='down'&&n>2)old=same.slice().sort((a,b)=>dist(a,P)-dist(b,P))[0]; // porte : deux bouées, on remplace la plus proche
+   else name=base+n}
+  if(old){if(!confirm(`« ${old.name} » est déjà posée. Remplacer sa position ?`))return;Object.assign(old,P)}
+  else st.laid.push({id:Date.now(),mode:st.mode,name,...P});
+ }
+ stopGuide();render();$('laidsec').scrollIntoView({behavior:'smooth'});
 });
-$('cclear').addEventListener('click',()=>{st.posed=null;render()});
+
+// ---------- bouées posées ----------
+const today=t=>new Date(t).toDateString()===new Date().toDateString();
+function renderLaid(){
+ $('laidsec').hidden=!st.laid.length;
+ $('laid').innerHTML=st.laid.map(x=>{const d=new Date(x.t),hm=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  return `<div class="laid"><div><b>${x.name}</b><small>${dm(x.lat,true)} · ${dm(x.lon,false)}</small><small>${today(x.t)?'Posée à '+hm:'Posée le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' à '+hm}${st.com?` · ${f3(brg(st.com,x))}, ${fdist(dist(st.com,x))} du comité`:''}</small></div><div class="lb"><button data-back="${x.id}" aria-label="Retourner à : ${x.name}">Y retourner</button><button data-up="${x.id}" aria-label="Bouée relevée : ${x.name}">Relevée</button></div></div>`}).join('');
+}
+$('laid').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const x=st.laid.find(b=>String(b.id)===(t.dataset.back||t.dataset.up));if(!x)return;
+ if(t.dataset.back)openGuide(x);
+ else if(confirm(`« ${x.name} » est relevée ? Sa position sera effacée de la liste.`)){st.laid=st.laid.filter(b=>b!==x);render()}
+});
 
 // ---------- vérification ----------
 function renderCheck(){
- const P=st.posed;$('check').hidden=!(P&&st.com);if($('check').hidden)return;
+ // dernière bouée posée aujourd'hui pour la marque choisie page Cap
+ const P=st.laid.filter(x=>x.mode===st.mode&&today(x.t)).sort((a,b)=>b.t-a.t)[0];$('check').hidden=!(P&&st.com);if($('check').hidden)return;
  const T=target(),d=dist(st.com,P),b=brg(st.com,P),ideal=bearing(),err=s180(b-ideal),miss=T?dist(P,T):0;
- const rows=[['Bouée posée',dm(P.lat,true)+' '+dm(P.lon,false)],['Longueur comité → bouée',fdist(d)+' ('+fmt(d/NM,2)+' M)'],['Relèvement de la bouée',f3(b)],['Relèvement prévu',f3(ideal)],['Écart au point prévu',fdist(miss)]];
+ const rows=[['Bouée',P.name],['Longueur comité → bouée',fdist(d)+' ('+fmt(d/NM,2)+' M)'],['Relèvement de la bouée',f3(b)],['Relèvement prévu',f3(ideal)],['Écart au point prévu',fdist(miss)]];
  $('ctab').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
  let v;
  if(st.mode==='pin'){
@@ -918,10 +965,16 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
   {t:0,f:'SERIE',n:'Départ',d:'Amener le pavillon de série',s:'c'}];
  let T=+LS.getItem('chronoT')||0,M=+LS.getItem('chronoM')||5,timer=0,ac=null,lastS=null;
  const keep=()=>{try{T?LS.setItem('chronoT',T):LS.removeItem('chronoT')}catch(e){}};
- function beep(len,fr){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ function beep(len,fr){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
   const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=fr;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.01);g.gain.setValueAtTime(.35,t+len-.03);g.gain.linearRampToValueAtTime(0,t+len);
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}catch(e){}}
+ // après un appel ou un changement d'app, iOS coupe le son : il ne revient qu'au toucher
+ chronoOn=()=>T>0&&Date.now()-T<3600000;
+ const snd=()=>{$('cksnd').hidden=!(T&&Date.now()<T&&!(ac&&ac.state==='running'))};
+ function unlock(){if(!(T&&Date.now()<T)||(ac&&ac.state==='running'))return;
+  try{if(!ac||ac.state==='interrupted'||ac.state==='closed')ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume().then(snd,()=>{})}catch(e){}}
+ document.addEventListener('click',unlock);document.addEventListener('touchend',unlock,{passive:true});
  const fmtT=s=>{const a=Math.abs(s);return Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
  function btns(){
   const b=$('cbtns');
@@ -929,6 +982,7 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
    :(Date.now()<T?'<button data-ck="sync">Synchroniser</button><button data-ck="stop">Arrêter</button>'
    :'<button data-ck="next">Série suivante</button><button data-ck="stop">Arrêter</button>')}
  function tick(){
+  snd();
   if(!T){$('ctime').textContent=M+':00';$('ctime').className='cktime';$('clbl').textContent=M>5?`Avertissement à 5:00 · procédure 5-4-1-0`:'Procédure 5-4-1-0 · prêt';$('cnext').innerHTML='';lastS=null;btns();return}
   const ms=T-Date.now(),s=Math.ceil(ms/1000);
   $('ctime').textContent=(s<=0?'+':'')+fmtT(s<=0?-s+0:s);
@@ -950,13 +1004,13 @@ $('proc').innerHTML=PROC.map(([t,f,n,d,s],i)=>`<div><div class="t${i===3?' go':'
  function run(){clearInterval(timer);keep();lastS=null;tick();if(T)timer=setInterval(tick,100)}
  $('cbtns').addEventListener('click',e=>{const k=e.target.closest('[data-ck]')?.dataset.ck;if(!k)return;
   if(k==='m-'||k==='m+'){M=Math.min(30,Math.max(5,M+(k==='m+'?1:-1)));try{LS.setItem('chronoM',M)}catch(e){};btns();tick();return}
-  if(k==='go'){beep(.01,880);T=Date.now()+M*60000;if(typeof wake==='function')wake()}
+  if(k==='go'){beep(.01,880);T=Date.now()+M*60000;wake()}
   else if(k==='sync'){const r=T-Date.now();T=Date.now()+Math.floor(r/60000)*60000}
   else if(k==='next'){T=T+300000;if(T-Date.now()<60000)T=Date.now()+300000}
-  else if(k==='stop'){if(!confirm('Arrêter le chrono ?'))return;T=0}
+  else if(k==='stop'){if(!confirm('Arrêter le chrono ?'))return;T=0;unwake()}
   run()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastS=null;tick()}});
- run();
+ run();if(chronoOn())wake();
 }
 
 const LIST=(rows)=>rows.map(([codes,n,d,s,c])=>`<div${c?` class="${c}"`:''}><div class="fcol">${fl(codes)}${SIG(s)}</div><div><b>${n}</b><span>${d}</span></div></div>`).join('');
