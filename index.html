@@ -357,16 +357,17 @@ body:has(#rotate){overflow:hidden}}
 <!-- ===== Page DISTANCE ===== -->
 <div class="page" id="p-dist" hidden>
 <section class="grp">
-<h2>Distance de la bouée</h2>
+<h2 id="dtitle">Distance de la bouée</h2>
 <div class="card list">
 <div class="row"><span>Unité</span><div class="units" id="units"></div></div>
-<label class="row" for="dsel"><span>Distance</span><select id="dsel"></select></label>
+<label class="row" for="dsel"><span>Distance<span class="sub">depuis le bateau comité</span></span><select id="dsel"></select></label>
 <label class="row" for="dist" id="drow" hidden><span>Autre distance</span><span class="rv"><input id="dist" type="text" inputmode="decimal" autocomplete="off" value="0.6"><span id="dunit"></span></span></label>
 </div>
 <p class="foot" id="dconv"></p>
+<p class="foot" id="dhint" hidden>La longueur et la correction de ligne s'affichent quand « Départ » est choisi à l'étape 1.</p>
 </section>
 
-<section class="grp">
+<section class="grp" id="lsec">
 <h2>Longueur de ligne de départ</h2>
 <div class="card list">
 <label class="row" for="boat"><span>Bateau</span><select id="boat"></select></label>
@@ -378,7 +379,7 @@ body:has(#rotate){overflow:hidden}}
 </div>
 </section>
 
-<section class="grp">
+<section class="grp" id="csec">
 <h2>Correction de ligne</h2>
 <div class="card list">
 <div class="row"><span>Biais de ligne<button type="button" class="sub qlink" id="biasq" aria-expanded="false">À quoi sert-il ? ›</button></span><span class="ist"><input id="bias" type="number" inputmode="numeric" value="0" aria-label="Biais de ligne en degrés"><span class="u">°</span><span class="pm"><button data-b="-1" aria-label="Moins un degré">−</button><button data-b="1" aria-label="Plus un degré">+</button></span></span></div>
@@ -638,9 +639,15 @@ $('units').innerHTML=Object.keys(UNITS).map(u=>`<button data-u="${u}">${UNITS[u]
 let dcustom=false;
 $('dist').addEventListener('input',()=>{dcustom=true});
 $('dsel').addEventListener('change',()=>{const v=$('dsel').value;if(v==='x'){dcustom=true;render();$('dist').focus();$('dist').select()}else{dcustom=false;st.dist=+v;render()}});
-const offset=()=>{const m=MODES.find(x=>x.k===st.mode);return (m.off===null?st.off:m.off)+st.bias};
+const offset=()=>{const m=MODES.find(x=>x.k===st.mode);return (m.off===null?st.off:m.off)+(st.mode==='pin'?st.bias:0)};
 const bearing=()=>n360(Math.round(st.wind+offset()));
 const meters=()=>st.dist*UNITS[st.unit].f;
+// chaque marque garde sa distance (en mètres) ; valeurs de départ tant qu'on n'a rien réglé
+const DDEF={pin:0.6*NM,up:NM,down:0.3*NM,free:NM};
+const DNAME={pin:'Distance de la bouée viseur',up:'Distance de la bouée au vent',down:'Distance de la porte',free:'Distance de la bouée (angle libre)'};
+function setDist(m){st.dist=+(m/UNITS[st.unit].f).toFixed(st.unit==='m'?0:3);dcustom=false}
+function setMode(k){if(k===st.mode)return;
+ st.dists={...st.dists,[st.mode]:meters()};st.mode=k;setDist(st.dists[k]>0?st.dists[k]:DDEF[k])}
 const target=()=>st.com?dest(st.com,bearing(),meters()):null;
 
 function render(){
@@ -655,6 +662,7 @@ function render(){
  $('nsum').textContent=$('lsum').textContent=m.s+' '+f3(b)+' · '+fmt(st.dist,2)+' '+ulab()+' · vent '+f3(st.wind);
  for(const x of document.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',x.dataset.m===st.mode);
  for(const x of document.querySelectorAll('[data-u]'))x.setAttribute('aria-pressed',x.dataset.u===st.unit);
+ $('dtitle').textContent=DNAME[st.mode];$('lsec').hidden=$('csec').hidden=st.mode!=='pin';$('dhint').hidden=st.mode==='pin';
  $('offf').hidden=st.mode!=='free';document.body.classList.toggle('free',st.mode==='free');
  const hit=u.chips.find(c=>Math.abs(c-st.dist)<1e-9),custom=dcustom||hit===undefined;
  $('dsel').innerHTML=u.chips.map(c=>`<option value="${c}">${fmt(c,2)} ${ulab()}</option>`).join('')+'<option value="x">Autre distance…</option>';
@@ -831,7 +839,7 @@ $('waim').addEventListener('click',()=>openAim('now'));
 $('wnow').addEventListener('input',()=>{const v=parseFloat($('wnow').value);wnow=isNaN(v)?null:r360(v);renderWind()});
 $('wnow').addEventListener('blur',()=>setTimeout(renderWind));
 $('wbody').addEventListener('click',e=>{const d=e.target.closest('[data-wn]')?.dataset.wn;if(!d)return;e.preventDefault();wnow=r360((wnow===null?st.wind:wnow)+ +d);renderWind()});
-$('wuse').addEventListener('click',()=>{if(wnow===null)return;st.wind=wnow;st.mode='pin';wnow=null;$('wbody').hidden=true;$('wopen').textContent='Vérifier';render();showPage('gps')});
+$('wuse').addEventListener('click',()=>{if(wnow===null)return;st.wind=wnow;setMode('pin');wnow=null;$('wbody').hidden=true;$('wopen').textContent='Vérifier';render();showPage('gps')});
 
 // ---------- guidage ----------
 let watch=null,fix=null,lock=null,goal=null; // goal : bouée posée vers laquelle on retourne
@@ -935,12 +943,12 @@ document.addEventListener('click',e=>{
  if(d.w){st.wind=r360(st.wind+ +d.w);hold('winding','wind')}
  else if(d.b)st.bias+= +d.b;
  else if(d.o){st.off=s180(st.off+ +d.o);hold('angling','off')}
- else if(d.m)st.mode=d.m;
- else if(d.u){const M=meters();st.unit=d.u;st.dist=+(M/UNITS[d.u].f).toFixed(d.u==='m'?0:3);dcustom=false}
+ else if(d.m)setMode(d.m);
+ else if(d.u){const M=meters();st.unit=d.u;setDist(M)}
  else if(d.c)st.dist=+d.c;
  else if(d.n)st.nb=Math.max(1,st.nb+ +d.n);
  else if(d.f)st.fac=Math.max(1,st.fac+ +d.f);
- else if(t.id==='luse'){const L=Math.round(st.nb*st.loa*st.fac);if(!(L>0))return;st.mode='pin';st.dist=+(L/UNITS[st.unit].f).toFixed(st.unit==='m'?0:3);render();showPage('gps');return}
+ else if(t.id==='luse'){const L=Math.round(st.nb*st.loa*st.fac);if(!(L>0))return;setMode('pin');setDist(L);render();showPage('gps');return}
  else return;
  render();
 });
