@@ -36,6 +36,7 @@ p{margin:0;max-width:62ch}
 .hero{display:grid;gap:36px;align-items:center;padding:40px 0 64px}
 @media(min-width:860px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;padding:64px 0 96px}}
 .hero .lead{margin-top:20px}
+.ctas .btn{white-space:nowrap;padding:0 clamp(14px,3.8vw,22px);font-size:clamp(15px,4.1vw,17px)}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font:600 17px/1 var(--text);text-decoration:none;background:var(--panel);color:var(--petrol);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
 .btn.pri{background:#2a7fb0;color:#fff}
@@ -128,8 +129,8 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
   <p class="lead">Une app pour le comité de course, sur iPhone comme sur Android, en mer comme sur un lac. Vous donnez le vent et la distance : elle donne le cap, vous guide jusqu'au point de mouillage, puis vous accompagne jusqu'au départ avec les signaux et le chrono.</p>
   <div class="ctas">
    <a class="btn pri" href="./">Ouvrir l'app</a>
-   <a class="btn" href="tutoriel.html">Tutoriel pas à pas</a>
-   <a class="btn" href="#installer">L'installer sur son téléphone</a>
+   <a class="btn" href="tutoriel.html">Tutoriel</a>
+   <a class="btn" href="#installer">Installer</a>
   </div>
  </div>
 
