@@ -204,7 +204,7 @@ body.free #rose{width:clamp(110px,calc(100dvh - 654px - env(safe-area-inset-top)
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 
-@media(max-height:740px){main{padding-top:5px}#p-cap{gap:8px}#p-cap .seg4 button{min-height:32px}#rcap{font-size:48px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#p-cap .wbox span{top:4px;font-size:9px}#p-cap #wind{padding:13px 0 1px;font-size:23px;line-height:1.1}#aimwind{min-height:40px}#rose{width:clamp(140px,calc(100dvh - 518px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
+@media(max-height:740px){main{padding-top:5px}#p-cap{gap:8px}#p-cap .seg4 button{min-height:32px}#rcap{font-size:48px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#p-cap .wbox span{top:4px;font-size:9px}#p-cap #wind{padding:13px 0 1px;font-size:23px;line-height:1.1}#aimwind{min-height:40px}#rose{width:clamp(125px,calc(100dvh - 518px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
 
 /* ---- mise en page serrée : chaque étape tient sur un écran ---- */
 #p-dist,#p-gps,#p-sig{gap:12px}
@@ -249,6 +249,8 @@ body.nobar main{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
 /* consigne du moment */
 .now{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:3px auto 0;padding:7px 14px;border-radius:14px;background:var(--card);color:var(--ink);font:700 18px/1.25 -apple-system,system-ui,sans-serif}
 .now b{font-family:var(--round);font-variant-numeric:tabular-nums;white-space:nowrap}
+.now b.tip{font:500 14px/1.2 -apple-system,system-ui,sans-serif;color:var(--mute)}
+@media(max-width:350px){.now b.tip{font-size:12px;white-space:normal;text-align:right}}
 .now.ok{background:var(--okfill);color:#fff}
 .now.todo{background:#b8481a;color:#fff}
 /* gros bouton du bas */
@@ -941,7 +943,7 @@ function renderStep(){
  PAGES.forEach((k,i)=>{const b=document.querySelector(`.prog [data-p=${k}]`),d=DONE[k]();b.classList.toggle('ok',d);b.querySelector('i').textContent=d?'✓':i+1;
   b.setAttribute('aria-label',`Étape ${i+1}, ${b.lastChild.textContent} : ${d?'faite':k===p?'en cours':'à venir'}`)});
  let t='Régler le bateau et la boussole',v='',cls=ok?'ok':'',ready=ok,label='Étape suivante →',show=true;
- if(p==='cap'){t=ok?'Vent enregistré ✓':'Relever le vent';v=ok?f3(st.wind):''}
+ if(p==='cap'){t=ok?'Vent enregistré ✓':'Relever le vent';v=ok?f3(st.wind):'viser ou tourner la rose'}
  else if(p==='dist'){t=ok?'Distance enregistrée ✓':st.mode==='pin'?'Régler la longueur de la ligne':'Choisir la distance de la bouée';v=ok?(meters()<1000?fmt(meters(),0)+' m':fmt(st.dist,2)+' '+ulab()):''}
  else if(p==='gps'){const n=laidNow();
   t=ok?(st.mode==='down'?'Porte posée ✓':'Bouée posée ✓'):!isDay(st.com?.t)?'Prendre la position du bateau':{pin:'Poser la bouée viseur',up:'Poser la bouée au vent',down:n?'Poser la 2e bouée de la porte':'Poser la 1re bouée de la porte',free:'Poser la bouée'}[st.mode]}
@@ -953,7 +955,7 @@ function renderStep(){
   else{t=c.k==='far'?'Vérifier le vent et la position':c.k==='up'?'Monter le bateau':'Descendre le bateau';cls='todo'}}
  else{label='← Retour à l\'étape '+(PAGES.indexOf(st.back||'cap')+1)}
  // on n'écrit que si le texte change : le lecteur d'écran ne répète pas
- if($('nowt').textContent!==t)$('nowt').textContent=t;$('nowv').textContent=v;$('now').className='now '+cls;
+ if($('nowt').textContent!==t)$('nowt').textContent=t;$('nowv').textContent=v;$('nowv').classList.toggle('tip',p==='cap'&&!ok);$('now').className='now '+cls;
  $('next').textContent=label;$('next').classList.toggle('ready',ready);$('nextbar').hidden=!show;document.body.classList.toggle('nobar',!show);
  // mesure déjà prise : le bouton reste là pour la refaire, mais il s'efface derrière « Étape suivante »
  const redo=(id,d,a,b)=>{$(id).textContent=d?b:a;$(id).classList.toggle('pri',!d)};
