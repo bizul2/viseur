@@ -165,9 +165,11 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
      <h3>Relever le vent, choisir la marque</h3>
      <ol>
       <li>En haut, touchez <q>Départ</q> : on commence par la bouée viseur.</li>
-      <li>Réglez le vent sur <b>220</b> : tapez-le dans la case verte, tournez la rose du doigt, ou touchez <q>Viser le vent avec le téléphone</q> et pointez le haut du téléphone face au vent.</li>
+      <li>Le plus simple : touchez <q>Viser le vent avec le téléphone</q>, pointez le haut du téléphone face au vent, puis <q>Prendre ce cap</q>.</li>
+      <li>Ou <b>tournez la rose des vents</b> du doigt, comme un bouton, jusqu'à lire <b>220</b>. Les touches −1 et +1 affinent au degré près.</li>
       <li>Le grand chiffre donne le <b>cap vers la bouée</b> : ici 130°.</li>
      </ol>
+     <p class="tip">La rose est pratique si la boussole est perturbée (moteur, coque en métal, haut-parleur) ou si vous connaissez déjà le vent. <b>Essayez-la</b> sur le téléphone de démonstration.</p>
      <button class="btn see" type="button">Voir dans l'app</button>
     </li>
     <li class="tstep" data-t="2">
@@ -269,7 +271,7 @@ function base(){tap('#rstall');mark('pin');set('dsel','0.6','change');set('wind'
 function comite(){set('clat',"46° 31.126' N",'change');set('clon',"6° 27.736' E",'change')}
 const STEPS=[
  ()=>{tap('#rstall');tap('#gear');return [q('#spd'),'Les réglages, ouverts par la roue dentée.']},
- ()=>{base();page('cap');return [q('#wind').closest('label'),'Étape 1 : vent 220°, cap 130° vers la bouée viseur.']},
+ ()=>{base();page('cap');return [q('#rose'),'Étape 1 : tournez la rose du doigt. Vent 220°, cap 130° vers la bouée viseur.']},
  ()=>{base();page('dist');return [q('#luse'),'Étape 2 : 20 ILCA, ligne de 126 m.']},
  ()=>{base();tap('#luse');comite();page('gps');return [q('#go'),'Étape 3 : le point de la bouée viseur.']},
  ()=>{base();tap('#luse');comite();tap('#wplan');mark('up');page('dist');const s=D().getElementById('dsel');s.value='0.8';s.dispatchEvent(new Event('change'));return [s.closest('label'),'Bouée au vent : 0,8 M, cap 220°.']},
