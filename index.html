@@ -152,6 +152,9 @@ td:last-child{text-align:right;font:600 19px/1 var(--round);font-variant-numeric
 #aimhdg{font:600 76px/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--wind)}
 #aimsub{color:var(--mute);font-size:15px;min-height:1.4em}
 .sheetin .btns{margin-top:8px}
+#rstbox button{min-height:54px;font-size:18px}
+.rst{color:light-dark(#b3261e,#ff7a70)}
+#p-set .rst{background:var(--card);min-height:52px}
 @keyframes shup{from{transform:translateY(100%)}}
 @keyframes shfade{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.sheet,.sheetin{animation:none}#aimrot{transition:none}}
@@ -489,6 +492,11 @@ body:has(#rotate){overflow:hidden}}
 </div>
 <p class="foot">Le GPS donne des caps vrais. La déclinaison sert à convertir la boussole du téléphone et à afficher un cap compas. En Suisse, environ +3° E.</p>
 </section>
+<section class="grp">
+<h2>Nouveau départ</h2>
+<button type="button" id="rst" class="rst">Remettre à zéro</button>
+<p class="foot">Efface le vent, les distances, la position du bateau et le chrono. Le type de bateau, le nombre d'inscrits et les réglages ci-dessus sont gardés.</p>
+</section>
 </div>
 <!-- ===== Page SIGNAUX ===== -->
 <div class="page" id="p-sig" data-v="wind" hidden>
@@ -577,6 +585,17 @@ body:has(#rotate){overflow:hidden}}
 <div id="aimhdg" class="din">…</div>
 <div id="aimsub">Recherche de la boussole…</div>
 <div class="btns"><button id="aimcancel">Annuler</button><button class="pri" id="aimok">Prendre ce cap</button></div>
+</div>
+</div>
+
+<div id="rstbox" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="rstt">
+<div class="sheetin">
+<div class="grab"></div>
+<b class="shtitle" id="rstt"></b>
+<p class="shhint" id="rstp"></p>
+<button class="pri" id="rstno"></button>
+<button id="rstkeep">Remettre à zéro, garder les bouées</button>
+<button id="rstall" class="rst"></button>
 </div>
 </div>
 
@@ -951,7 +970,7 @@ $('next').addEventListener('click',()=>{const p=st.page;
 
 // ---------- guidage ----------
 let watch=null,fix=null,lock=null,goal=null; // goal : bouée posée vers laquelle on retourne
-let chronoOn=()=>false;                  // défini par le chrono, plus bas
+let chronoStop=()=>{},chronoOn=()=>false;                  // défini par le chrono, plus bas
 async function wake(){try{if('wakeLock' in navigator&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function unwake(){if(watch!==null||chronoOn())return;try{lock&&lock.release()}catch(e){}lock=null}
 document.addEventListener('visibilitychange',()=>{if((watch!==null||chronoOn())&&document.visibilityState==='visible')wake()});
@@ -1148,6 +1167,7 @@ renderProc();
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.01);g.gain.setValueAtTime(.35,t+len-.03);g.gain.linearRampToValueAtTime(0,t+len);
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}catch(e){}}
  // après un appel ou un changement d'app, iOS coupe le son : il ne revient qu'au toucher
+ chronoStop=()=>{T=0;run();unwake()};
  chronoOn=()=>T>0&&Date.now()-T<3600000;
  const snd=()=>{$('cksnd').hidden=!(T&&Date.now()<T&&!(ac&&ac.state==='running'))};
  function unlock(){if(!(T&&Date.now()<T)||(ac&&ac.state==='running'))return;
@@ -1232,6 +1252,30 @@ $('fcourse').innerHTML=LIST([
  [['BLEU'],'Pavillon bleu','Le mât arborant ce pavillon est une extrémité de la ligne d\'arrivée. Pas de signal sonore.',''],
 ]);
 
+// ---------- remise à zéro ----------
+function reset(keepLaid){
+ chronoStop();
+ Object.assign(st,{wind:220,mode:'pin',off:90,bias:0,com:null,done:{},dists:{},windT:null,wlast:220,back:'cap'});
+ if(!keepLaid)st.laid=[];
+ setDist(DDEF.pin);wnow=null;sigv='wind';
+ for(const k of ['clat','clon'])$(k).value='';
+ for(const k of ['gpsmsg','bmsg','wgps'])msg(k,'');
+ $('rstbox').hidden=true;render();showPage('cap');
+}
+// launch : l'app vient de démarrer et il reste des données de la dernière fois
+function askReset(launch){
+ const n=st.laid.length,b=n?`${n} bouée${n>1?'s':''} posée${n>1?'s':''}`:'';
+ $('rstt').textContent=launch?'Reprendre ou recommencer ?':'Remettre à zéro ?';
+ $('rstp').textContent=launch?`Gardé de la dernière fois : ${[isDay(st.done?.cap)?'vent '+f3(st.wind):'',st.com?'position du bateau':'',b].filter(Boolean).join(', ')||'vos mesures'}.`
+  :'Le vent, les distances, la position du bateau et le chrono seront effacés.'+(n?` ${b} dans la liste.`:'');
+ $('rstno').textContent=launch?'Reprendre':'Annuler';$('rstkeep').hidden=!n;$('rstall').textContent=n?'Tout effacer, bouées comprises':'Remettre à zéro';
+ $('rstbox').hidden=false;
+}
+$('rst').addEventListener('click',()=>askReset(false));
+$('rstno').addEventListener('click',()=>$('rstbox').hidden=true);
+$('rstkeep').addEventListener('click',()=>reset(true));
+$('rstall').addEventListener('click',()=>reset(false));
+
 // ---------- pas de zoom (pincement iOS) ----------
 for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 
@@ -1261,6 +1305,8 @@ showPage(st.page);
 function onScroll(){document.body.classList.toggle('scrolled',scrollY>2)}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 render();
+// pendant un décompte, on ne demande rien : l'app reprend directement
+if(!DEMO&&!chronoOn()&&(Object.keys(st.done||{}).length||st.com||st.laid.length))askReset(true);
 
 if(!DEMO&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
