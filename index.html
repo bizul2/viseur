@@ -203,6 +203,36 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 
 @media(max-height:740px){main{padding-top:5px}#p-cap{gap:8px}#p-cap .seg4 button{min-height:32px}#rcap{font-size:48px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#p-cap .wbox span{top:4px;font-size:9px}#p-cap #wind{padding:13px 0 1px;font-size:23px;line-height:1.1}#aimwind{min-height:40px}#rose{width:clamp(140px,calc(100dvh - 518px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
 
+/* ---- mise en page serrée : chaque étape tient sur un écran ---- */
+#p-dist,#p-gps,#p-sig{gap:12px}
+:is(#p-dist,#p-gps,#p-sig) .grp{gap:5px}
+.lsum{min-height:62px;padding-block:6px}
+.lsum b{display:block;font:600 27px/1.1 var(--round);font-variant-numeric:tabular-nums}
+.lsum button{flex:none;padding:0 20px}
+#p-dist details.foot+details.foot{margin-top:-3px}
+#p-gps .card:not(.list){padding:12px 14px;gap:8px}
+.ll2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ll2 input{font-size:18px;padding:10px 6px;text-align:center}
+#gpsacc,#gpshint{text-align:center}
+#p-gps .coord{border:0;padding:0;font-size:clamp(18px,5.3vw,21px)}
+#p-gps .coord small{margin-top:3px}
+.share{margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.share :is(button,.btn){min-height:44px;padding:0 2px;font-size:15px}
+.laid{padding:8px 14px 8px 0}
+.laid .lb{grid-column:auto;margin:0;gap:6px}
+.laid .lb button{padding:0 14px;font-size:15px}
+.laid .lc{grid-column:1/-1;margin:0}
+.cgrid{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}
+.cgrid span{display:block;font-size:13px;color:var(--mute)}
+.cgrid b{font:600 17px/1.2 var(--round);font-variant-numeric:tabular-nums}
+#p-sig[data-v=wind]>:not(#wchk),#p-sig[data-v=chrono]>#wchk{display:none}
+#wback{min-height:40px;font-size:16px}
+#wmsg{font-size:14px;line-height:1.35;padding:8px 12px}
+#wgps{padding:8px 12px;font-size:14px}
+body.gpsok #buoy h2{display:none}body.gpsok #buoy .card{padding:0;background:none;box-shadow:none}body.gpsok #go{min-height:48px!important;font-size:17px;background:var(--card)}
+body.nobar main{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
+@media(max-height:740px){body.gpsok[data-page=gps] #nsum,body.gpsok #check h2{display:none}body.gpsok #here{min-height:44px}body.gpsok .ll2 input{padding-block:6px}body.gpsok #p-gps .card:not(.list){padding-block:10px}body.gpsok #go{min-height:44px!important}body.gpsok #p-gps{gap:9px}#p-dist .row{min-height:44px}#p-dist .lsum{min-height:58px}#p-sig .cktime{font-size:62px}#p-sig #chrono .card{gap:9px;padding-block:10px}#p-sig .wbot button{min-height:48px}#p-sig .wbot{gap:7px}#p-sig .wact{padding:9px 12px}#p-sig .wact b{font-size:21px}}
+
 /* ---- progression : les quatre étapes, en haut ---- */
 .prog{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .prog button{position:relative;flex-direction:column;gap:3px;min-height:46px;padding:2px 0;background:transparent;border-radius:12px;color:var(--mute);font-size:12px;line-height:1;font-weight:500}
@@ -244,11 +274,10 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 .cknext span{display:block;font-size:14px;color:var(--mute)}
 .wbot button{min-height:54px;font-size:18px}
 .wact{border-radius:16px;padding:12px 14px;background:var(--fill);text-align:center}
-.wact b{display:block;font:700 23px/1.2 var(--round)}
+.wact b{display:block;text-wrap:balance;font:700 23px/1.2 var(--round)}
 .wact span{display:block;font-size:17px;font-weight:600;margin-top:3px}
 .wact.ok{background:var(--okfill);color:#fff}
 .wact.todo{background:#b8481a;color:#fff}
-#wmsg{font-size:15px;line-height:1.4}
 .wbot{display:grid;gap:8px;padding:8px 16px 12px 0}
 .cplbl{display:block;font-size:17px;margin-bottom:8px}
 .cpf{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
@@ -378,43 +407,37 @@ body:has(#rotate){overflow:hidden}}
 <label class="row" for="dist" id="drow" hidden><span>Autre distance</span><span class="rv"><input id="dist" type="text" inputmode="decimal" autocomplete="off" value="0.6"><span id="dunit"></span></span></label>
 </div>
 <p class="foot" id="dconv"></p>
-<p class="foot" id="dhint" hidden>La longueur et la correction de ligne s'affichent quand « Départ » est choisi à l'étape 1.</p>
+<p class="foot" id="dhint" hidden>La longueur et le biais de ligne s'affichent quand « Départ » est choisi à l'étape 1.</p>
 </section>
 
 <section class="grp" id="lsec">
-<h2>Longueur de ligne de départ</h2>
+<h2>Ligne de départ</h2>
 <div class="card list">
 <label class="row" for="boat"><span>Bateau</span><select id="boat"></select></label>
 <div class="row"><span>Bateaux inscrits</span><span class="ist"><input id="nb" type="number" inputmode="numeric" min="1" value="20" aria-label="Nombre de bateaux"><span class="pm"><button data-n="-1" aria-label="Un bateau de moins">−</button><button data-n="1" aria-label="Un bateau de plus">+</button></span></span></div>
-<label class="row" for="loa"><span>Longueur du bateau</span><span class="rv"><input id="loa" type="text" inputmode="decimal" autocomplete="off" value="4,24">m</span></label>
+<label class="row" for="loa" id="loarow" hidden><span>Longueur du bateau</span><span class="rv"><input id="loa" type="text" inputmode="decimal" autocomplete="off" value="4,24">m</span></label>
 <div class="row"><span>Facteur</span><span class="ist"><input id="fac" type="text" inputmode="decimal" autocomplete="off" value="1,5" aria-label="Facteur"><span class="pm"><button data-f="-0.5" aria-label="Diminuer le facteur">−</button><button data-f="0.5" aria-label="Augmenter le facteur">+</button></span></span></div>
-<div class="lres"><b id="lline">—</b><details class="foot"><summary><span id="lcalc"></span></summary>Règle World Sailing : bateaux × longueur × facteur. Facteur 1,5 pour les dériveurs, 2 pour les skiffs et catamarans. À augmenter par vent fort, avec des vagues ou du courant.</details></div>
-<div class="rowbtn"><button class="pri" id="luse">Utiliser pour la ligne de départ</button></div>
-</div>
-</section>
-
-<section class="grp" id="csec">
-<h2>Correction de ligne</h2>
-<div class="card list">
 <div class="row"><span>Biais de ligne<button type="button" class="sub qlink" id="biasq" aria-expanded="false">À quoi sert-il ? ›</button></span><span class="ist"><input id="bias" type="number" inputmode="numeric" value="0" aria-label="Biais de ligne en degrés"><span class="u">°</span><span class="pm"><button data-b="-1" aria-label="Moins un degré">−</button><button data-b="1" aria-label="Plus un degré">+</button></span></span></div>
+<div class="row lsum"><span><b id="lline">—</b><span class="sub" id="lcalc"></span></span><button class="pri" id="luse">Utiliser</button></div>
 </div>
 <details class="foot" id="biasx"><summary hidden>À quoi sert le biais ?</summary>Le biais tourne volontairement la ligne de quelques degrés. À <b>0°</b>, elle est perpendiculaire au vent : aucun côté n'est avantagé. En <b>+</b> (sens horaire), la bouée viseur passe plus au vent et <b>le côté viseur est favorisé</b> ; en <b>−</b>, c'est le côté comité.<br>Un léger biais côté viseur (souvent 3 à 5°) aide à étaler la flotte, qui se masse volontiers près du comité. Il sert aussi à anticiper une bascule du vent ou à compenser le courant. Pour les autres marques, il décale simplement le cap de la bouée.</details>
+<details class="foot"><summary>Comment la longueur est calculée</summary>Règle World Sailing : bateaux × longueur × facteur. Facteur 1,5 pour les dériveurs, 2 pour les skiffs et catamarans. À augmenter par vent fort, avec des vagues ou du courant. Pour une autre longueur de bateau, choisissez « Autre bateau ».</details>
 </section>
 </div>
 
 <!-- ===== Page GPS ===== -->
 <div class="page" id="p-gps" hidden>
 <section class="grp">
-<h2>Comité</h2>
+<h2>Bateau comité</h2>
 <div class="card">
 <button class="pri" id="here">Prendre ma position GPS</button>
 <div class="msg" id="gpsmsg" hidden></div>
-<div class="msg" id="gpsacc" hidden></div>
-<div class="ll">
-<label class="row" for="clat"><span>Latitude</span><input class="txt" id="clat" placeholder="46° 31.126' N" autocomplete="off" autocapitalize="characters"></label>
-<label class="row" for="clon"><span>Longitude</span><input class="txt" id="clon" placeholder="6° 27.736' E" autocomplete="off" autocapitalize="characters"></label>
+<div class="ll2">
+<input class="txt" id="clat" aria-label="Latitude" placeholder="46° 31.126' N" autocomplete="off" autocapitalize="characters">
+<input class="txt" id="clon" aria-label="Longitude" placeholder="6° 27.736' E" autocomplete="off" autocapitalize="characters">
 </div>
-<small>Ou à taper, comme dans Navionics : 46° 31.126' N, ou en décimal (46.5188).</small>
+<small id="gpsacc" hidden></small>
+<small id="gpshint">Ou à taper, comme dans Navionics : 46° 31.126' N, ou en décimal (46.5188).</small>
 </div>
 </section>
 
@@ -424,12 +447,12 @@ body:has(#rotate){overflow:hidden}}
 <div id="bnone" class="msg">Prenez d'abord la position du comité.</div>
 <div id="bres" class="coord" hidden><span id="bcoord"></span><small id="bdec"></small></div>
 <div id="bbtns" hidden>
-<button class="hot" id="go" style="width:100%;margin-bottom:8px">Guider vers la bouée</button>
-<div class="btns">
+<button class="hot" id="go" style="width:100%">Guider vers la bouée</button>
+<div class="share" id="share">
 <button id="copy" aria-label="Copier les coordonnées">Copier</button>
 <button id="gpx" aria-label="Envoyer un fichier GPX (Navionics…)">Navionics</button>
 <a class="btn" id="amap" href="#" aria-label="Ouvrir dans Plans">Plans</a>
-<a class="btn" id="gmap" href="#" aria-label="Ouvrir dans Google Maps">Google Maps</a>
+<a class="btn" id="gmap" href="#" aria-label="Ouvrir dans Google Maps">Google</a>
 </div>
 </div>
 <div class="msg" id="bmsg" hidden></div>
@@ -444,8 +467,8 @@ body:has(#rotate){overflow:hidden}}
 <section class="grp" id="check" hidden>
 <h2>Vérification de la ligne</h2>
 <div class="card">
-<table id="ctab"></table>
 <div class="msg" id="cverdict"></div>
+<div class="cgrid" id="ctab"></div>
 </div>
 </section>
 </div>
@@ -468,7 +491,8 @@ body:has(#rotate){overflow:hidden}}
 </section>
 </div>
 <!-- ===== Page SIGNAUX ===== -->
-<div class="page" id="p-sig" hidden>
+<div class="page" id="p-sig" data-v="wind" hidden>
+<div class="card list" id="wmini"><div class="row"><span>Vent et ligne<span class="sub" id="wmint"></span></span><button type="button" id="wback">Vérifier</button></div></div>
 <section class="grp" id="chrono">
 <h2>Chrono de départ</h2>
 <div class="card">
@@ -487,8 +511,7 @@ body:has(#rotate){overflow:hidden}}
 <section class="grp" id="wchk" aria-label="Vérification du vent">
 <h2>Vérification du vent et de la ligne</h2>
 <div class="card list">
-<div class="row"><span>Le vent a-t-il tourné ?<span class="sub" id="wref"></span></span></div>
-<label class="row" for="wnow"><span>Vent maintenant</span><span class="ist"><input id="wnow" type="number" inputmode="numeric" min="0" max="359" aria-label="Vent maintenant en degrés"><span class="u">°</span><span class="pm"><button type="button" data-wn="-5" aria-label="Moins cinq degrés">−</button><button type="button" data-wn="5" aria-label="Plus cinq degrés">+</button></span></span></label>
+<label class="row" for="wnow"><span>Vent maintenant<span class="sub" id="wref"></span></span><span class="ist"><input id="wnow" type="number" inputmode="numeric" min="0" max="359" aria-label="Vent maintenant en degrés"><span class="u">°</span><span class="pm"><button type="button" data-wn="-5" aria-label="Moins cinq degrés">−</button><button type="button" data-wn="5" aria-label="Plus cinq degrés">+</button></span></span></label>
 <div class="wbot">
 <button type="button" class="pri" id="waim">Viser le vent avec le téléphone</button>
 <div class="wact" id="wact" aria-live="polite" hidden><b></b><span></span></div>
@@ -678,16 +701,16 @@ function render(){
  $('nsum').textContent=$('lsum').textContent=m.s+' '+f3(b)+' · '+fmt(st.dist,2)+' '+ulab()+' · vent '+f3(st.wind);
  for(const x of document.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',x.dataset.m===st.mode);
  for(const x of document.querySelectorAll('[data-u]'))x.setAttribute('aria-pressed',x.dataset.u===st.unit);
- $('dtitle').textContent=DNAME[st.mode];$('lsec').hidden=$('csec').hidden=st.mode!=='pin';$('dhint').hidden=st.mode==='pin';
+ $('dtitle').textContent=DNAME[st.mode];$('lsec').hidden=st.mode!=='pin';$('dhint').hidden=st.mode==='pin';
  $('offf').hidden=st.mode!=='free';document.body.classList.toggle('free',st.mode==='free');
- const hit=u.chips.find(c=>Math.abs(c-st.dist)<1e-9),custom=dcustom||hit===undefined;
- $('dsel').innerHTML=u.chips.map(c=>`<option value="${c}">${fmt(c,2)} ${ulab()}</option>`).join('')+'<option value="x">Autre distance…</option>';
- $('dsel').value=custom?'x':String(hit);$('drow').hidden=!custom;$('dunit').textContent=ulab();
+ const hit=u.chips.find(c=>Math.abs(c-st.dist)<1e-9),custom=dcustom,own=hit===undefined&&!custom;
+ $('dsel').innerHTML=u.chips.map(c=>`<option value="${c}">${fmt(c,2)} ${ulab()}</option>`).join('')+(own?`<option value="${st.dist}">${M<1000?fmt(M,0)+' m':fmt(st.dist,2)+' '+ulab()}</option>`:'')+'<option value="x">Autre distance…</option>';
+ $('dsel').value=custom?'x':String(own?st.dist:hit);$('drow').hidden=!custom;$('dunit').textContent=ulab();
  const L=Math.round(st.nb*st.loa*st.fac);
  $('boat').value=st.boat;
  $('lline').textContent=L>0?fmt(L,0)+' m':'—';
- $('lcalc').textContent=`${st.nb} bateaux × ${fmt(st.loa,2)} m × ${fmt(st.fac,2)}`+(L>0?` · ${fmt(L/NM,2)} M`:'');
- $('luse').disabled=!(L>0);
+ $('lcalc').textContent=`${st.nb} bateaux × ${fmt(st.loa,2)} m × ${fmt(st.fac,2)}`;
+ $('luse').disabled=!(L>0);$('luse').textContent=L>0?`Utiliser ${fmt(L,0)} m`:'Utiliser';$('loarow').hidden=st.boat!=='other';
  const sec=st.spd>0?Math.round(M/NM/st.spd*3600):0,mn=Math.floor(sec/60),s=sec%60;
  $('dconv').innerHTML='Soit '+[['nm',`${fmt(M/NM,2)} M`],['km',`${fmt(M/1000,2)} km`],['m',`${fmt(M,0)} m`]].filter(x=>x[0]!==st.unit).map(x=>`<b>${x[1]}</b>`).join(' · ')+(st.spd>0?` · trajet <b>${mn} min ${String(s).padStart(2,'0')}</b> à ${fmt(st.spd,1)} nds`:'');
  for(const k of ['wind','bias','dist','spd','decl','off','nb','loa','fac'])if(document.activeElement!==$(k))$(k).value=$(k).type==='text'?String(st[k]).replace('.',','):st[k];
@@ -696,12 +719,12 @@ function render(){
  $('btitle').textContent=m.lbl;
  $('bnone').hidden=!!T;$('bres').hidden=!T;$('bbtns').hidden=!T;
  if(T){
-  $('bcoord').innerHTML=dm(T.lat,true)+'<br>'+dm(T.lon,false);
-  $('bdec').textContent=`${T.lat.toFixed(6)}, ${T.lon.toFixed(6)} · ${f3(b)} à ${fmt(st.dist,2)} ${ulab()} du comité`;
+  $('bcoord').innerHTML=dm(T.lat,true)+' · '+dm(T.lon,false);
+  $('bdec').textContent=`${f3(b)} à ${M<1000?fmt(M,0)+' m':fmt(st.dist,2)+' '+ulab()} du comité`;
   $('amap').href=`https://maps.apple.com/?ll=${T.lat.toFixed(6)},${T.lon.toFixed(6)}&q=${encodeURIComponent(m.lbl)}`;
   $('gmap').href=`https://www.google.com/maps/search/?api=1&query=${T.lat.toFixed(6)},${T.lon.toFixed(6)}`;
  }
- $('gpsacc').hidden=!st.com;if(st.com)$('gpsacc').textContent=`Position du bateau${st.com.t?(today(st.com.t)?' prise à '+hm(st.com.t):' d\'un autre jour : à reprendre'):' à reprendre'} · précision GPS ${pm(st.com.acc)}`;
+ $('gpsacc').hidden=!st.com;$('gpshint').hidden=!!st.com;{const d=DONE.gps();document.body.classList.toggle('gpsok',d);$('share').hidden=d;$('go').classList.toggle('hot',!d);$('go').textContent=d?'Guider à nouveau vers le point':'Guider vers la bouée';if(d)$('bres').hidden=true}if(st.com)$('gpsacc').textContent=`${st.com.t&&today(st.com.t)?'Position prise à '+hm(st.com.t):'Position ancienne, à reprendre'} · précision GPS ${pm(st.com.acc)}`;
  renderLaid();renderCheck();renderWind();draw();guideUpdate();save();
 }
 
@@ -840,7 +863,7 @@ $('aimcancel').addEventListener('click',()=>$('aimbox').hidden=true);
 $('aimbox').addEventListener('click',e=>{if(e.target===$('aimbox'))$('aimbox').hidden=true});
 
 // ---------- vérification du vent : on déplace le bateau start, pas la bouée ----------
-let wnow=null;
+let wnow=null,sigv='wind'; // étape 4 : 'wind' vérification, 'chrono' décompte et pavillons
 const pinLaid=()=>st.laid.filter(x=>x.mode==='pin'&&today(x.t)).sort((a,b)=>b.t-a.t)[0];
 // écart entre la ligne posée (bateau → bouée) et la ligne visée (perpendiculaire au vent + biais)
 // gap > 0 : la bouée est trop au vent, le bateau doit monter · gap < 0 : il doit descendre
@@ -862,13 +885,12 @@ function renderWind(){
  if(c){
   const m=fmt(c.X,0),[a,b]={
    ok:['Écart inférieur à la précision du GPS',c.acc>10?'GPS peu précis : reprends la position dans un moment.':'Pas besoin de déplacer le bateau.'],
-   up:[`Monte le bateau d'environ ${m} m`,'(reprends du mouillage)'],
-   down:[`Descends le bateau d'environ ${m} m`,'(laisse filer du mouillage)'],
+   up:[`Monte le bateau d'environ ${m}\u00a0m`,'(reprends du mouillage)'],
+   down:[`Descends le bateau d'environ ${m}\u00a0m`,'(laisse filer du mouillage)'],
    far:['Écart trop grand','Vérifie le vent et la position du bateau.']}[c.k];
   act.querySelector('b').textContent=a;act.querySelector('span').textContent=b;act.classList.add(c.k==='ok'?'ok':'todo');
-  if(c.k==='up')lines.push('Bouée trop au vent.');if(c.k==='down')lines.push('Bateau trop au vent.');
-  if(c.k==='up'||c.k==='down')lines.push(`Déplacement dans l'axe du vent (${f3(wnow)}).`);
-  lines.push(`Écart ${fmt(Math.abs(c.gap),1)}° avec la ligne visée, sur ${fmt(c.L,0)} m${c.k==='ok'?`, soit environ ${m} m`:''}.`);
+  if(c.k==='up'||c.k==='down')lines.push(`${c.k==='up'?'Bouée':'Bateau'} trop au vent : déplacement dans l'axe du vent (${f3(wnow)}).`);
+  lines.push(`Écart ${fmt(Math.abs(c.gap),1)}° sur ${fmt(c.L,0)} m${c.k==='ok'?`, soit environ ${m} m`:''}.`);
   lines.push(`Précision GPS : bateau ${pm(st.com.acc)}, bouée ${pm(pin.acc)}.`);
   const up=st.laid.filter(x=>x.mode==='up'&&today(x.t))[0];
   if(up){const o=Math.round(s180(brg(st.com,up)-wnow));lines.push(o===0?'Bouée au vent dans l\'axe du vent.':`Bouée au vent : ${Math.abs(o)}° à ${o>0?'droite':'gauche'} de l'axe du vent.`)}
@@ -881,7 +903,7 @@ $('wnow').addEventListener('input',()=>{const v=parseFloat($('wnow').value);wnow
 $('wnow').addEventListener('blur',()=>setTimeout(renderWind));
 $('wchk').addEventListener('click',e=>{const d=e.target.closest('[data-wn]')?.dataset.wn;if(!d)return;e.preventDefault();msg('wgps','');wnow=r360((wnow===null?st.wind:wnow)+ +d);renderWind()});
 // après le déplacement : nouvelle position, et la ligne est revérifiée aussitôt avec le dernier vent relevé
-$('wpos').addEventListener('click',()=>takePos('wgps',()=>{if(lineState()&&lineState().k!=='far')st.wind=wnow;msg('wgps',`Position du bateau reprise à ${hm(Date.now())} (${pm(st.com.acc)}). Ligne revérifiée.`)}));
+$('wpos').addEventListener('click',()=>takePos('wgps',()=>{if(lineState()&&lineState().k!=='far')st.wind=wnow;msg('wgps',`Position reprise à ${hm(Date.now())}, ligne revérifiée.`)}));
 $('wgo').addEventListener('click',()=>{setMode('pin');render();showPage('gps')});
 $('wplan').addEventListener('click',()=>{ // bouée posée par un autre bateau, aux coordonnées envoyées
  const d=st.mode==='pin'?meters():(st.dists&&st.dists.pin)||DDEF.pin;
@@ -904,24 +926,26 @@ function renderStep(){
  else if(p==='dist'){t=ok?'Distance enregistrée ✓':st.mode==='pin'?'Régler la longueur de la ligne':'Choisir la distance de la bouée';v=ok?(meters()<1000?fmt(meters(),0)+' m':fmt(st.dist,2)+' '+ulab()):''}
  else if(p==='gps'){const n=laidNow();
   t=ok?(st.mode==='down'?'Porte posée ✓':'Bouée posée ✓'):!isDay(st.com?.t)?'Prendre la position du bateau':{pin:'Poser la bouée viseur',up:'Poser la bouée au vent',down:n?'Poser la 2e bouée de la porte':'Poser la 1re bouée de la porte',free:'Poser la bouée'}[st.mode]}
- else if(p==='sig'){const c=lineState();label='Passer au chrono →';show=!ok;ready=c?.k==='ok';
-  if(ok)t='Chrono lancé ✓';
+ else if(p==='sig'){const c=lineState(),ck=sigv==='chrono';label=ok?'Retour au chrono →':'Passer au chrono →';show=!ck;ready=c?.k==='ok';cls='';
+  $('p-sig').dataset.v=sigv;$('wmint').textContent=c?.k==='ok'?`Vent ${f3(wnow)}, ligne vérifiée ✓`:c?`Vent ${f3(wnow)}, bateau à déplacer`:'Pas encore vérifiés';
+  if(ck){t=ok?'Chrono lancé ✓':'Lancer le décompte';cls=ok?'ok':''}
   else if(!c)t=wnow!==null?(st.com?'Indiquer la position de la bouée':'Prendre la position du bateau (étape 3)'):'Vérifier le vent';
   else if(ready){t='Ligne vérifiée ✓';cls='ok'}
   else{t=c.k==='far'?'Vérifier le vent et la position':c.k==='up'?'Monter le bateau':'Descendre le bateau';cls='todo'}}
  else{label='← Retour à l\'étape '+(PAGES.indexOf(st.back||'cap')+1)}
  // on n'écrit que si le texte change : le lecteur d'écran ne répète pas
  if($('nowt').textContent!==t)$('nowt').textContent=t;$('nowv').textContent=v;$('now').className='now '+cls;
- $('next').textContent=label;$('next').classList.toggle('ready',ready);$('nextbar').hidden=!show;
+ $('next').textContent=label;$('next').classList.toggle('ready',ready);$('nextbar').hidden=!show;document.body.classList.toggle('nobar',!show);
  // mesure déjà prise : le bouton reste là pour la refaire, mais il s'efface derrière « Étape suivante »
  const redo=(id,d,a,b)=>{$(id).textContent=d?b:a;$(id).classList.toggle('pri',!d)};
  redo('aimwind',DONE.cap(),'Viser le vent avec le téléphone','Viser à nouveau le vent');
  redo('here',isDay(st.com?.t),'Prendre ma position GPS','Reprendre ma position GPS');
  $('luse').classList.toggle('pri',!DONE.dist());
 }
+$('wback').addEventListener('click',()=>{sigv='wind';renderStep();window.scrollTo(0,0)});
 $('next').addEventListener('click',()=>{const p=st.page;
  if(p==='set')return showPage(st.back||'cap');
- if(p==='sig')return $('chrono').scrollIntoView({behavior:'smooth'});
+ if(p==='sig'){sigv='chrono';renderStep();return window.scrollTo(0,0)}
  if(p==='dist'&&meters()>0){mark('dist-'+st.mode);render()} // passer à la suite, c'est accepter la distance affichée
  showPage(PAGES[PAGES.indexOf(p)+1])});
 
@@ -986,7 +1010,7 @@ const today=t=>new Date(t).toDateString()===new Date().toDateString();
 function renderLaid(){
  $('laidsec').hidden=!st.laid.length;
  $('laid').innerHTML=st.laid.map(x=>{const d=new Date(x.t),h=hm(x.t);
-  return `<div class="laid"><div><b>${x.name}</b><small>${dm(x.lat,true)} · ${dm(x.lon,false)}${x.acc>0?' · ± '+Math.round(x.acc)+' m':''}</small><small>${today(x.t)?'Posée à '+h:'Posée le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' à '+h}${st.com?` · ${f3(brg(st.com,x))}, ${fdist(dist(st.com,x))} du comité`:''}</small></div><div class="lb"><button data-back="${x.id}" aria-label="Retourner à : ${x.name}">Y retourner</button><button data-up="${x.id}" aria-label="Bouée relevée : ${x.name}">Relevée</button></div></div>`}).join('');
+  return `<div class="laid"><div><b>${x.name}</b><small>${st.com?`${f3(brg(st.com,x))} à ${fdist(dist(st.com,x))} · `:''}${today(x.t)?h:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</small></div><div class="lb"><button data-back="${x.id}" aria-label="Retourner à : ${x.name}">Y aller</button><button data-up="${x.id}" aria-label="Bouée relevée : ${x.name}">Relevée</button></div><small class="lc">${dm(x.lat,true)} · ${dm(x.lon,false)}${x.acc>0?' · ± '+Math.round(x.acc)+' m':''}</small></div>`}).join('');
 }
 $('laid').addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
@@ -1000,15 +1024,15 @@ function renderCheck(){
  // dernière bouée posée aujourd'hui pour la marque choisie page Cap
  const P=st.laid.filter(x=>x.mode===st.mode&&today(x.t)).sort((a,b)=>b.t-a.t)[0];$('check').hidden=!(P&&st.com);if($('check').hidden)return;
  const T=target(),d=dist(st.com,P),b=brg(st.com,P),ideal=bearing(),err=s180(b-ideal),miss=T?dist(P,T):0;
- const rows=[['Bouée',P.name],['Longueur comité → bouée',fdist(d)+' ('+fmt(d/NM,2)+' M)'],['Relèvement de la bouée',f3(b)],['Relèvement prévu',f3(ideal)],['Écart au point prévu',fdist(miss)]];
- $('ctab').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+ const rows=[['Longueur',fdist(d)],['Écart au point',fdist(miss)],['Cap (prévu)',`${f3(b)} (${f3(ideal)})`]];
+ $('ctab').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
  let v;
  if(st.mode==='pin'){
   const sq=s180(b-(st.wind-90));
-  v=Math.abs(sq)<1?'Ligne perpendiculaire au vent : aucun côté favorisé.':sq>0?`Viseur favorisé de ${Math.abs(Math.round(sq))}° (la bouée est plus au vent que le comité).`:`Comité favorisé de ${Math.abs(Math.round(sq))}° (le comité est plus au vent que la bouée).`;
+  v=Math.abs(sq)<1?'Ligne perpendiculaire au vent : aucun côté favorisé.':sq>0?`Viseur favorisé de ${Math.abs(Math.round(sq))}°.`:`Comité favorisé de ${Math.abs(Math.round(sq))}°.`;
   v+=` Vent au ${f3(st.wind)}.`;
  }else v=Math.abs(err)<1?'Bouée dans l\'axe prévu.':`Bouée décalée de ${Math.abs(Math.round(err))}° ${err>0?'sur la droite':'sur la gauche'} de l'axe prévu.`;
- $('cverdict').textContent=v+` Précision GPS : bateau ${pm(st.com.acc)}, bouée ${pm(P.acc)}.`;
+ $('cverdict').textContent=v;
 }
 
 // ---------- saisies ----------
@@ -1141,7 +1165,6 @@ renderProc();
   prep=k;try{LS.setItem('chronoP',k)}catch(e){};prepUI();renderProc();tick()});
  prepUI();
  function tick(){
-  $('wchk').style.order=T?'':'-1'; // sous le chrono pendant le décompte
   snd();{const r=T-Date.now();$('cprep').hidden=T>0&&r>0&&r<=240000}
   if(!T){$('ctime').textContent=M+':00';$('ctime').className='cktime';$('clbl').textContent=M>5?`Avertissement à 5:00 · procédure 5-4-1-0`:'Procédure 5-4-1-0 · prêt';$('cnext').innerHTML='';lastS=null;btns();return}
   const ms=T-Date.now(),s=Math.ceil(ms/1000);
@@ -1164,7 +1187,7 @@ renderProc();
  function run(){clearInterval(timer);keep();lastS=null;tick();renderStep();if(T)timer=setInterval(tick,100)}
  $('cbtns').addEventListener('click',e=>{const k=e.target.closest('[data-ck]')?.dataset.ck;if(!k)return;
   if(k==='m-'||k==='m+'){M=Math.min(30,Math.max(5,M+(k==='m+'?1:-1)));try{LS.setItem('chronoM',M)}catch(e){};btns();tick();return}
-  if(k==='go'){beep(.01,880);T=Date.now()+M*60000;wake()}
+  if(k==='go'){sigv='chrono';beep(.01,880);T=Date.now()+M*60000;wake()}
   else if(k==='sync'){const r=T-Date.now();T=Date.now()+Math.floor(r/60000)*60000}
   else if(k==='next'){T=T+300000;if(T-Date.now()<60000)T=Date.now()+300000}
   else if(k==='stop'){if(!confirm('Arrêter le chrono ?'))return;T=0;unwake()}
@@ -1228,7 +1251,7 @@ applyTheme();
 // ---------- pages ----------
 function showPage(p){
  const P={cap:'Cap',dist:'Distance',gps:'GPS',sig:'Signaux',set:'Réglages'};
- if(!P[p])p='cap';if(p==='set'&&st.page!=='set')st.back=st.page;st.page=p;
+ if(!P[p])p='cap';if(p==='set'&&st.page!=='set')st.back=st.page;if(p==='sig'&&chronoOn())sigv='chrono';st.page=p;
  for(const k in P)$('p-'+k).hidden=k!==p;
  for(const x of document.querySelectorAll('[data-p]'))x.dataset.p===p?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current');
  $('ltitle').textContent=P[p];document.body.dataset.page=p;$('nsum').hidden=p==='cap'||p==='set';
