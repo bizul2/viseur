@@ -29,7 +29,7 @@ try{const t=JSON.parse(LS.getItem('mouillage')||'{}').theme;if(t==='light'||t===
 --fill:light-dark(#245a742b,#7676803d);--fill2:light-dark(#fff,#636366);--panel:var(--fill);
 --ink:light-dark(#000,#fff);--mute:light-dark(#263a46cc,#ebebf599);--soft:light-dark(#8ba5b1,#38383a);--gray:light-dark(#566a76,#8d8d93);
 --sea:light-dark(#1b6d99,#5cb2e3);--seafill:light-dark(#2a7fb0,#2a7fb0);--petrol:var(--sea);
---buoy:light-dark(#d9531f,#ff8a4c);--wind:light-dark(#1b7a6d,#5fd0bf);
+--buoy:light-dark(#d9531f,#ff8a4c);--wind:light-dark(#1b7a6d,#5fd0bf);--okfill:#1b7a6d;
 --press:light-dark(#0000001c,#ffffff26);--bar:light-dark(#e3eaed,#121214);
 --round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -40,9 +40,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,
 /* ---- barre de titre : discrète, le grand titre est dans la page ---- */
 .nav{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 2px) env(safe-area-inset-right) 2px env(safe-area-inset-left);background:var(--bg);border-bottom:.5px solid transparent;transition:border-color .2s}
 body.scrolled .nav{border-bottom-color:var(--soft)}
-.navin{min-height:44px;display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;font:600 17px/1 -apple-system,system-ui,sans-serif}
-#ntitle,#nsum{transition:opacity .2s}
-#nsum{font:500 12px/1.1 var(--round);color:var(--mute);font-variant-numeric:tabular-nums}
+.navin{min-height:46px;display:flex;align-items:center;max-width:592px;margin:0 auto;padding:0 8px}
+.nowrap{padding:0 16px 5px}
+#nsum{display:block;margin-top:4px;text-align:center;font:500 13px/1.1 var(--round);color:var(--mute);font-variant-numeric:tabular-nums}
 .lt{max-width:560px;margin:0 auto 12px;padding-inline:4px}
 .lt h1{margin:0;font:700 34px/1.15 -apple-system,system-ui,sans-serif;letter-spacing:.01em}
 #lsum{font:500 15px/1.3 var(--round);color:var(--mute);font-variant-numeric:tabular-nums;margin-top:2px}
@@ -70,7 +70,7 @@ body.winding .readcard{box-shadow:0 0 0 2px var(--wind)}
 #wtag{color:var(--wind)}
 
 /* ---- contenu : listes groupées iOS ---- */
-main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 80px) calc(env(safe-area-inset-left) + 16px)}
+main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 77px) calc(env(safe-area-inset-left) + 16px)}
 .page{display:grid;gap:16px;max-width:560px;margin:0 auto}
 #p-cap{gap:12px}
 .grp{display:grid;gap:7px}
@@ -81,7 +81,7 @@ main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right)
 .card small{font-size:13px;line-height:1.35}
 .hint{text-align:center;color:var(--mute);font-size:14px;margin:0}
 html,body{touch-action:manipulation}
-#rose{display:block;width:clamp(180px,calc(100dvh - 560px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),320px);aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#rose{display:block;width:clamp(150px,calc(100dvh - 594px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),320px);aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 .windcard{gap:10px}
 h2{margin:0;font:700 21px/1.2 var(--round)}
 label,.lbl{font-size:15px;color:var(--mute)}
@@ -183,9 +183,9 @@ details.foot[open] summary::after{transform:rotate(90deg)}
 .row .qlink{font:500 13px/1.2 -apple-system,system-ui,sans-serif;color:var(--sea);background:none;min-height:0;padding:3px 0 0;border-radius:0;justify-content:flex-start}
 #biasx:not([open]){display:none}
 #offf .row{min-height:48px}
-body.free #rose{width:clamp(160px,calc(100dvh - 614px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),300px)}
+body.free #rose{width:clamp(110px,calc(100dvh - 654px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),300px)}
 #p-cap #offf{padding:0 0 0 16px}
-@media(max-height:740px){body.free #rose{width:clamp(130px,calc(100dvh - 554px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),210px)}#offf .row{min-height:40px}#offf .sub{display:none}#offf .pm button{min-height:32px}body.free #p-cap{gap:8px}}
+@media(max-height:740px){body.free #rose{width:clamp(110px,calc(100dvh - 552px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),210px)}#offf .row{min-height:40px}#offf .sub{display:none}#offf .pm button{min-height:32px}body.free #p-cap{gap:8px}body.free:not(.angling,.winding) #rsub{display:none}}
 .row select{width:auto;max-width:62%;min-height:44px;padding:0 24px 0 0;background-color:transparent;background-position:right 0 center;color:var(--gray);text-align:right;text-align-last:right;font-size:17px}
 .row .units{width:200px;flex:none}
 .row .units button{min-height:32px;font-size:13px}
@@ -201,19 +201,30 @@ body.free #rose{width:clamp(160px,calc(100dvh - 614px - env(safe-area-inset-top)
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 
-@media(max-height:740px){#p-cap .seg4 button{min-height:32px}#rcap{font-size:52px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#p-cap .wbox span{top:4px;font-size:9px}#p-cap #wind{padding:13px 0 1px;font-size:23px;line-height:1.1}#aimwind{min-height:40px}#rose{width:clamp(150px,calc(100dvh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
+@media(max-height:740px){main{padding-top:5px}#p-cap{gap:8px}#p-cap .seg4 button{min-height:32px}#rcap{font-size:48px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#p-cap .wbox span{top:4px;font-size:9px}#p-cap #wind{padding:13px 0 1px;font-size:23px;line-height:1.1}#aimwind{min-height:40px}#rose{width:clamp(140px,calc(100dvh - 518px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
 
-/* ---- barre d'onglets ---- */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);
-padding:6px calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 2px) calc(env(safe-area-inset-left) + 8px);
-background:var(--bar);border-top:.5px solid var(--soft)}
-.tabbar button{background:transparent;flex-direction:column;gap:2px;min-height:50px;padding:2px 0;font-size:10px;font-weight:500;color:var(--gray);border-radius:12px}
-.tabbar button:active{background-image:none;transform:scale(.92)}
-.tabbar svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tabbar button{position:relative}
-.tabbar .tnum{font-weight:700}
-.tabbar button[aria-current=page]{color:var(--ink);font-weight:700}
-.tabbar button[aria-current=page] svg{stroke-width:2.3;padding:2px 14px;margin:0 -14px;border-radius:999px;background:color-mix(in srgb,var(--sea) 24%,transparent);box-sizing:content-box}
+/* ---- progression : les quatre étapes, en haut ---- */
+.prog{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.prog button{position:relative;flex-direction:column;gap:3px;min-height:46px;padding:2px 0;background:transparent;border-radius:12px;color:var(--mute);font-size:12px;line-height:1;font-weight:500}
+.prog i{position:relative;z-index:1;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;border:2px solid var(--gray);background:var(--bg);font:700 14px/1 var(--round);color:var(--mute)}
+.prog button+button::before{content:"";position:absolute;top:13.5px;right:calc(50% + 15px);width:calc(100% - 30px);border-top:2px solid var(--gray);opacity:.5}
+.prog button.ok i{background:var(--okfill);border-color:var(--okfill);color:#fff}
+.prog button.ok+button::before{border-color:var(--okfill);opacity:1}
+.prog button[aria-current=page]{color:var(--ink);font-weight:700}
+.prog button[aria-current=page]:not(.ok) i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.prog button[aria-current=page].ok i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+/* consigne du moment */
+.now{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:3px auto 0;padding:7px 14px;border-radius:14px;background:var(--card);color:var(--ink);font:700 18px/1.25 -apple-system,system-ui,sans-serif}
+.now b{font-family:var(--round);font-variant-numeric:tabular-nums;white-space:nowrap}
+.now.ok{background:var(--okfill);color:#fff}
+.now.todo{background:#b8481a;color:#fff}
+/* gros bouton du bas */
+.nextbar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:7px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 7px) calc(env(safe-area-inset-left) + 16px);background:var(--bar);border-top:.5px solid var(--soft)}
+#next{display:flex;width:100%;max-width:560px;margin:0 auto;min-height:54px;font-size:20px;font-weight:600;background:var(--fill)}
+#next.ready{background:var(--seafill);color:#fff;font-weight:700;animation:pulse 1.9s ease-in-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--seafill) 65%,transparent)}50%{transform:scale(1.018)}70%,100%{box-shadow:0 0 0 9px transparent}}
+@media(prefers-reduced-motion:reduce){#next.ready{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--seafill) 45%,transparent)}}
+#chrono,#laidsec,#wchk{scroll-margin-top:calc(env(safe-area-inset-top) + 124px)}
 
 /* ---- page signaux ---- */
 .intro{margin:0;font-size:15px;color:var(--mute)}
@@ -231,9 +242,14 @@ background:var(--bar);border-top:.5px solid var(--soft)}
 .cknext:empty{display:none}
 .cknext b{display:block;font-size:16px}
 .cknext span{display:block;font-size:14px;color:var(--mute)}
-#wopen{min-height:38px;padding:0 16px;margin:6px 0;font-size:15px}
+.wbot button{min-height:54px;font-size:18px}
+.wact{border-radius:16px;padding:12px 14px;background:var(--fill);text-align:center}
+.wact b{display:block;font:700 23px/1.2 var(--round)}
+.wact span{display:block;font-size:17px;font-weight:600;margin-top:3px}
+.wact.ok{background:var(--okfill);color:#fff}
+.wact.todo{background:#b8481a;color:#fff}
+#wmsg{font-size:15px;line-height:1.4}
 .wbot{display:grid;gap:8px;padding:8px 16px 12px 0}
-.msg.warn{background:#c4511f;color:#fff}
 .cplbl{display:block;font-size:17px;margin-bottom:8px}
 .cpf{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 .cpf button{flex-direction:column;gap:5px;min-height:62px;padding:6px 0 5px;border-radius:12px;background:transparent;color:var(--mute);font-size:12px;font-weight:500;line-height:1}
@@ -297,18 +313,14 @@ padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bott
 .kv b{font:600 20px/1.2 var(--round);font-variant-numeric:tabular-nums}
 #guide .btns{width:100%;max-width:520px}
 #guide .hot{min-height:60px;font-size:18px}
-@media(prefers-reduced-motion:reduce){#arrowg,button,.nav,#ntitle,#nsum{transition:none}button:active{transform:none}}
+@media(prefers-reduced-motion:reduce){#arrowg,button,.nav{transition:none}button:active{transform:none}}
 
 /* ---- choix clair / sombre ---- */
 html.t-light{color-scheme:light}
 html.t-dark{color-scheme:dark}
-#next{position:absolute;right:calc(env(safe-area-inset-right) + 6px);bottom:2px;min-height:44px;padding:0 8px;background:transparent;color:var(--sea);font:400 17px/1 -apple-system,system-ui,sans-serif;white-space:nowrap}
-#next[hidden]{display:none}
-#gear{position:absolute;left:calc(env(safe-area-inset-left) + 46px);bottom:2px;width:40px;min-height:44px;padding:0;background:transparent;color:var(--sea);border-radius:12px}
-#gear svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#theme,#gear{flex:none;width:40px;min-height:44px;padding:0;background:transparent;color:var(--sea);border-radius:12px}
+:is(#theme,#gear) svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #gear[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--sea) 24%,transparent)}
-#theme{position:absolute;left:calc(env(safe-area-inset-left) + 6px);bottom:2px;width:40px;min-height:44px;padding:0;background:transparent;color:var(--sea)}
-#theme svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #rotate{display:none}
 @media (orientation:landscape) and (max-height:500px){
 #rotate{display:flex;position:fixed;inset:0;z-index:999;background:var(--bg);color:var(--ink);flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;font:600 19px/1.3 -apple-system,system-ui,sans-serif;padding:20px}
@@ -320,7 +332,9 @@ body:has(#rotate){overflow:hidden}}
 </head>
 <body>
 
-<header class="nav"><div class="navin"><span id="ntitle">Viseur</span><small id="nsum" hidden></small></div><button id="next" hidden></button><button id="theme" aria-label="Passer en sombre"><svg viewBox="0 0 24 24"></svg></button><button id="gear" data-p="set" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button></header>
+<header class="nav"><div class="navin"><button id="theme" aria-label="Passer en sombre"><svg viewBox="0 0 24 24"></svg></button><button id="gear" data-p="set" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+<nav class="prog" aria-label="Étapes"><button data-p="cap"><i></i>Cap</button><button data-p="dist"><i></i>Distance</button><button data-p="gps"><i></i>GPS</button><button data-p="sig"><i></i>Signaux</button></nav></div>
+<div class="nowrap"><div class="now" id="now" role="status"><span id="nowt"></span><b id="nowv"></b></div><small id="nsum" hidden></small></div></header>
 
 <main>
 <div class="lt"><h1 id="ltitle">Viseur</h1><div id="lsum"></div></div>
@@ -395,6 +409,7 @@ body:has(#rotate){overflow:hidden}}
 <div class="card">
 <button class="pri" id="here">Prendre ma position GPS</button>
 <div class="msg" id="gpsmsg" hidden></div>
+<div class="msg" id="gpsacc" hidden></div>
 <div class="ll">
 <label class="row" for="clat"><span>Latitude</span><input class="txt" id="clat" placeholder="46° 31.126' N" autocomplete="off" autocapitalize="characters"></label>
 <label class="row" for="clon"><span>Longitude</span><input class="txt" id="clon" placeholder="6° 27.736' E" autocomplete="off" autocapitalize="characters"></label>
@@ -470,15 +485,19 @@ body:has(#rotate){overflow:hidden}}
 </section>
 
 <section class="grp" id="wchk" aria-label="Vérification du vent">
+<h2>Vérification du vent et de la ligne</h2>
 <div class="card list">
-<div class="row"><span>Le vent a-t-il tourné ?<span class="sub" id="wref"></span></span><button type="button" id="wopen">Vérifier</button></div>
-<div id="wbody" hidden>
+<div class="row"><span>Le vent a-t-il tourné ?<span class="sub" id="wref"></span></span></div>
 <label class="row" for="wnow"><span>Vent maintenant</span><span class="ist"><input id="wnow" type="number" inputmode="numeric" min="0" max="359" aria-label="Vent maintenant en degrés"><span class="u">°</span><span class="pm"><button type="button" data-wn="-5" aria-label="Moins cinq degrés">−</button><button type="button" data-wn="5" aria-label="Plus cinq degrés">+</button></span></span></label>
 <div class="wbot">
-<button type="button" id="waim">Viser le vent avec le téléphone</button>
-<div class="msg" id="wmsg" aria-live="polite"></div>
-<button type="button" class="pri" id="wuse" hidden>Utiliser ce vent</button>
-</div></div>
+<button type="button" class="pri" id="waim">Viser le vent avec le téléphone</button>
+<div class="wact" id="wact" aria-live="polite" hidden><b></b><span></span></div>
+<div class="msg" id="wmsg"></div>
+<button type="button" class="pri" id="wpos" hidden>Reprendre la position du bateau</button>
+<div class="msg" id="wgps" hidden></div>
+<button type="button" id="wplan" hidden>La bouée est au point prévu</button>
+<button type="button" id="wgo" hidden>Aller poser la bouée (étape 3)</button>
+</div>
 </div>
 </section>
 
@@ -524,12 +543,7 @@ body:has(#rotate){overflow:hidden}}
 </div>
 </main>
 
-<nav class="tabbar" aria-label="Pages">
-<button data-p="cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 5.5 14.5 12 12 18.5 9.5 12Z" fill="currentColor" stroke="none"/></svg><span><b class="tnum">1</b> Cap</span></button>
-<button data-p="dist"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="7" r="2.2"/><path d="M7 15.6 17 8.4" stroke-dasharray="2.5 2.5"/></svg><span><b class="tnum">2</b> Distance</span></button>
-<button data-p="gps"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b class="tnum">3</b> GPS</span></button>
-<button data-p="sig"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg><span><b class="tnum">4</b> Signaux</span></button>
-</nav>
+<div class="nextbar" id="nextbar"><button id="next">Étape suivante →</button></div>
 
 <div id="aimbox" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Viser le vent">
 <div class="sheetin">
@@ -638,7 +652,9 @@ $('units').innerHTML=Object.keys(UNITS).map(u=>`<button data-u="${u}">${UNITS[u]
 
 let dcustom=false;
 $('dist').addEventListener('input',()=>{dcustom=true});
-$('dsel').addEventListener('change',()=>{const v=$('dsel').value;if(v==='x'){dcustom=true;render();$('dist').focus();$('dist').select()}else{dcustom=false;st.dist=+v;render()}});
+$('dist').addEventListener('change',()=>{if(meters()>0){mark('dist-'+st.mode);render()}});
+$('wind').addEventListener('change',()=>{if($('wind').value!==''){mark('cap');render()}});
+$('dsel').addEventListener('change',()=>{const v=$('dsel').value;if(v==='x'){dcustom=true;render();$('dist').focus();$('dist').select()}else{dcustom=false;st.dist=+v;mark('dist-'+st.mode);render()}});
 const offset=()=>{const m=MODES.find(x=>x.k===st.mode);return (m.off===null?st.off:m.off)+(st.mode==='pin'?st.bias:0)};
 const bearing=()=>n360(Math.round(st.wind+offset()));
 const meters=()=>st.dist*UNITS[st.unit].f;
@@ -685,6 +701,7 @@ function render(){
   $('amap').href=`https://maps.apple.com/?ll=${T.lat.toFixed(6)},${T.lon.toFixed(6)}&q=${encodeURIComponent(m.lbl)}`;
   $('gmap').href=`https://www.google.com/maps/search/?api=1&query=${T.lat.toFixed(6)},${T.lon.toFixed(6)}`;
  }
+ $('gpsacc').hidden=!st.com;if(st.com)$('gpsacc').textContent=`Position du bateau${st.com.t?(today(st.com.t)?' prise à '+hm(st.com.t):' d\'un autre jour : à reprendre'):' à reprendre'} · précision GPS ${pm(st.com.acc)}`;
  renderLaid();renderCheck();renderWind();draw();guideUpdate();save();
 }
 
@@ -741,7 +758,7 @@ svg.addEventListener('pointermove',e=>{
  const w=r360(grab.w0+grab.acc);
  if(w!==st.wind){st.wind=w;if(!frame)frame=requestAnimationFrame(paint)}
 });
-const release=e=>{if(grab&&e.pointerId===grab.id){grab=null;document.body.classList.remove('winding');if(frame){cancelAnimationFrame(frame);frame=0}render()}};
+const release=e=>{if(grab&&e.pointerId===grab.id){if(st.wind!==grab.w0)mark('cap');grab=null;document.body.classList.remove('winding');if(frame){cancelAnimationFrame(frame);frame=0}render()}};
 svg.addEventListener('pointerup',release);
 svg.addEventListener('pointercancel',release);
 svg.addEventListener('lostpointercapture',release);
@@ -751,18 +768,22 @@ function msg(id,t,err){const el=$(id);el.hidden=!t;el.textContent=t||'';el.class
 const geoErr=e=>e.code===1?"Accès à la position refusé. Réglages › Confidentialité › Service de localisation › Sites Safari : « Lorsque l'app est active ».":e.code===3?'Pas de position GPS pour le moment. Réessayez à découvert.':'Position GPS indisponible.';
 
 // ---------- position comité ----------
-$('here').addEventListener('click',()=>{
- if(!navigator.geolocation)return msg('gpsmsg','Ce navigateur ne donne pas accès au GPS.',true);
- msg('gpsmsg','Recherche de la position…');
+const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const pm=a=>a>0?'± '+Math.round(a)+' m':'inconnue';
+function takePos(id,then){
+ if(!navigator.geolocation)return msg(id,'Ce navigateur ne donne pas accès au GPS.',true);
+ msg(id,'Recherche de la position…');
  navigator.geolocation.getCurrentPosition(p=>{
-  st.com={lat:p.coords.latitude,lon:p.coords.longitude};
-  msg('gpsmsg',`Position du comité enregistrée (± ${Math.round(p.coords.accuracy)} m) à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}.`);
-  $('clat').value='';$('clon').value='';render();
- },e=>msg('gpsmsg',geoErr(e),true),{enableHighAccuracy:true,timeout:20000,maximumAge:0});
-});
+  st.com={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};
+  $('clat').value='';$('clon').value='';msg(id,'');then&&then();render();
+ },e=>msg(id,geoErr(e),true),{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+}
+$('here').addEventListener('click',()=>takePos('gpsmsg'));
 function manual(){
+ // champs inchangés : on garde la position GPS exacte et sa précision
+ if(st.com&&$('clat').value===dm(st.com.lat,true)&&$('clon').value===dm(st.com.lon,false))return;
  const la=parseCoord($('clat').value,true),lo=parseCoord($('clon').value,false);
- if(la!==null&&lo!==null){st.com={lat:la,lon:lo};msg('gpsmsg','');render()}
+ if(la!==null&&lo!==null){st.com={lat:la,lon:lo,acc:null,t:Date.now()};msg('gpsmsg','');render()}
 }
 for(const id of ['clat','clon']){$(id).addEventListener('change',manual);$(id).addEventListener('blur',manual)}
 
@@ -814,32 +835,95 @@ async function openAim(k){
  if(!await startCompass()){$('aimhdg').textContent='—';$('aimsub').textContent='Boussole non autorisée : rouvrez l\'app et acceptez l\'accès.'}
 }
 $('aimwind').addEventListener('click',()=>openAim('wind'));
-$('aimok').addEventListener('click',()=>{if(heading!==null){if(aimFor==='now')wnow=r360(heading);else st.wind=r360(heading);render()}$('aimbox').hidden=true});
+$('aimok').addEventListener('click',()=>{if(heading!==null){if(aimFor==='now'){wnow=r360(heading);msg('wgps','')}else{st.wind=st.wlast=r360(heading);st.windT=Date.now();mark('cap')}render()}$('aimbox').hidden=true});
 $('aimcancel').addEventListener('click',()=>$('aimbox').hidden=true);
 $('aimbox').addEventListener('click',e=>{if(e.target===$('aimbox'))$('aimbox').hidden=true});
 
-// ---------- le vent a-t-il tourné ? ----------
+// ---------- vérification du vent : on déplace le bateau start, pas la bouée ----------
 let wnow=null;
+const pinLaid=()=>st.laid.filter(x=>x.mode==='pin'&&today(x.t)).sort((a,b)=>b.t-a.t)[0];
+// écart entre la ligne posée (bateau → bouée) et la ligne visée (perpendiculaire au vent + biais)
+// gap > 0 : la bouée est trop au vent, le bateau doit monter · gap < 0 : il doit descendre
+function lineCheck(com,pin,wind,bias){
+ const L=dist(com,pin),gap=s180(brg(com,pin)-(wind-90+bias));
+ return {L,gap,X:L*Math.abs(Math.sin(gap*rad)),acc:Math.max(com.acc||0,pin.acc||0)}}
+function lineState(){const pin=pinLaid();if(!st.com||!pin||wnow===null)return null;
+ const c=lineCheck(st.com,pin,wnow,st.bias);
+ return {...c,k:Math.abs(c.gap)>45?'far':c.X<Math.max(c.acc,.5)?'ok':c.gap>0?'up':'down'}}
 function renderWind(){
  if(st.wlast!==st.wind){st.wlast=st.wind;st.windT=Date.now()}
- $('wref').textContent='Réglé sur '+f3(st.wind)+(st.windT&&today(st.windT)?' à '+new Date(st.windT).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'');
+ $('wref').textContent='Réglé sur '+f3(st.wind)+(st.windT&&today(st.windT)?' à '+hm(st.windT):'');
  if(document.activeElement!==$('wnow'))$('wnow').value=wnow===null?'':wnow;
- const el=$('wmsg');el.classList.remove('warn');$('wuse').hidden=true;
- if(wnow===null){el.textContent='Relevez le vent à nouveau : l\'app dit de combien il a tourné et quel côté de la ligne est favorisé.';return}
- const sh=s180(wnow-st.wind),a=Math.abs(sh),laid=k=>st.com&&st.laid.filter(x=>x.mode===k&&today(x.t))[0],pin=laid('pin'),up=laid('up');
- // ligne réellement posée, sinon ligne prévue ; + : la bouée viseur est plus au vent que le comité
- const sq=Math.round(s180((pin?brg(st.com,pin):st.wind-90+st.bias)-(wnow-90)));
- let t=a===0?'Le vent n\'a pas tourné.':`Le vent a tourné de ${a}° à ${sh>0?'droite':'gauche'}.`;
- t+=Math.abs(sq)>45?` Ligne ${pin?'posée':'prévue'} : à refaire.`:sq===0?` Ligne ${pin?'posée':'prévue'} : aucun côté favorisé.`:` Ligne ${pin?'posée':'prévue'} : ${sq>0?'viseur':'comité'} favorisé de ${Math.abs(sq)}°.`;
- if(up){const o=Math.round(s180(brg(st.com,up)-wnow));t+=o===0?' Bouée au vent dans l\'axe du vent.':` Bouée au vent : ${Math.abs(o)}° à ${o>0?'droite':'gauche'} de l'axe du vent.`}
- el.textContent=t;el.classList.toggle('warn',a>=5);$('wuse').hidden=a===0;$('wuse').textContent=pin?'Replacer la bouée avec ce vent':'Utiliser ce vent';
+ const pin=pinLaid(),c=lineState(),act=$('wact'),box=$('wmsg'),lines=[];
+ $('waim').textContent=wnow===null?'Viser le vent avec le téléphone':'Viser à nouveau le vent';$('waim').classList.toggle('pri',wnow===null);
+ act.hidden=!c;act.className='wact';$('wpos').hidden=!c;$('wpos').classList.toggle('pri',!!c&&(c.k==='up'||c.k==='down'));
+ $('wgo').hidden=!!pin;$('wplan').hidden=!!pin||!st.com;
+ if(wnow!==null){const sh=s180(wnow-st.wind);if(sh)lines.push(`Le vent a tourné de ${Math.abs(sh)}° à ${sh>0?'droite':'gauche'}.`)}
+ if(c){
+  const m=fmt(c.X,0),[a,b]={
+   ok:['Écart inférieur à la précision du GPS',c.acc>10?'GPS peu précis : reprends la position dans un moment.':'Pas besoin de déplacer le bateau.'],
+   up:[`Monte le bateau d'environ ${m} m`,'(reprends du mouillage)'],
+   down:[`Descends le bateau d'environ ${m} m`,'(laisse filer du mouillage)'],
+   far:['Écart trop grand','Vérifie le vent et la position du bateau.']}[c.k];
+  act.querySelector('b').textContent=a;act.querySelector('span').textContent=b;act.classList.add(c.k==='ok'?'ok':'todo');
+  if(c.k==='up')lines.push('Bouée trop au vent.');if(c.k==='down')lines.push('Bateau trop au vent.');
+  if(c.k==='up'||c.k==='down')lines.push(`Déplacement dans l'axe du vent (${f3(wnow)}).`);
+  lines.push(`Écart ${fmt(Math.abs(c.gap),1)}° avec la ligne visée, sur ${fmt(c.L,0)} m${c.k==='ok'?`, soit environ ${m} m`:''}.`);
+  lines.push(`Précision GPS : bateau ${pm(st.com.acc)}, bouée ${pm(pin.acc)}.`);
+  const up=st.laid.filter(x=>x.mode==='up'&&today(x.t))[0];
+  if(up){const o=Math.round(s180(brg(st.com,up)-wnow));lines.push(o===0?'Bouée au vent dans l\'axe du vent.':`Bouée au vent : ${Math.abs(o)}° à ${o>0?'droite':'gauche'} de l'axe du vent.`)}
+ }else if(!st.com||!pin)lines.push(st.com?'Pour contrôler la ligne, il faut la position de la bouée viseur.':'Pour contrôler la ligne, il faut la position du bateau et de la bouée viseur (étape 3).');
+ box.textContent=lines.join(' ');box.hidden=!lines.length;
+ renderStep();
 }
-$('wopen').addEventListener('click',()=>{const o=$('wbody').hidden;$('wbody').hidden=!o;$('wopen').textContent=o?'Fermer':'Vérifier';if(!o){wnow=null;renderWind()}});
 $('waim').addEventListener('click',()=>openAim('now'));
-$('wnow').addEventListener('input',()=>{const v=parseFloat($('wnow').value);wnow=isNaN(v)?null:r360(v);renderWind()});
+$('wnow').addEventListener('input',()=>{const v=parseFloat($('wnow').value);wnow=isNaN(v)?null:r360(v);msg('wgps','');renderWind()});
 $('wnow').addEventListener('blur',()=>setTimeout(renderWind));
-$('wbody').addEventListener('click',e=>{const d=e.target.closest('[data-wn]')?.dataset.wn;if(!d)return;e.preventDefault();wnow=r360((wnow===null?st.wind:wnow)+ +d);renderWind()});
-$('wuse').addEventListener('click',()=>{if(wnow===null)return;st.wind=wnow;setMode('pin');wnow=null;$('wbody').hidden=true;$('wopen').textContent='Vérifier';render();showPage('gps')});
+$('wchk').addEventListener('click',e=>{const d=e.target.closest('[data-wn]')?.dataset.wn;if(!d)return;e.preventDefault();msg('wgps','');wnow=r360((wnow===null?st.wind:wnow)+ +d);renderWind()});
+// après le déplacement : nouvelle position, et la ligne est revérifiée aussitôt avec le dernier vent relevé
+$('wpos').addEventListener('click',()=>takePos('wgps',()=>{if(lineState()&&lineState().k!=='far')st.wind=wnow;msg('wgps',`Position du bateau reprise à ${hm(Date.now())} (${pm(st.com.acc)}). Ligne revérifiée.`)}));
+$('wgo').addEventListener('click',()=>{setMode('pin');render();showPage('gps')});
+$('wplan').addEventListener('click',()=>{ // bouée posée par un autre bateau, aux coordonnées envoyées
+ const d=st.mode==='pin'?meters():(st.dists&&st.dists.pin)||DDEF.pin;
+ st.laid=st.laid.filter(x=>x.mode!=='pin');
+ st.laid.push({id:Date.now(),mode:'pin',name:'Bouée viseur',...dest(st.com,st.wind-90+st.bias,d),acc:st.com.acc,t:Date.now()});render()});
+
+// ---------- étapes : consigne, confirmation, bouton du bas ----------
+const mark=k=>{st.done={...st.done,[k]:Date.now()}};
+const isDay=t=>!!t&&today(t);
+const laidNow=()=>st.laid.filter(x=>x.mode===st.mode&&today(x.t)).length;
+const DONE={cap:()=>isDay(st.done?.cap),dist:()=>isDay(st.done?.['dist-'+st.mode]),
+ gps:()=>isDay(st.com?.t)&&laidNow()>=(st.mode==='down'?2:1),sig:()=>chronoOn()};
+const PAGES=['cap','dist','gps','sig'];
+function renderStep(){
+ const p=st.page||'cap',set=p==='set',ok=!set&&DONE[p]();
+ PAGES.forEach((k,i)=>{const b=document.querySelector(`.prog [data-p=${k}]`),d=DONE[k]();b.classList.toggle('ok',d);b.querySelector('i').textContent=d?'✓':i+1;
+  b.setAttribute('aria-label',`Étape ${i+1}, ${b.lastChild.textContent} : ${d?'faite':k===p?'en cours':'à venir'}`)});
+ let t='Régler le bateau et la boussole',v='',cls=ok?'ok':'',ready=ok,label='Étape suivante →',show=true;
+ if(p==='cap'){t=ok?'Vent enregistré ✓':'Relever le vent';v=ok?f3(st.wind):''}
+ else if(p==='dist'){t=ok?'Distance enregistrée ✓':st.mode==='pin'?'Régler la longueur de la ligne':'Choisir la distance de la bouée';v=ok?(meters()<1000?fmt(meters(),0)+' m':fmt(st.dist,2)+' '+ulab()):''}
+ else if(p==='gps'){const n=laidNow();
+  t=ok?(st.mode==='down'?'Porte posée ✓':'Bouée posée ✓'):!isDay(st.com?.t)?'Prendre la position du bateau':{pin:'Poser la bouée viseur',up:'Poser la bouée au vent',down:n?'Poser la 2e bouée de la porte':'Poser la 1re bouée de la porte',free:'Poser la bouée'}[st.mode]}
+ else if(p==='sig'){const c=lineState();label='Passer au chrono →';show=!ok;ready=c?.k==='ok';
+  if(ok)t='Chrono lancé ✓';
+  else if(!c)t=wnow!==null?(st.com?'Indiquer la position de la bouée':'Prendre la position du bateau (étape 3)'):'Vérifier le vent';
+  else if(ready){t='Ligne vérifiée ✓';cls='ok'}
+  else{t=c.k==='far'?'Vérifier le vent et la position':c.k==='up'?'Monter le bateau':'Descendre le bateau';cls='todo'}}
+ else{label='← Retour à l\'étape '+(PAGES.indexOf(st.back||'cap')+1)}
+ // on n'écrit que si le texte change : le lecteur d'écran ne répète pas
+ if($('nowt').textContent!==t)$('nowt').textContent=t;$('nowv').textContent=v;$('now').className='now '+cls;
+ $('next').textContent=label;$('next').classList.toggle('ready',ready);$('nextbar').hidden=!show;
+ // mesure déjà prise : le bouton reste là pour la refaire, mais il s'efface derrière « Étape suivante »
+ const redo=(id,d,a,b)=>{$(id).textContent=d?b:a;$(id).classList.toggle('pri',!d)};
+ redo('aimwind',DONE.cap(),'Viser le vent avec le téléphone','Viser à nouveau le vent');
+ redo('here',isDay(st.com?.t),'Prendre ma position GPS','Reprendre ma position GPS');
+ $('luse').classList.toggle('pri',!DONE.dist());
+}
+$('next').addEventListener('click',()=>{const p=st.page;
+ if(p==='set')return showPage(st.back||'cap');
+ if(p==='sig')return $('chrono').scrollIntoView({behavior:'smooth'});
+ if(p==='dist'&&meters()>0){mark('dist-'+st.mode);render()} // passer à la suite, c'est accepter la distance affichée
+ showPage(PAGES[PAGES.indexOf(p)+1])});
 
 // ---------- guidage ----------
 let watch=null,fix=null,lock=null,goal=null; // goal : bouée posée vers laquelle on retourne
@@ -901,8 +985,8 @@ $('posed').addEventListener('click',()=>{
 const today=t=>new Date(t).toDateString()===new Date().toDateString();
 function renderLaid(){
  $('laidsec').hidden=!st.laid.length;
- $('laid').innerHTML=st.laid.map(x=>{const d=new Date(x.t),hm=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  return `<div class="laid"><div><b>${x.name}</b><small>${dm(x.lat,true)} · ${dm(x.lon,false)}</small><small>${today(x.t)?'Posée à '+hm:'Posée le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' à '+hm}${st.com?` · ${f3(brg(st.com,x))}, ${fdist(dist(st.com,x))} du comité`:''}</small></div><div class="lb"><button data-back="${x.id}" aria-label="Retourner à : ${x.name}">Y retourner</button><button data-up="${x.id}" aria-label="Bouée relevée : ${x.name}">Relevée</button></div></div>`}).join('');
+ $('laid').innerHTML=st.laid.map(x=>{const d=new Date(x.t),h=hm(x.t);
+  return `<div class="laid"><div><b>${x.name}</b><small>${dm(x.lat,true)} · ${dm(x.lon,false)}${x.acc>0?' · ± '+Math.round(x.acc)+' m':''}</small><small>${today(x.t)?'Posée à '+h:'Posée le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' à '+h}${st.com?` · ${f3(brg(st.com,x))}, ${fdist(dist(st.com,x))} du comité`:''}</small></div><div class="lb"><button data-back="${x.id}" aria-label="Retourner à : ${x.name}">Y retourner</button><button data-up="${x.id}" aria-label="Bouée relevée : ${x.name}">Relevée</button></div></div>`}).join('');
 }
 $('laid').addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
@@ -924,7 +1008,7 @@ function renderCheck(){
   v=Math.abs(sq)<1?'Ligne perpendiculaire au vent : aucun côté favorisé.':sq>0?`Viseur favorisé de ${Math.abs(Math.round(sq))}° (la bouée est plus au vent que le comité).`:`Comité favorisé de ${Math.abs(Math.round(sq))}° (le comité est plus au vent que la bouée).`;
   v+=` Vent au ${f3(st.wind)}.`;
  }else v=Math.abs(err)<1?'Bouée dans l\'axe prévu.':`Bouée décalée de ${Math.abs(Math.round(err))}° ${err>0?'sur la droite':'sur la gauche'} de l'axe prévu.`;
- $('cverdict').textContent=v+` Précision GPS ± ${P.acc} m.`;
+ $('cverdict').textContent=v+` Précision GPS : bateau ${pm(st.com.acc)}, bouée ${pm(P.acc)}.`;
 }
 
 // ---------- saisies ----------
@@ -940,7 +1024,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  const d=t.dataset;
  if(d.p){showPage(d.p);return}
- if(d.w){st.wind=r360(st.wind+ +d.w);hold('winding','wind')}
+ if(d.w){st.wind=r360(st.wind+ +d.w);mark('cap');hold('winding','wind')}
  else if(d.b)st.bias+= +d.b;
  else if(d.o){st.off=s180(st.off+ +d.o);hold('angling','off')}
  else if(d.m)setMode(d.m);
@@ -948,7 +1032,7 @@ document.addEventListener('click',e=>{
  else if(d.c)st.dist=+d.c;
  else if(d.n)st.nb=Math.max(1,st.nb+ +d.n);
  else if(d.f)st.fac=Math.max(1,st.fac+ +d.f);
- else if(t.id==='luse'){const L=Math.round(st.nb*st.loa*st.fac);if(!(L>0))return;setMode('pin');setDist(L);render();showPage('gps');return}
+ else if(t.id==='luse'){const L=Math.round(st.nb*st.loa*st.fac);if(!(L>0))return;setMode('pin');setDist(L);mark('dist-pin')}
  else return;
  render();
 });
@@ -1077,7 +1161,7 @@ renderProc();
   }
   if(lastS===null||(lastS>0)!==(s>0))btns();
   lastS=s}
- function run(){clearInterval(timer);keep();lastS=null;tick();if(T)timer=setInterval(tick,100)}
+ function run(){clearInterval(timer);keep();lastS=null;tick();renderStep();if(T)timer=setInterval(tick,100)}
  $('cbtns').addEventListener('click',e=>{const k=e.target.closest('[data-ck]')?.dataset.ck;if(!k)return;
   if(k==='m-'||k==='m+'){M=Math.min(30,Math.max(5,M+(k==='m+'?1:-1)));try{LS.setItem('chronoM',M)}catch(e){};btns();tick();return}
   if(k==='go'){beep(.01,880);T=Date.now()+M*60000;wake()}
@@ -1143,15 +1227,13 @@ applyTheme();
 
 // ---------- pages ----------
 function showPage(p){
- const P={cap:'Étape 1 sur 4 · Cap',dist:'Étape 2 sur 4 · Distance',gps:'Étape 3 sur 4 · GPS',sig:'Étape 4 sur 4 · Signaux',set:'Réglages'},NX={cap:['dist','Distance'],dist:['gps','GPS'],gps:['sig','Signaux']};
- if(!P[p])p='cap';st.page=p;
+ const P={cap:'Cap',dist:'Distance',gps:'GPS',sig:'Signaux',set:'Réglages'};
+ if(!P[p])p='cap';if(p==='set'&&st.page!=='set')st.back=st.page;st.page=p;
  for(const k in P)$('p-'+k).hidden=k!==p;
  for(const x of document.querySelectorAll('[data-p]'))x.dataset.p===p?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current');
- $('ntitle').textContent=$('ltitle').textContent=P[p];document.body.dataset.page=p;$('nsum').hidden=p==='cap';
- const nx=NX[p],nb=$('next');nb.hidden=!nx;if(nx){nb.textContent=nx[1]+' ›';nb.dataset.go=nx[0];nb.setAttribute('aria-label','Étape suivante : '+nx[1])}
- window.scrollTo(0,0);onScroll();save();if(p==='cap')draw();
+ $('ltitle').textContent=P[p];document.body.dataset.page=p;$('nsum').hidden=p==='cap'||p==='set';
+ renderStep();window.scrollTo(0,0);onScroll();save();if(p==='cap')draw();
 }
-$('next').addEventListener('click',e=>showPage(e.currentTarget.dataset.go));
 showPage(st.page);
 function onScroll(){document.body.classList.toggle('scrolled',scrollY>2)}
 addEventListener('scroll',onScroll,{passive:true});onScroll();

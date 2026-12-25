@@ -174,9 +174,9 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
      <span class="k">Étape 2 · Distance</span>
      <h3>Calculer la longueur de ligne</h3>
      <ol>
-      <li>Touchez <q>Distance ›</q> en haut à droite, ou l'onglet 2.</li>
+      <li>Touchez <q>Étape suivante →</q> en bas : il pulse dès que le vent est enregistré.</li>
       <li>Choisissez le bateau <b>ILCA</b> et <b>20</b> inscrits : l'app calcule <b>126 m</b>.</li>
-      <li>Touchez <q>Utiliser pour la ligne de départ</q> : la distance est reprise et l'app passe à l'étape 3.</li>
+      <li>Touchez <q>Utiliser pour la ligne de départ</q> : <q>Distance enregistrée ✓</q> s'affiche. Touchez <q>Étape suivante →</q>.</li>
      </ol>
      <p class="tip">Le <b>biais</b>, plus bas, tourne la ligne de quelques degrés pour favoriser un côté. À 0°, la ligne est perpendiculaire au vent.</p>
      <button class="btn see" type="button">Voir dans l'app</button>
@@ -206,7 +206,8 @@ footer{padding:40px 0 calc(env(safe-area-inset-bottom) + 48px);border-top:.5px s
      <span class="k">Étape 4 · Signaux</span>
      <h3>Donner le départ</h3>
      <ol>
-      <li>Juste avant la procédure, touchez <q>Vérifier</q> sous <q>Le vent a-t-il tourné ?</q> et relevez le vent : l'app dit quel côté de la ligne est favorisé.</li>
+      <li>Bateau start mouillé, relevez le vent une dernière fois. Ici il est passé à <b>225°</b> : l'app demande de <b>descendre le bateau d'environ 11 m</b> en laissant filer du mouillage. La bouée ne bouge pas.</li>
+      <li>Une fois le bateau déplacé, touchez <q>Reprendre la position du bateau</q> : la ligne est revérifiée. <q>Ligne vérifiée ✓</q> ? Touchez <q>Passer au chrono →</q>.</li>
       <li>Choisissez le pavillon préparatoire : ici <b>I</b>.</li>
       <li>Touchez <q>Lancer le décompte</q> au moment d'envoyer l'avertissement. L'app annonce chaque pavillon et bipe avant chaque signal.</li>
       <li>Décalé de quelques secondes ? <q>Synchroniser</q> cale le chrono sur la minute en dessous.</li>
@@ -244,7 +245,7 @@ for(const sc of document.querySelectorAll('.screen')){const z=sc.querySelector('
 const fr=document.getElementById('tframe'),cap=document.getElementById('tcap');
 const D=()=>fr.contentDocument,q=s=>D().querySelector(s);
 const tap=s=>{const el=q(s);el&&el.click();return el};
-const page=p=>tap('.tabbar [data-p='+p+']');
+const page=p=>tap('.prog [data-p='+p+']');
 const mark=m=>tap('#modes [data-m='+m+']');
 function set(id,v,ev='input'){const el=D().getElementById(id);el.value=v;el.dispatchEvent(new Event(ev,{bubbles:true}));el.dispatchEvent(new Event('blur'))}
 function show(el){ // fait clignoter ce qu'il faut toucher
@@ -253,16 +254,16 @@ function show(el){ // fait clignoter ce qu'il faut toucher
  d.querySelectorAll('.tuto-hl').forEach(x=>x.classList.remove('tuto-hl'));
  const v=d.defaultView,r=el.getBoundingClientRect();v.scrollTo(0,Math.max(0,r.top+v.scrollY-v.innerHeight/2+r.height/2)); // sans faire défiler la page autour
  void el.offsetWidth;el.classList.add('tuto-hl');setTimeout(()=>el.classList.remove('tuto-hl'),3400)}
-function base(){mark('pin');set('dsel','0.6','change');set('wind',220);set('boat','ilca','change');set('nb',20)}
+function base(){mark('pin');set('dsel','0.6','change');set('wind',220);set('wind',220,'change');set('boat','ilca','change');set('nb',20)}
 function comite(){set('clat',"46° 31.126' N",'change');set('clon',"6° 27.736' E",'change')}
 const STEPS=[
  ()=>{page('cap');tap('#gear');return [q('#spd'),'Les réglages, ouverts par la roue dentée.']},
  ()=>{base();page('cap');return [q('#wind').closest('label'),'Étape 1 : vent 220°, cap 130° vers la bouée viseur.']},
  ()=>{base();page('dist');return [q('#luse'),'Étape 2 : 20 ILCA, ligne de 126 m.']},
- ()=>{base();tap('#luse');comite();return [q('#go'),'Étape 3 : le point de la bouée viseur.']},
+ ()=>{base();tap('#luse');comite();page('gps');return [q('#go'),'Étape 3 : le point de la bouée viseur.']},
  ()=>{base();tap('#luse');comite();mark('up');page('dist');const s=D().getElementById('dsel');s.value='0.8';s.dispatchEvent(new Event('change'));return [s.closest('label'),'Bouée au vent : 0,8 M, cap 220°.']},
- ()=>{base();page('sig');tap('#cpf [data-pf=I]');return [q('#cpf'),'Étape 4 : pavillon I choisi, chrono prêt.']},
- ()=>{base();tap('#luse');comite();page('gps');return [q('#here'),'Étape 3 : la liste « Bouées posées » apparaît ici dès qu\'une bouée est posée.']}];
+ ()=>{base();tap('#luse');comite();tap('#wplan');page('sig');tap('#cpf [data-pf=I]');set('wnow',225);return [q('#wact'),'Étape 4 : le vent a tourné de 5°, le bateau doit descendre.']},
+ ()=>{base();tap('#luse');comite();tap('#wplan');page('gps');return [q('#laid'),'Étape 3 : la liste des bouées posées.']}];
 const ready=()=>new Promise(r=>{try{if(D()&&D().getElementById('modes')&&fr.contentWindow.document.readyState==='complete')return r()}catch(e){}fr.addEventListener('load',()=>r(),{once:true});fr.loading='eager'});
 const wide=matchMedia('(min-width:860px)'),back=document.getElementById('tback');
 document.querySelector('.steps').addEventListener('click',async e=>{
