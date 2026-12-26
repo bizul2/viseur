@@ -74,6 +74,10 @@ body.winding .readcard{box-shadow:0 0 0 2px var(--wind)}
 main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 77px) calc(env(safe-area-inset-left) + 16px)}
 .page{display:grid;gap:16px;max-width:560px;margin:0 auto}
 #p-cap{gap:12px}
+#p-cap .grp{gap:4px}
+@media(max-height:800px){body.free #p-cap{gap:8px}}
+.windcard{position:relative}
+.wh{position:absolute;left:18px;top:14px;font:400 13px/1.3 -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);pointer-events:none}
 .grp{display:grid;gap:7px}
 .grp>h2{margin:0 0 0 18px;font:400 13px/1.3 -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
 .card{background:var(--card);border-radius:22px;padding:14px 16px;display:grid;gap:12px;box-shadow:0 1px 3px light-dark(#00000014,transparent)}
@@ -82,7 +86,7 @@ main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right)
 .card small{font-size:13px;line-height:1.35}
 .hint{text-align:center;color:var(--mute);font-size:14px;margin:0}
 html,body{touch-action:manipulation}
-#rose{display:block;width:clamp(150px,calc(100dvh - 604px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),320px);aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#rose{display:block;width:clamp(120px,calc(100dvh - 630px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),320px);aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 .windcard{gap:10px}
 h2{margin:0;font:700 21px/1.2 var(--round)}
 label,.lbl{font-size:15px;color:var(--mute)}
@@ -189,9 +193,9 @@ details.foot[open] summary::after{transform:rotate(90deg)}
 .row .qlink{font:500 13px/1.2 -apple-system,system-ui,sans-serif;color:var(--sea);background:none;min-height:0;padding:3px 0 0;border-radius:0;justify-content:flex-start}
 #biasx:not([open]){display:none}
 #offf .row{min-height:48px}
-body.free #rose{width:clamp(100px,calc(100dvh - 664px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),300px)}
+body.free #rose{width:clamp(92px,calc(100dvh - 690px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),300px)}
 #p-cap #offf{padding:0 0 0 16px}
-@media(max-height:740px){body.free #rose{width:clamp(94px,calc(100dvh - 570px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),210px)}#offf .row{min-height:40px}#offf .sub{display:none}#offf .pm button{min-height:32px}body.free #p-cap{gap:8px}body.free:not(.angling,.winding) #rsub{display:none}}
+@media(max-height:740px){body.free #rose{width:clamp(94px,calc(100dvh - 543px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),210px)}#offf .row{min-height:40px}#offf .sub{display:none}#offf .pm button{min-height:32px}body.free #p-cap{gap:8px}body:not(.compas) #rsub{display:none}body.free .readcard .stats{display:none}body.compas:not(.free) #rose{width:clamp(100px,calc(100dvh - 545px),230px)}}
 .row select{width:auto;max-width:62%;min-height:44px;padding:0 24px 0 0;background-color:transparent;background-position:right 0 center;color:var(--gray);text-align:right;text-align-last:right;font-size:17px}
 .row .units{width:200px;flex:none}
 .row .units button{min-height:32px;font-size:13px}
@@ -207,7 +211,7 @@ body.free #rose{width:clamp(100px,calc(100dvh - 664px - env(safe-area-inset-top)
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 
-@media(max-height:740px){main{padding-top:5px}#p-cap{gap:8px}#p-cap .seg4 button{min-height:32px}#rcap{font-size:48px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#p-cap .wbox span{top:4px;font-size:9px}#p-cap #wind{padding:13px 0 1px;font-size:23px;line-height:1.1}#aimwind{min-height:40px}#rose{width:clamp(125px,calc(100dvh - 524px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
+@media(max-height:740px){main{padding-top:5px}#p-cap{gap:8px}#p-cap .seg4 button{min-height:32px}#rcap{font-size:48px}#p-cap .stats div{padding:4px 4px 0}#p-cap .stats b{font-size:19px}#p-cap .card{padding:10px 14px}#p-cap .step button,#wind{min-height:42px;padding-block:4px}#p-cap .wbox span{top:4px;font-size:9px}#p-cap #wind{padding:13px 0 1px;font-size:23px;line-height:1.1}#aimwind{min-height:40px}#rose{width:clamp(110px,calc(100dvh - 529px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),230px)}}
 
 /* ---- mise en page serrée : chaque étape tient sur un écran ---- */
 #p-dist,#p-gps,#p-sig{gap:12px}
@@ -379,7 +383,7 @@ body:has(#rotate){overflow:hidden}}
 <div class="lt"><h1 id="ltitle">Viseur</h1><div id="lsum"></div></div>
 <!-- ===== Page CAP ===== -->
 <div class="page" id="p-cap">
-<div class="seg4" id="modes" role="group" aria-label="Marque à poser"></div>
+<section class="grp"><h2>Bouée à poser</h2><div class="seg4" id="modes" role="group" aria-label="Bouée à poser"></div></section>
 <div class="card list" id="offf" hidden><div class="row"><span>Angle<small class="sub">+ = à droite face au vent</small></span><span class="ist"><input id="off" type="number" inputmode="numeric" value="90" min="-180" max="180" aria-label="Angle de la marque par rapport au vent, en degrés"><span class="u">°</span><span class="pm"><button data-o="-5" aria-label="Moins 5 degrés">−</button><button data-o="5" aria-label="Plus 5 degrés">+</button></span></span></div></div>
 <section class="card readcard">
 <div class="read">
@@ -395,6 +399,7 @@ body:has(#rotate){overflow:hidden}}
 </section>
 
 <section class="card windcard">
+<h2 class="wh">Direction<br>du vent</h2>
 <svg id="rose" aria-label="Rose des vents : faites-la tourner du doigt pour régler la direction du vent"></svg>
 <div class="field">
 <div class="step">
@@ -746,6 +751,7 @@ function render(){
  $('rlbl').textContent='Cap à suivre · '+m.lbl.toLowerCase();
  $('rcap').textContent=f3(b);
  $('wtag').textContent=f3(st.wind);$('sdist').textContent=fmt(st.dist,2)+' '+ulab();$('sret').textContent=f3(b+180);
+ document.body.classList.toggle('compas',!!st.decl);
  $('rsub').textContent=card(b)+(st.decl?' · compas '+f3(b-st.decl):'');
  // pendant qu'on tourne la rose, le grand chiffre montre le vent qu'on règle
  if(document.body.classList.contains('angling')){const o=st.off;$('rlbl').textContent='Réglage de l\'angle';$('rcap').textContent=(o>0?'+':o<0?'−':'')+Math.abs(o)+'°';$('rsub').textContent=(o===0?'face au vent':o>0?'à droite face au vent':'à gauche face au vent')+' · cap bouée '+f3(b)}
