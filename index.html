@@ -252,6 +252,8 @@ body.nobar main{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
 .prog button[aria-current=page]{color:var(--ink);font-weight:700}
 .prog button[aria-current=page]::after{content:"";position:absolute;inset:auto 4px 0;height:3px;border-radius:3px 3px 0 0;background:var(--sea)}
 @media(max-width:350px){.prog button{font-size:13px;gap:3px}.prog i{font-size:13px}}
+#other{display:grid;gap:8px;margin-top:12px}#other[hidden]{display:none}.orl{text-align:center;font-size:15px;color:var(--mute)}
+#shx{margin-top:10px}#shx summary{min-height:32px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--sea);cursor:pointer;list-style:none}#shx summary::-webkit-details-marker{display:none}#shx.solo summary{display:none}#shx.solo{margin-top:0}
 /* consigne du moment */
 .now{color:var(--ink);font:700 22px/1.15 -apple-system,system-ui,sans-serif;letter-spacing:-.01em}
 .now b{display:none}
@@ -260,6 +262,7 @@ body[data-page=cap] .now b{display:block;margin-top:2px;font:500 14px/1.2 -apple
 .now.todo{color:light-dark(#8f2f06,#ff9a63)}
 @media(max-height:740px){.nowrap{padding-top:6px}.now{font-size:20px}}
 @media(max-width:350px){.now{font-size:18px}}
+@media(max-height:740px){#other{gap:5px;margin-top:6px}#other button{min-height:42px}#go{min-height:46px!important}#shx{margin-top:2px}#p-gps .card:not(.list){padding-block:10px}}
 /* gros bouton du bas */
 .nextbar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:7px calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 7px) calc(env(safe-area-inset-left) + 16px);background:var(--bar);border-top:.5px solid var(--soft)}
 #next{display:flex;width:100%;max-width:560px;margin:0 auto;min-height:54px;font-size:20px;font-weight:600;background:var(--fill)}
@@ -453,32 +456,40 @@ body:has(#rotate){overflow:hidden}}
 <!-- ===== Page GPS ===== -->
 <div class="page" id="p-gps" hidden>
 <section class="grp">
-<h2>Bateau comité</h2>
+<h2>Point comité</h2>
 <div class="card">
-<button class="pri" id="here">Prendre ma position GPS</button>
+<button class="hot" id="ret" hidden>Guider vers le point comité</button>
+<button class="pri" id="here">Enregistrer le point comité</button>
 <div class="msg" id="gpsmsg" hidden></div>
 <div class="ll2">
 <input class="txt" id="clat" aria-label="Latitude" placeholder="46° 31.126' N" autocomplete="off" autocapitalize="characters">
 <input class="txt" id="clon" aria-label="Longitude" placeholder="6° 27.736' E" autocomplete="off" autocapitalize="characters">
 </div>
 <small id="gpsacc" hidden></small>
-<small id="gpshint">Ou à taper, comme dans Navionics : 46° 31.126' N, ou en décimal (46.5188).</small>
+<small id="gpshint">À faire sur place, avant de partir poser la bouée : l'app vous y ramènera ensuite. Ou à taper, comme dans Navionics : 46° 31.126' N.</small>
 </div>
 </section>
 
 <section class="grp" id="buoy">
 <h2><span id="btitle">Bouée</span></h2>
 <div class="card">
-<div id="bnone" class="msg">Prenez d'abord la position du comité.</div>
+<div id="bnone" class="msg">Enregistrez d'abord le point comité.</div>
 <div id="bres" class="coord" hidden><span id="bcoord"></span><small id="bdec"></small></div>
 <div id="bbtns" hidden>
 <button class="hot" id="go" style="width:100%">Guider vers la bouée</button>
+<div id="other" hidden>
+<span class="orl">ou un autre bateau la pose</span>
+<button class="pri" id="osend">Lui envoyer le cap et la distance</button>
+<button id="olaid">Il l'a posée</button>
+</div>
+<details id="shx" open><summary>Ouvrir le point dans une autre app</summary>
 <div class="share" id="share">
 <button id="copy" aria-label="Copier les coordonnées">Copier</button>
 <button id="gpx" aria-label="Envoyer un fichier GPX (Navionics…)">Navionics</button>
 <a class="btn" id="amap" href="#" aria-label="Ouvrir dans Plans">Plans</a>
 <a class="btn" id="gmap" href="#" aria-label="Ouvrir dans Google Maps">Google</a>
 </div>
+</details>
 </div>
 <div class="msg" id="bmsg" hidden></div>
 </div>
@@ -635,7 +646,7 @@ body:has(#rotate){overflow:hidden}}
 <div id="gdist">—</div>
 <div id="gmode"></div>
 <div class="kv">
-<div><span>Cap vers la bouée</span><b id="gbrg">—</b></div>
+<div><span>Cap à suivre</span><b id="gbrg">—</b></div>
 <div><span>Route · vitesse GPS</span><b id="gcog">—</b></div>
 <div><span>Depuis le comité</span><b id="gfrom">—</b></div>
 <div><span>Précision GPS</span><b id="gacc">—</b></div>
@@ -790,7 +801,7 @@ function render(){
   $('amap').href=`https://maps.apple.com/?ll=${T.lat.toFixed(6)},${T.lon.toFixed(6)}&q=${encodeURIComponent(m.lbl)}`;
   $('gmap').href=`https://www.google.com/maps/search/?api=1&query=${T.lat.toFixed(6)},${T.lon.toFixed(6)}`;
  }
- $('gpsacc').hidden=!st.com;$('gpshint').hidden=!!st.com;{const d=DONE.gps();document.body.classList.toggle('gpsok',d);$('share').hidden=d;$('go').classList.toggle('hot',!d);$('go').textContent=d?'Guider à nouveau vers le point':'Guider vers la bouée';if(d)$('bres').hidden=true}if(st.com)$('gpsacc').textContent=`${st.com.t&&today(st.com.t)?'Position prise à '+hm(st.com.t):'Position ancienne, à reprendre'} · précision GPS ${pm(st.com.acc)}`;
+ $('gpsacc').hidden=!st.com;$('gpshint').hidden=!!st.com;{const d=laidOk(),r=d&&!!st.com&&!returned();document.body.classList.toggle('gpsok',d&&!!st.com);$('ret').hidden=!r;$('here').hidden=r;$('buoy').hidden=d&&!!st.com&&st.mode!=='free';{const pin=st.mode==='pin',x=$('shx');$('other').hidden=pin;if(x.dataset.m!==st.mode){x.dataset.m=st.mode;x.open=pin;x.classList.toggle('solo',pin)}}$('olaid').textContent=st.mode==='down'?'Il les a posées':'Il l\'a posée';$('share').hidden=d;$('go').classList.toggle('hot',!d);$('go').textContent=d?'Guider à nouveau vers le point':st.mode==='pin'?'Guider vers la bouée':'Y aller avec le bateau comité';if(d)$('bres').hidden=true}if(st.com)$('gpsacc').textContent=`${st.com.t&&today(st.com.t)?'Enregistré à '+hm(st.com.t):'Point ancien, à reprendre'} · précision GPS ${pm(st.com.acc)}`;
  renderLaid();renderCheck();renderWind();draw();guideUpdate();save();
 }
 
@@ -864,11 +875,17 @@ function takePos(id,then){
  if(!navigator.geolocation)return msg(id,'Ce navigateur ne donne pas accès au GPS.',true);
  msg(id,'Recherche de la position…');
  navigator.geolocation.getCurrentPosition(p=>{
-  st.com={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};
+  st.com={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};st.ret=Date.now(); // le bateau comité est sur place
   $('clat').value='';$('clon').value='';msg(id,'');then&&then();render();
  },e=>msg(id,geoErr(e),true),{enableHighAccuracy:true,timeout:20000,maximumAge:0});
 }
-$('here').addEventListener('click',()=>takePos('gpsmsg'));
+$('here').addEventListener('click',()=>{
+ if(isDay(st.com?.t)&&!confirm('Remplacer le point comité par votre position actuelle ?'))return;
+ takePos('gpsmsg')});
+// un seul bateau : il pose la bouée puis revient à son point ; « returned » = revenu depuis la dernière bouée posée
+const laidOk=()=>laidNow()>=(st.mode==='down'?2:1)||st.laid.some(x=>x.mode===st.mode&&x.other&&today(x.t));
+const returned=()=>{const l=st.laid.filter(x=>today(x.t)&&!x.other);return !l.length||(st.ret||0)>=Math.max(...l.map(x=>x.t))};
+$('ret').addEventListener('click',()=>openGuide({com:true,name:'Point comité',lat:st.com.lat,lon:st.com.lon}));
 function manual(){
  // champs inchangés : on garde la position GPS exacte et sa précision
  if(st.com&&$('clat').value===dm(st.com.lat,true)&&$('clon').value===dm(st.com.lon,false))return;
@@ -876,6 +893,17 @@ function manual(){
  if(la!==null&&lo!==null){st.com={lat:la,lon:lo,acc:null,t:Date.now()};msg('gpsmsg','');render()}
 }
 for(const id of ['clat','clon']){$(id).addEventListener('change',manual);$(id).addEventListener('blur',manual)}
+
+// ---------- un autre bateau pose la bouée : on lui envoie le cap et la distance ----------
+$('osend').addEventListener('click',async()=>{const T=target(),m=MODES.find(x=>x.k===st.mode),M=meters();if(!T)return;
+ const b=bearing(),d=st.unit==='nm'?`${fmt(M/NM,2)} mille${M/NM>=2?'s':''} (${fmt(M,0)} m)`:`${fmt(M,0)} m`;
+ const txt=`${m.lbl}\nDepuis le bateau comité : cap ${f3(b)}${st.decl?` (compas ${f3(b-st.decl)})`:''}, distance ${d}\nPosition : ${dm(T.lat,true)} ${dm(T.lon,false)}\nhttps://www.google.com/maps/search/?api=1&query=${T.lat.toFixed(6)},${T.lon.toFixed(6)}`;
+ if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(txt);msg('bmsg','Copié : collez-le dans un message.')}catch(e){msg('bmsg',txt)}
+});
+$('olaid').addEventListener('click',()=>{const T=target();if(!T)return;const n=laidNow();
+ if(st.mode!=='free')st.laid=st.laid.filter(x=>x.mode!==st.mode);
+ st.laid.push({id:Date.now(),mode:st.mode,name:st.mode==='up'?'Bouée au vent':st.mode==='down'?'Porte':'Bouée libre '+(n+1),...T,t:Date.now(),other:true});msg('bmsg','');render();window.scrollTo(0,0)});
 
 // ---------- copier / GPX ----------
 $('copy').addEventListener('click',async()=>{
@@ -937,7 +965,7 @@ const pinLaid=()=>st.laid.filter(x=>x.mode==='pin'&&today(x.t)).sort((a,b)=>b.t-
 function lineCheck(com,pin,wind,bias){
  const L=dist(com,pin),gap=s180(brg(com,pin)-(wind-90+bias));
  return {L,gap,X:L*Math.abs(Math.sin(gap*rad)),acc:Math.max(com.acc||0,pin.acc||0)}}
-function lineState(){const pin=pinLaid();if(!st.com||!pin||wnow===null)return null;
+function lineState(){const pin=pinLaid();if(!st.com||!pin||wnow===null||!returned())return null;
  const c=lineCheck(st.com,pin,wnow,st.bias);
  return {...c,k:Math.abs(c.gap)>45?'far':c.X<Math.max(c.acc,.5)?'ok':c.gap>0?'up':'down'}}
 function renderWind(){
@@ -961,7 +989,8 @@ function renderWind(){
   lines.push(`Précision GPS : bateau ${pm(st.com.acc)}, bouée ${pm(pin.acc)}.`);
   const up=st.laid.filter(x=>x.mode==='up'&&today(x.t))[0];
   if(up){const o=Math.round(s180(brg(st.com,up)-wnow));lines.push(o===0?'Bouée au vent dans l\'axe du vent.':`Bouée au vent : ${Math.abs(o)}° à ${o>0?'droite':'gauche'} de l'axe du vent.`)}
- }else if(!st.com||!pin)lines.push(st.com?'Pour contrôler la ligne, il faut la position de la bouée viseur.':'Pour contrôler la ligne, il faut la position du bateau et de la bouée viseur (étape 3).');
+ }else if(st.com&&pin&&!returned())lines.push('Revenez d\'abord au point comité (étape 3) : la ligne se vérifie avec le bateau en place.');
+ else if(!st.com||!pin)lines.push(st.com?'Pour contrôler la ligne, il faut la position de la bouée viseur.':'Pour contrôler la ligne, il faut la position du bateau et de la bouée viseur (étape 3).');
  box.textContent=lines.join(' ');box.hidden=!lines.length;
  renderStep();
 }
@@ -972,17 +1001,19 @@ $('wchk').addEventListener('click',e=>{const d=e.target.closest('[data-wn]')?.da
 // après le déplacement : nouvelle position, et la ligne est revérifiée aussitôt avec le dernier vent relevé
 $('wpos').addEventListener('click',()=>takePos('wgps',()=>{if(lineState()&&lineState().k!=='far')st.wind=wnow;msg('wgps',`Position reprise à ${hm(Date.now())}, ligne revérifiée.`)}));
 $('wgo').addEventListener('click',()=>{setMode('pin');render();showPage('gps')});
-$('wplan').addEventListener('click',()=>{ // bouée posée par un autre bateau, aux coordonnées envoyées
- const d=st.mode==='pin'?meters():(st.dists&&st.dists.pin)||DDEF.pin;
+// bouée posée au point prévu, sans avoir touché « Bouée posée ici »
+function layPlan(back){const d=st.mode==='pin'?meters():(st.dists&&st.dists.pin)||DDEF.pin,t=Date.now();
  st.laid=st.laid.filter(x=>x.mode!=='pin');
- st.laid.push({id:Date.now(),mode:'pin',name:'Bouée viseur',...dest(st.com,st.wind-90+st.bias,d),acc:st.com.acc,t:Date.now()});render()});
+ st.laid.push({id:t,mode:'pin',name:'Bouée viseur',...dest(st.com,st.wind-90+st.bias,d),acc:st.com.acc,t});st.ret=back?t:0;render()}
+$('wplan').addEventListener('click',()=>layPlan(true));
+if(DEMO)window.demoPosee=()=>layPlan(false); // tutoriel : bouée posée, bateau pas encore revenu
 
 // ---------- étapes : consigne, confirmation, bouton du bas ----------
 const mark=k=>{st.done={...st.done,[k]:Date.now()}};
 const isDay=t=>!!t&&today(t);
 const laidNow=()=>st.laid.filter(x=>x.mode===st.mode&&today(x.t)).length;
 const DONE={cap:()=>isDay(st.done?.cap),dist:()=>isDay(st.done?.['dist-'+st.mode]),
- gps:()=>isDay(st.com?.t)&&laidNow()>=(st.mode==='down'?2:1),sig:()=>chronoOn()};
+ gps:()=>isDay(st.com?.t)&&laidOk()&&returned(),sig:()=>chronoOn()};
 const PAGES=['cap','dist','gps','sig'];
 function renderStep(){
  const p=st.page||'cap',set=p==='set',ok=!set&&DONE[p]();
@@ -992,11 +1023,12 @@ function renderStep(){
  if(p==='cap'){t=ok?'Vent enregistré ✓':'Relever le vent';v=ok?'À refaire si le vent tourne':'Visez, ou tournez la rose'}
  else if(p==='dist'){t=ok?(st.mode==='pin'?'Longueur':'Distance')+' enregistrée ✓':st.mode==='pin'?'Longueur de la ligne':'Choisir la distance de la bouée';v=ok?(meters()<1000?fmt(meters(),0)+' m':fmt(st.dist,2)+' '+ulab()):''}
  else if(p==='gps'){const n=laidNow();
-  t=ok?(st.mode==='down'?'Porte posée ✓':'Bouée posée ✓'):!isDay(st.com?.t)?'Prendre la position du bateau':{pin:'Poser la bouée viseur',up:'Poser la bouée au vent',down:n?'Poser la 2e bouée de la porte':'Poser la 1re bouée de la porte',free:'Poser la bouée'}[st.mode]}
+  t=ok?st.laid.some(x=>x.mode===st.mode&&today(x.t)&&x.other)?(st.mode==='down'?'Porte posée ✓':'Bouée posée ✓'):'Bateau en place ✓':!isDay(st.com?.t)?'Enregistrer le point comité':laidOk()?'Revenir au point comité':{pin:'Poser la bouée viseur',up:'Poser la bouée au vent',down:n?'Poser la 2e bouée de la porte':'Poser la 1re bouée de la porte',free:'Poser la bouée'}[st.mode]}
  else if(p==='sig'){const c=lineState(),ck=sigv==='chrono';label=ok?'Retour au chrono →':'Passer au chrono →';show=!ck;ready=c?.k==='ok';cls='';
   $('p-sig').dataset.v=sigv;$('wmint').textContent=c?.k==='ok'?`Vent ${f3(wnow)}, ligne vérifiée ✓`:c?`Vent ${f3(wnow)}, bateau à déplacer`:'Pas encore vérifiés';
   if(ck){t=ok?'Chrono lancé ✓':'Lancer le décompte';cls=ok?'ok':''}
-  else if(!c)t=wnow!==null?(st.com?'Indiquer la position de la bouée':'Prendre la position du bateau (étape 3)'):'Vérifier le vent';
+  else if(st.com&&pinLaid()&&!returned())t='Revenir au point comité';
+  else if(!c)t=wnow!==null?(st.com?'Indiquer la position de la bouée':'Point comité à enregistrer'):'Vérifier le vent';
   else if(ready){t='Ligne vérifiée ✓';cls='ok'}
   else{t=c.k==='far'?'Vérifier le vent et la position':c.k==='up'?'Monter le bateau':'Descendre le bateau';cls='todo'}}
  else{label='← Retour à l\'étape '+(PAGES.indexOf(st.back||'cap')+1)}
@@ -1006,7 +1038,7 @@ function renderStep(){
  // mesure déjà prise : le bouton reste là pour la refaire, mais il s'efface derrière « Étape suivante »
  const redo=(id,d,a,b)=>{$(id).textContent=d?b:a;$(id).classList.toggle('pri',!d)};
  redo('aimwind',DONE.cap(),'Viser le vent avec le téléphone','Viser à nouveau le vent');
- redo('here',isDay(st.com?.t),'Prendre ma position GPS','Reprendre ma position GPS');
+ redo('here',isDay(st.com?.t),'Enregistrer le point comité','Remplacer par ma position');
  $('luse').classList.toggle('pri',!DONE.dist());$('luse').textContent=DONE.dist()?'Validée ✓':'Valider';
 }
 $('wback').addEventListener('click',()=>{sigv='wind';renderStep();window.scrollTo(0,0)});
@@ -1025,8 +1057,8 @@ document.addEventListener('visibilitychange',()=>{if((watch!==null||chronoOn())&
 async function openGuide(g){
  if(!navigator.geolocation)return msg('bmsg','Ce navigateur ne donne pas accès au GPS.',true);
  await startCompass();
- goal=g;$('gtitle').textContent=g?'Retour : '+g.name:MODES.find(x=>x.k===st.mode).lbl;
- $('posed').textContent=g?'Nouvelle position ici':'Bouée posée ici';
+ goal=g;$('gtitle').textContent=g?.com?'Retour au point comité':g?'Retour : '+g.name:MODES.find(x=>x.k===st.mode).lbl;
+ $('posed').textContent=g?.com?'Bateau en place ici':g?'Nouvelle position ici':'Bouée posée ici';
  $('guide').hidden=false;document.body.style.overflow='hidden';
  $('gdist').textContent='…';$('gdist').classList.remove('arrived');$('gmode').textContent='Recherche GPS…';
  if(watch===null)watch=navigator.geolocation.watchPosition(p=>{fix=p;guideUpdate()},e=>{$('gmode').textContent=geoErr(e)},{enableHighAccuracy:true,maximumAge:1000,timeout:30000});
@@ -1048,7 +1080,7 @@ function guideUpdate(){
  $('arrowg').style.transform=`rotate(${s180(rot)}deg)`;
  $('gdist').textContent=here?'Sur zone':fdist(d);
  $('gdist').classList.toggle('arrived',here);
- $('gmode').textContent=here?(goal?'Vous êtes à la bouée.':'Vous êtes au point de la bouée : mouillez.'):mode;
+ $('gmode').textContent=here?(goal?.com?'Vous êtes au point comité.':goal?'Vous êtes à la bouée.':'Vous êtes au point de la bouée : mouillez.'):mode;
  $('gbrg').textContent=f3(b)+(st.decl?` · ${f3(b-st.decl)} C`:'');
  $('gcog').textContent=(cog!==null?f3(cog):'—')+' · '+(spdKn!==null?fmt(spdKn,1)+' nds':'—');
  $('gfrom').textContent=st.com?f3(brg(st.com,me))+' · '+fdist(dist(st.com,me)):'—';
@@ -1057,9 +1089,14 @@ function guideUpdate(){
 $('posed').addEventListener('click',()=>{
  if(!fix)return;
  const c=fix.coords,P={lat:c.latitude,lon:c.longitude,acc:Math.round(c.accuracy),t:Date.now()};
+ if(goal?.com){ // retour du bateau comité : sa vraie position sert ensuite à vérifier la ligne
+  const d=dist(P,goal);
+  if(d>Math.max(30,2*P.acc)&&!confirm(`Vous êtes à ${fdist(d)} du point comité. Placer le bateau ici quand même ?`))return;
+  st.com=P;st.ret=P.t;stopGuide();render();msg('gpsmsg',`Bateau en place, à ${fdist(d)} du point enregistré.`);return window.scrollTo(0,0);
+ }
  if(goal){ // bouée déplacée
   if(!confirm(`Enregistrer la nouvelle position de « ${goal.name} » ? L'ancienne sera effacée.`))return;
-  Object.assign(goal,P);
+  Object.assign(goal,P);delete goal.other;
  }else{
   const same=st.laid.filter(x=>x.mode===st.mode);let old=null,name;
   if(st.mode==='pin'||st.mode==='up'){old=same[0];name=st.mode==='pin'?'Bouée viseur':'Bouée au vent'}
@@ -1069,7 +1106,7 @@ $('posed').addEventListener('click',()=>{
   if(old){if(!confirm(`« ${old.name} » est déjà posée. Remplacer sa position ?`))return;Object.assign(old,P)}
   else st.laid.push({id:Date.now(),mode:st.mode,name,...P});
  }
- stopGuide();render();$('laidsec').scrollIntoView({behavior:'smooth'});
+ msg('gpsmsg','');stopGuide();render();window.scrollTo(0,0); // la suite est en haut : revenir au point comité
 });
 
 // ---------- bouées posées ----------
@@ -1077,7 +1114,7 @@ const today=t=>new Date(t).toDateString()===new Date().toDateString();
 function renderLaid(){
  $('laidsec').hidden=!st.laid.length;
  $('laid').innerHTML=st.laid.map(x=>{const d=new Date(x.t),h=hm(x.t);
-  return `<div class="laid"><div><b>${x.name}</b><small>${st.com?`${f3(brg(st.com,x))} à ${fdist(dist(st.com,x))} · `:''}${today(x.t)?h:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</small></div><div class="lb"><button data-back="${x.id}" aria-label="Retourner à : ${x.name}">Y aller</button><button data-up="${x.id}" aria-label="Bouée relevée : ${x.name}">Relevée</button></div><small class="lc">${dm(x.lat,true)} · ${dm(x.lon,false)}${x.acc>0?' · ± '+Math.round(x.acc)+' m':''}</small></div>`}).join('');
+  return `<div class="laid"><div><b>${x.name}</b><small>${st.com?`${f3(brg(st.com,x))} à ${fdist(dist(st.com,x))} · `:''}${today(x.t)?h:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</small></div><div class="lb"><button data-back="${x.id}" aria-label="Retourner à : ${x.name}">Y aller</button><button data-up="${x.id}" aria-label="Bouée relevée : ${x.name}">Relevée</button></div><small class="lc">${dm(x.lat,true)} · ${dm(x.lon,false)}${x.other?' · point prévu':x.acc>0?' · ± '+Math.round(x.acc)+' m':''}</small></div>`}).join('');
 }
 $('laid').addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
@@ -1089,7 +1126,7 @@ $('laid').addEventListener('click',e=>{
 // ---------- vérification ----------
 function renderCheck(){
  // dernière bouée posée aujourd'hui pour la marque choisie page Cap
- const P=st.laid.filter(x=>x.mode===st.mode&&today(x.t)).sort((a,b)=>b.t-a.t)[0];$('check').hidden=!(P&&st.com);if($('check').hidden)return;
+ const P=st.laid.filter(x=>x.mode===st.mode&&today(x.t)).sort((a,b)=>b.t-a.t)[0];$('check').hidden=!(P&&st.com)||!!P.other;if($('check').hidden)return;
  const T=target(),d=dist(st.com,P),b=brg(st.com,P),ideal=bearing(),err=s180(b-ideal),miss=T?dist(P,T):0;
  const rows=[['Longueur',fdist(d)],['Écart au point',fdist(miss)],['Cap (prévu)',`${f3(b)} (${f3(ideal)})`]];
  $('ctab').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
@@ -1305,7 +1342,7 @@ $('fcourse').innerHTML=LIST([
 // ---------- remise à zéro ----------
 function reset(keepLaid){
  chronoStop();
- Object.assign(st,{wind:220,mode:'pin',off:90,bias:0,com:null,done:{},dists:{},windT:null,wlast:220,back:'cap'});
+ Object.assign(st,{wind:220,mode:'pin',off:90,bias:0,com:null,ret:0,done:{},dists:{},windT:null,wlast:220,back:'cap'});
  if(!keepLaid)st.laid=[];
  st.lby='calc';st.lman=undefined;setDist(DDEF.pin);wnow=null;sigv='wind';
  for(const k of ['clat','clon'])$(k).value='';
