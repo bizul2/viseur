@@ -75,6 +75,7 @@ main{max-width:1000px;margin:0 auto;padding:10px calc(env(safe-area-inset-right)
 .page{display:grid;gap:16px;max-width:560px;margin:0 auto}
 #p-cap{gap:12px}
 #p-cap .grp{gap:4px}
+#rmini{display:none;margin-top:2px;color:var(--mute);font-size:15px;line-height:1.2}#rmini b{color:var(--ink);font:600 16px/1.2 var(--round);font-variant-numeric:tabular-nums}
 @media(max-height:800px){body.free #p-cap{gap:8px}}
 .windcard{position:relative}
 .wh{position:absolute;left:18px;top:14px;font:400 13px/1.3 -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);pointer-events:none}
@@ -195,7 +196,7 @@ details.foot[open] summary::after{transform:rotate(90deg)}
 #offf .row{min-height:48px}
 body.free #rose{width:clamp(92px,calc(100dvh - 690px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),300px)}
 #p-cap #offf{padding:0 0 0 16px}
-@media(max-height:740px){body.free #rose{width:clamp(94px,calc(100dvh - 543px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),210px)}#offf .row{min-height:40px}#offf .sub{display:none}#offf .pm button{min-height:32px}body.free #p-cap{gap:8px}body:not(.compas) #rsub{display:none}body.free .readcard .stats{display:none}body.compas:not(.free) #rose{width:clamp(100px,calc(100dvh - 545px),230px)}}
+@media(max-height:740px){body.free #rose{width:clamp(94px,calc(100dvh - 543px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),210px)}#offf .row{min-height:40px}#offf .sub{display:none}#offf .pm button{min-height:32px}body.free #p-cap{gap:8px}body:not(.compas) #rsub{display:none}body.free .readcard .stats{display:none}body.free #rmini{display:block}body.compas.free #rose{width:92px}body.compas:not(.free) #rose{width:clamp(100px,calc(100dvh - 545px),230px)}}
 .row select{width:auto;max-width:62%;min-height:44px;padding:0 24px 0 0;background-color:transparent;background-position:right 0 center;color:var(--gray);text-align:right;text-align-last:right;font-size:17px}
 .row .units{width:200px;flex:none}
 .row .units button{min-height:32px;font-size:13px}
@@ -390,6 +391,7 @@ body:has(#rotate){overflow:hidden}}
 <div class="lab" id="rlbl">Cap à suivre</div>
 <div id="rcap">—</div>
 <div id="rsub"></div>
+<div id="rmini"></div>
 </div>
 <div class="stats">
 <div><span>Vent</span><b id="wtag"></b></div>
@@ -750,7 +752,7 @@ function render(){
  const b=bearing(),m=MODES.find(x=>x.k===st.mode),u=U(),M=meters();
  $('rlbl').textContent='Cap à suivre · '+m.lbl.toLowerCase();
  $('rcap').textContent=f3(b);
- $('wtag').textContent=f3(st.wind);$('sdist').textContent=fmt(st.dist,2)+' '+ulab();$('sret').textContent=f3(b+180);
+ $('wtag').textContent=f3(st.wind);$('sdist').textContent=fmt(st.dist,2)+' '+ulab();$('sret').textContent=f3(b+180);$('rmini').innerHTML=`Distance <b>${fmt(st.dist,2)} ${ulab()}</b> · Retour <b>${f3(b+180)}</b>`;
  document.body.classList.toggle('compas',!!st.decl);
  $('rsub').textContent=card(b)+(st.decl?' · compas '+f3(b-st.decl):'');
  // pendant qu'on tourne la rose, le grand chiffre montre le vent qu'on règle
