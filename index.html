@@ -407,7 +407,7 @@ body:has(#rotate){overflow:hidden}}
 <section class="grp">
 <h2 id="dtitle">Distance de la bouée</h2>
 <div class="card list">
-<div class="row"><span>Unité</span><div class="units" id="units"></div></div>
+<div class="row" id="urow"><span>Unité</span><div class="units" id="units"></div></div>
 <label class="row" for="dsel"><span>Distance<span class="sub">depuis le bateau comité</span></span><select id="dsel"></select></label>
 <label class="row" for="dist" id="drow" hidden><span>Autre distance</span><span class="rv"><input id="dist" type="text" inputmode="decimal" autocomplete="off" value="0.6"><span id="dunit"></span></span></label>
 </div>
@@ -664,7 +664,10 @@ const f3=a=>String(r360(a)).padStart(3,'0')+'°';
 const fmt=(v,d)=>v.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:0});
 const card=a=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'][Math.round(n360(a)/22.5)%16];
 const fdist=m=>m<1000?fmt(m,0)+' m':fmt(m/NM,2)+' M';
-const ulab=()=>st.unit==='nm'?'M':st.unit;
+// la ligne de départ se règle toujours en mètres ; l'unité choisie sert aux autres bouées
+const LINE={n:'Mètres',f:1,chips:[50,75,100,125,150,200,250,300,400,500]};
+const uk=()=>st.mode==='pin'?'m':st.unit,U=()=>st.mode==='pin'?LINE:UNITS[st.unit];
+const ulab=()=>uk()==='nm'?'M':uk();
 
 // ---------- géodésie ----------
 function dest(p,brg,d){const f1=p.lat*rad,l1=p.lon*rad,t=brg*rad,dr=d/RE;
@@ -701,17 +704,23 @@ $('wind').addEventListener('change',()=>{if($('wind').value!==''){mark('cap');re
 $('dsel').addEventListener('change',()=>{const v=$('dsel').value;if(v==='x'){dcustom=true;render();$('dist').focus();$('dist').select()}else{dcustom=false;st.dist=+v;mark('dist-'+st.mode);render()}});
 const offset=()=>{const m=MODES.find(x=>x.k===st.mode);return (m.off===null?st.off:m.off)+(st.mode==='pin'?st.bias:0)};
 const bearing=()=>n360(Math.round(st.wind+offset()));
-const meters=()=>st.dist*UNITS[st.unit].f;
+const meters=()=>st.dist*U().f;
 // chaque marque garde sa distance (en mètres) ; valeurs de départ tant qu'on n'a rien réglé
-const DDEF={pin:0.6*NM,up:NM,down:0.3*NM,free:NM};
-const DNAME={pin:'Distance de la bouée viseur',up:'Distance de la bouée au vent',down:'Distance de la porte',free:'Distance de la bouée (angle libre)'};
-function setDist(m){st.dist=+(m/UNITS[st.unit].f).toFixed(st.unit==='m'?0:3);dcustom=false}
+const DDEF={get pin(){return Math.round(st.nb*st.loa*st.fac)||150}, // ligne : la longueur calculée pour la flotte
+ up:NM,down:0.3*NM,free:NM};
+const DNAME={pin:'Longueur de la ligne',up:'Distance de la bouée au vent',down:'Distance de la porte',free:'Distance de la bouée (angle libre)'};
+function setDist(m){st.dist=+(m/U().f).toFixed(uk()==='m'?0:3);dcustom=false}
 function setMode(k){if(k===st.mode)return;
  st.dists={...st.dists,[st.mode]:meters()};st.mode=k;setDist(st.dists[k]>0?st.dists[k]:DDEF[k])}
+// réglages d'avant : la ligne était gardée dans l'unité choisie, et partait de 0,6 mille
+if(!st.lm){const old=0.6*NM,fix=m=>m>0&&Math.abs(m-old)>2?m:DDEF.pin;
+ if(st.mode==='pin')setDist(fix(st.dist*UNITS[st.unit].f));
+ if(st.dists?.pin)st.dists.pin=fix(st.dists.pin);
+ st.lm=1}
 const target=()=>st.com?dest(st.com,bearing(),meters()):null;
 
 function render(){
- const b=bearing(),m=MODES.find(x=>x.k===st.mode),u=UNITS[st.unit],M=meters();
+ const b=bearing(),m=MODES.find(x=>x.k===st.mode),u=U(),M=meters();
  $('rlbl').textContent='Cap à suivre · '+m.lbl.toLowerCase();
  $('rcap').textContent=f3(b);
  $('wtag').textContent=f3(st.wind);$('sdist').textContent=fmt(st.dist,2)+' '+ulab();$('sret').textContent=f3(b+180);
@@ -722,7 +731,7 @@ function render(){
  $('nsum').textContent=$('lsum').textContent=m.s+' '+f3(b)+' · '+fmt(st.dist,2)+' '+ulab()+' · vent '+f3(st.wind);
  for(const x of document.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',x.dataset.m===st.mode);
  for(const x of document.querySelectorAll('[data-u]'))x.setAttribute('aria-pressed',x.dataset.u===st.unit);
- $('dtitle').textContent=DNAME[st.mode];$('lsec').hidden=st.mode!=='pin';$('dhint').hidden=st.mode==='pin';
+ $('dtitle').textContent=DNAME[st.mode];$('lsec').hidden=st.mode!=='pin';$('urow').hidden=st.mode==='pin';$('dhint').hidden=st.mode==='pin';
  $('offf').hidden=st.mode!=='free';document.body.classList.toggle('free',st.mode==='free');
  const hit=u.chips.find(c=>Math.abs(c-st.dist)<1e-9),custom=dcustom,own=hit===undefined&&!custom;
  $('dsel').innerHTML=u.chips.map(c=>`<option value="${c}">${fmt(c,2)} ${ulab()}</option>`).join('')+(own?`<option value="${st.dist}">${M<1000?fmt(M,0)+' m':fmt(st.dist,2)+' '+ulab()}</option>`:'')+'<option value="x">Autre distance…</option>';
@@ -733,7 +742,8 @@ function render(){
  $('lcalc').textContent=`${st.nb} bateaux × ${fmt(st.loa,2)} m × ${fmt(st.fac,2)}`;
  $('luse').disabled=!(L>0);$('luse').textContent=L>0?`Utiliser ${fmt(L,0)} m`:'Utiliser';$('loarow').hidden=st.boat!=='other';
  const sec=st.spd>0?Math.round(M/NM/st.spd*3600):0,mn=Math.floor(sec/60),s=sec%60;
- $('dconv').innerHTML='Soit '+[['nm',`${fmt(M/NM,2)} M`],['km',`${fmt(M/1000,2)} km`],['m',`${fmt(M,0)} m`]].filter(x=>x[0]!==st.unit).map(x=>`<b>${x[1]}</b>`).join(' · ')+(st.spd>0?` · trajet <b>${mn} min ${String(s).padStart(2,'0')}</b> à ${fmt(st.spd,1)} nds`:'');
+ {const tr=st.spd>0?`rajet <b>${mn} min ${String(s).padStart(2,'0')}</b> à ${fmt(st.spd,1)} nds`:'';
+ $('dconv').innerHTML=st.mode==='pin'?(tr&&'T'+tr):'Soit '+[['nm',`${fmt(M/NM,2)} M`],['km',`${fmt(M/1000,2)} km`],['m',`${fmt(M,0)} m`]].filter(x=>x[0]!==st.unit).map(x=>`<b>${x[1]}</b>`).join(' · ')+(tr&&' · t'+tr)}
  for(const k of ['wind','bias','dist','spd','decl','off','nb','loa','fac'])if(document.activeElement!==$(k))$(k).value=$(k).type==='text'?String(st[k]).replace('.',','):st[k];
  if(st.com){if(document.activeElement!==$('clat'))$('clat').value=dm(st.com.lat,true);if(document.activeElement!==$('clon'))$('clon').value=dm(st.com.lon,false)}
  const T=target();
