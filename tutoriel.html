@@ -267,7 +267,7 @@ function show(el){ // fait clignoter ce qu'il faut toucher
  d.querySelectorAll('.tuto-hl').forEach(x=>x.classList.remove('tuto-hl'));
  const v=d.defaultView,r=el.getBoundingClientRect();v.scrollTo(0,Math.max(0,r.top+v.scrollY-v.innerHeight/2+r.height/2)); // sans faire défiler la page autour
  void el.offsetWidth;el.classList.add('tuto-hl');setTimeout(()=>el.classList.remove('tuto-hl'),3400)}
-function base(){tap('#rstall');mark('pin');set('dsel','100','change');set('wind',220);set('wind',220,'change');set('boat','ilca','change');set('nb',20)}
+function base(){tap('#rstall');mark('pin');set('wind',220);set('wind',220,'change');set('boat','ilca','change');set('nb',20)}
 function comite(){set('clat',"46° 31.126' N",'change');set('clon',"6° 27.736' E",'change')}
 const STEPS=[
  ()=>{tap('#rstall');tap('#gear');return [q('#spd'),'Les réglages, ouverts par la roue dentée.']},

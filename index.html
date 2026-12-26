@@ -40,8 +40,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,
 /* ---- barre de titre : discrète, le grand titre est dans la page ---- */
 .nav{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 2px) env(safe-area-inset-right) 2px env(safe-area-inset-left);background:var(--bg);border-bottom:.5px solid transparent;transition:border-color .2s}
 body.scrolled .nav{border-bottom-color:var(--soft)}
-.navin{min-height:46px;display:flex;align-items:center;max-width:592px;margin:0 auto;padding:0 8px}
-.nowrap{padding:0 16px 5px}
+.navin{min-height:48px;display:flex;align-items:center;max-width:592px;margin:0 auto;padding:0 8px}
+.nowrap{padding:0 16px 3px}
 #nsum{display:block;margin-top:4px;text-align:center;font:500 13px/1.1 var(--round);color:var(--mute);font-variant-numeric:tabular-nums}
 .lt{max-width:560px;margin:0 auto 12px;padding-inline:4px}
 .lt h1{margin:0;font:700 34px/1.15 -apple-system,system-ui,sans-serif;letter-spacing:.01em}
@@ -237,15 +237,13 @@ body.nobar main{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
 @media(max-height:740px){body.gpsok[data-page=gps] #nsum,body.gpsok #check h2{display:none}body.gpsok #here{min-height:44px}body.gpsok .ll2 input{padding-block:6px}body.gpsok #p-gps .card:not(.list){padding-block:10px}body.gpsok #go{min-height:44px!important}body.gpsok #p-gps{gap:9px}#p-dist .row{min-height:44px}#p-dist .lsum{min-height:58px}#p-sig .cktime{font-size:62px}#p-sig #chrono .card{gap:9px;padding-block:10px}#p-sig .wbot button{min-height:48px}#p-sig .wbot{gap:7px}#p-sig .wact{padding:9px 12px}#p-sig .wact b{font-size:21px}}
 
 /* ---- progression : les quatre étapes, en haut ---- */
-.prog{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.prog button{position:relative;flex-direction:column;gap:3px;min-height:46px;padding:2px 0;background:transparent;border-radius:12px;color:var(--mute);font-size:12px;line-height:1;font-weight:500}
-.prog i{position:relative;z-index:1;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;border:2px solid var(--gray);background:var(--bg);font:700 14px/1 var(--round);color:var(--mute)}
-.prog button+button::before{content:"";position:absolute;top:13.5px;right:calc(50% + 15px);width:calc(100% - 30px);border-top:2px solid var(--gray);opacity:.5}
-.prog button.ok i{background:var(--okfill);border-color:var(--okfill);color:#fff}
-.prog button.ok+button::before{border-color:var(--okfill);opacity:1}
-.prog button[aria-current=page]{color:var(--ink);font-weight:700}
-.prog button[aria-current=page]:not(.ok) i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.prog button[aria-current=page].ok i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.prog{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-left:4px}
+.prog button{flex-direction:column;gap:3px;min-height:46px;padding:3px 0 4px;background:var(--card);border-radius:13px;color:var(--ink);font-size:12px;line-height:1;font-weight:600;box-shadow:0 1px 3px light-dark(#00000033,transparent),inset 0 0 0 .5px var(--soft)}
+.prog i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--fill);font:700 14px/1 var(--round);color:var(--ink)}
+.prog button.ok i{background:var(--okfill);color:#fff}
+.prog button[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:700;box-shadow:none}
+.prog button[aria-current=page]:not(.ok) i{background:var(--bg);color:var(--ink)}
+@media(max-width:350px){.prog{gap:3px;margin-left:0}.prog button{font-size:11px;letter-spacing:-.02em}}
 /* consigne du moment */
 .now{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:3px auto 0;padding:7px 14px;border-radius:14px;background:var(--card);color:var(--ink);font:700 18px/1.25 -apple-system,system-ui,sans-serif}
 .now b{font-family:var(--round);font-variant-numeric:tabular-nums;white-space:nowrap}
