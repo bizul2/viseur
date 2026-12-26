@@ -429,12 +429,12 @@ body:has(#rotate){overflow:hidden}}
 <label class="row" for="boat"><span>Bateau</span><select id="boat"></select></label>
 <div class="row"><span>Bateaux inscrits</span><span class="ist"><input id="nb" type="number" inputmode="numeric" min="1" value="20" aria-label="Nombre de bateaux"><span class="pm"><button data-n="-1" aria-label="Un bateau de moins">−</button><button data-n="1" aria-label="Un bateau de plus">+</button></span></span></div>
 <label class="row" for="loa" id="loarow" hidden><span>Longueur du bateau</span><span class="rv"><input id="loa" type="text" inputmode="decimal" autocomplete="off" value="4,24">m</span></label>
-<div class="row"><span>Facteur</span><span class="ist"><input id="fac" type="text" inputmode="decimal" autocomplete="off" value="1,5" aria-label="Facteur"><span class="pm"><button data-f="-0.5" aria-label="Diminuer le facteur">−</button><button data-f="0.5" aria-label="Augmenter le facteur">+</button></span></span></div>
+<div class="row"><span>Facteur<span class="sub">plus si vent fort ou vagues</span></span><span class="ist"><input id="fac" type="text" inputmode="decimal" autocomplete="off" value="1,5" aria-label="Facteur"><span class="pm"><button data-f="-0.1" aria-label="Diminuer le facteur">−</button><button data-f="0.1" aria-label="Augmenter le facteur">+</button></span></span></div>
 </div>
 <h2>Longueur de la ligne</h2>
 <div class="card list"><div class="row lsum"><span><b id="lline">—</b><span class="sub" id="lcalc"></span></span><button class="pri" id="luse">Valider</button></div></div>
 <p class="foot" id="ltraj"></p>
-<details class="foot" id="lhow"><summary>Comment la longueur est calculée</summary>Règle World Sailing : bateaux × longueur × facteur. Facteur 1,5 pour les dériveurs, 2 pour les skiffs et catamarans. À augmenter par vent fort, avec des vagues ou du courant. Pour une autre longueur de bateau, choisissez « Autre bateau ».</details>
+<details class="foot" id="lhow"><summary>Comment la longueur est calculée</summary>Recommandation de World Sailing aux comités de course : bateaux × longueur × facteur. Ce n'est pas une règle : le comité décide. L'app propose 1,5, ou 2 pour les skiffs et catamarans. À augmenter par vent fort ou grosse mer. Pour une autre longueur de bateau, choisissez « Autre bateau ».</details>
 <h2>Orientation, facultatif</h2>
 <div class="card list">
 <div class="row"><span>Biais de ligne<button type="button" class="sub qlink" id="biasq" aria-expanded="false">À quoi sert-il ? ›</button></span><span class="ist"><input id="bias" type="number" inputmode="numeric" value="0" aria-label="Biais de ligne en degrés"><span class="u">°</span><span class="pm"><button data-b="-1" aria-label="Moins un degré">−</button><button data-b="1" aria-label="Plus un degré">+</button></span></span></div>
@@ -762,9 +762,9 @@ function render(){
  $('boat').value=st.boat;
  for(const x of $('lby').children)x.setAttribute('aria-pressed',x.dataset.by===st.lby);
  $('lmanc').hidden=!man;$('lcalcc').hidden=$('lhow').hidden=man;
- $('lbyt').textContent=man?'Tapez la longueur que vous voulez.':'L\'app la calcule avec la règle World Sailing.';
+ $('lbyt').textContent=man?'Tapez la longueur que vous voulez.':'Calculée d’après les conseils de World Sailing.';
  $('lline').textContent=V>0?fmt(V,0)+' m':'—';
- $('lcalc').textContent=man?`Règle : ${fmt(L,0)} m pour ${bn}`:`${st.nb} bateaux × ${fmt(st.loa,2)} m × ${fmt(st.fac,2)}`;
+ $('lcalc').textContent=man?`Conseillé : ${fmt(L,0)} m pour ${bn}`:`${st.nb} bateaux × ${fmt(st.loa,2)} m × ${fmt(st.fac,2)}`;
  $('luse').disabled=!(V>0);$('loarow').hidden=st.boat!=='other';
  const sec=st.spd>0?Math.round(M/NM/st.spd*3600):0,mn=Math.floor(sec/60),s=sec%60;
  {const tr=st.spd>0?`rajet <b>${mn} min ${String(s).padStart(2,'0')}</b> à ${fmt(st.spd,1)} nds`:'';
@@ -1114,7 +1114,7 @@ document.addEventListener('click',e=>{
  else if(d.by){if(d.by==='man'&&!(st.lman>0))st.lman=Math.max(1,lcalcM());st.lby=d.by}
  else if(d.l)st.lman=Math.max(1,(+d.l>0?Math.floor(st.lman/5)+1:Math.ceil(st.lman/5)-1)*5);
  else if(d.n)st.nb=Math.max(1,st.nb+ +d.n);
- else if(d.f)st.fac=Math.max(1,st.fac+ +d.f);
+ else if(d.f)st.fac=Math.max(1,Math.round((st.fac+ +d.f)*10)/10);
  else if(t.id==='luse'){if(!(lineM()>0))return;mark('dist-pin')}
  else return;
  render();
