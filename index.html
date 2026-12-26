@@ -40,7 +40,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,
 /* ---- barre de titre : discrète, le grand titre est dans la page ---- */
 .nav{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 2px) env(safe-area-inset-right) 2px env(safe-area-inset-left);background:var(--bg);border-bottom:.5px solid transparent;transition:border-color .2s}
 body.scrolled .nav{border-bottom-color:var(--soft)}
-.navin{min-height:48px;display:flex;align-items:center;max-width:592px;margin:0 auto;padding:0 8px}
+.navin{min-height:48px;display:flex;align-items:center;max-width:592px;margin:0 auto;padding:0 16px 0 9px}
 .nowrap{padding:0 16px 3px}
 #nsum{display:block;margin-top:4px;text-align:center;font:500 13px/1.1 var(--round);color:var(--mute);font-variant-numeric:tabular-nums}
 .lt{max-width:560px;margin:0 auto 12px;padding-inline:4px}
@@ -237,13 +237,14 @@ body.nobar main{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
 @media(max-height:740px){body.gpsok[data-page=gps] #nsum,body.gpsok #check h2{display:none}body.gpsok #here{min-height:44px}body.gpsok .ll2 input{padding-block:6px}body.gpsok #p-gps .card:not(.list){padding-block:10px}body.gpsok #go{min-height:44px!important}body.gpsok #p-gps{gap:9px}#p-dist .row{min-height:44px}#p-dist .lsum{min-height:58px}#p-sig .cktime{font-size:62px}#p-sig #chrono .card{gap:9px;padding-block:10px}#p-sig .wbot button{min-height:48px}#p-sig .wbot{gap:7px}#p-sig .wact{padding:9px 12px}#p-sig .wact b{font-size:21px}}
 
 /* ---- progression : les quatre étapes, en haut ---- */
-.prog{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-left:4px}
-.prog button{flex-direction:column;gap:3px;min-height:46px;padding:3px 0 4px;background:var(--card);border-radius:13px;color:var(--ink);font-size:12px;line-height:1;font-weight:600;box-shadow:0 1px 3px light-dark(#00000033,transparent),inset 0 0 0 .5px var(--soft)}
-.prog i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--fill);font:700 14px/1 var(--round);color:var(--ink)}
-.prog button.ok i{background:var(--okfill);color:#fff}
-.prog button[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:700;box-shadow:none}
-.prog button[aria-current=page]:not(.ok) i{background:var(--bg);color:var(--ink)}
-@media(max-width:350px){.prog{gap:3px;margin-left:0}.prog button{font-size:11px;letter-spacing:-.02em}}
+.prog{flex:1;display:grid;grid-template-columns:3fr 4.3fr 3.2fr 4fr;gap:1px;margin-left:4px;padding:3px;background:var(--fill);border-radius:999px}
+.prog button::after{content:"";position:absolute;inset:-6px 0}
+.prog button{position:relative;gap:4px;min-height:36px;padding:0;background:transparent;color:var(--ink);font-size:13px;line-height:1;font-weight:500;white-space:nowrap}
+.prog i{font:700 13px/1 var(--round);color:var(--mute)}
+.prog button.ok i{color:var(--wind);font-weight:800}
+.prog button[aria-current=page]{background:var(--fill2);font-weight:600;box-shadow:0 2px 7px #00000024,0 0 0 .5px #0000000a}
+.prog button[aria-current=page]:not(.ok) i{color:var(--ink)}
+@media(max-width:350px){.navin{padding:0 6px}.prog{margin-left:0}.prog button{font-size:11px;gap:2px}.prog i{font-size:11px}}
 /* consigne du moment */
 .now{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:3px auto 0;padding:7px 14px;border-radius:14px;background:var(--card);color:var(--ink);font:700 18px/1.25 -apple-system,system-ui,sans-serif}
 .now b{font-family:var(--round);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -350,7 +351,7 @@ padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bott
 /* ---- choix clair / sombre ---- */
 html.t-light{color-scheme:light}
 html.t-dark{color-scheme:dark}
-#theme,#gear{flex:none;width:40px;min-height:44px;padding:0;background:transparent;color:var(--sea);border-radius:12px}
+#theme,#gear{flex:none;width:36px;min-height:44px;padding:0;background:transparent;color:var(--sea);border-radius:12px}
 :is(#theme,#gear) svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #gear[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--sea) 24%,transparent)}
 #rotate{display:none}
